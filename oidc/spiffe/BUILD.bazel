@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "spiffe",
+    srcs = ["spiffe.go"],
+    importpath = "github.com/formalco/monorepo/sdk/go/oidc/spiffe",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//sdk/go/oidc",
+        "@com_github_spiffe_go_spiffe_v2//svid/jwtsvid",
+        "@com_github_spiffe_go_spiffe_v2//workloadapi",
+    ],
+)
+
+go_test(
+    name = "spiffe_test",
+    srcs = ["spiffe_test.go"],
+    embed = [":spiffe"],
+    deps = [
+        "//sdk/go/oidc",
+        "//testutils/pki",
+        "@com_github_golang_jwt_jwt_v5//:jwt",
+        "@com_github_spiffe_go_spiffe_v2//proto/spiffe/workload",
+        "@com_github_spiffe_go_spiffe_v2//workloadapi",
+        "@com_github_stretchr_testify//require",
+        "@org_golang_google_grpc//:grpc",
+    ],
+)

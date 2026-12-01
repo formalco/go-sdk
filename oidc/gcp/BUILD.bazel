@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "gcp",
+    srcs = ["gcp.go"],
+    importpath = "github.com/formalco/monorepo/sdk/go/oidc/gcp",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//sdk/go/oidc",
+        "@com_github_samber_lo//:lo",
+        "@com_github_tidwall_gjson//:gjson",
+        "@com_github_tidwall_sjson//:sjson",
+        "@com_google_cloud_go_auth//:auth",
+        "@com_google_cloud_go_auth//credentials",
+        "@com_google_cloud_go_auth//credentials/idtoken",
+        "@com_google_cloud_go_auth//credentials/impersonate",
+        "@com_google_cloud_go_auth//httptransport",
+    ],
+)
+
+go_test(
+    name = "gcp_test",
+    srcs = ["gcp_test.go"],
+    embed = [":gcp"],
+    deps = [
+        "@com_github_stretchr_testify//require",
+        "@com_google_cloud_go_auth//:auth",
+    ],
+)

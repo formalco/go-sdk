@@ -33,12 +33,18 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// DirectorySyncServiceListDirectoriesProcedure is the fully-qualified name of the
+	// DirectorySyncService's ListDirectories RPC.
+	DirectorySyncServiceListDirectoriesProcedure = "/core.v1.DirectorySyncService/ListDirectories"
 	// DirectorySyncServiceGetDirectoryProcedure is the fully-qualified name of the
 	// DirectorySyncService's GetDirectory RPC.
 	DirectorySyncServiceGetDirectoryProcedure = "/core.v1.DirectorySyncService/GetDirectory"
 	// DirectorySyncServiceCreateDirectoryProcedure is the fully-qualified name of the
 	// DirectorySyncService's CreateDirectory RPC.
 	DirectorySyncServiceCreateDirectoryProcedure = "/core.v1.DirectorySyncService/CreateDirectory"
+	// DirectorySyncServiceUpdateDirectoryProcedure is the fully-qualified name of the
+	// DirectorySyncService's UpdateDirectory RPC.
+	DirectorySyncServiceUpdateDirectoryProcedure = "/core.v1.DirectorySyncService/UpdateDirectory"
 	// DirectorySyncServiceDeleteDirectoryProcedure is the fully-qualified name of the
 	// DirectorySyncService's DeleteDirectory RPC.
 	DirectorySyncServiceDeleteDirectoryProcedure = "/core.v1.DirectorySyncService/DeleteDirectory"
@@ -48,35 +54,100 @@ const (
 	// DirectorySyncServiceDeleteSCIMTokenProcedure is the fully-qualified name of the
 	// DirectorySyncService's DeleteSCIMToken RPC.
 	DirectorySyncServiceDeleteSCIMTokenProcedure = "/core.v1.DirectorySyncService/DeleteSCIMToken"
+	// DirectorySyncServiceGetDirectoryIdpConnectionProcedure is the fully-qualified name of the
+	// DirectorySyncService's GetDirectoryIdpConnection RPC.
+	DirectorySyncServiceGetDirectoryIdpConnectionProcedure = "/core.v1.DirectorySyncService/GetDirectoryIdpConnection"
+	// DirectorySyncServiceCreateDirectoryIdpConnectionProcedure is the fully-qualified name of the
+	// DirectorySyncService's CreateDirectoryIdpConnection RPC.
+	DirectorySyncServiceCreateDirectoryIdpConnectionProcedure = "/core.v1.DirectorySyncService/CreateDirectoryIdpConnection"
+	// DirectorySyncServiceUpdateDirectoryIdpConnectionProcedure is the fully-qualified name of the
+	// DirectorySyncService's UpdateDirectoryIdpConnection RPC.
+	DirectorySyncServiceUpdateDirectoryIdpConnectionProcedure = "/core.v1.DirectorySyncService/UpdateDirectoryIdpConnection"
+	// DirectorySyncServiceListDirectoryIdpGroupsProcedure is the fully-qualified name of the
+	// DirectorySyncService's ListDirectoryIdpGroups RPC.
+	DirectorySyncServiceListDirectoryIdpGroupsProcedure = "/core.v1.DirectorySyncService/ListDirectoryIdpGroups"
+	// DirectorySyncServiceDeleteDirectoryIdpConnectionProcedure is the fully-qualified name of the
+	// DirectorySyncService's DeleteDirectoryIdpConnection RPC.
+	DirectorySyncServiceDeleteDirectoryIdpConnectionProcedure = "/core.v1.DirectorySyncService/DeleteDirectoryIdpConnection"
+	// DirectorySyncServiceCreateDirectoryReconciliationProcedure is the fully-qualified name of the
+	// DirectorySyncService's CreateDirectoryReconciliation RPC.
+	DirectorySyncServiceCreateDirectoryReconciliationProcedure = "/core.v1.DirectorySyncService/CreateDirectoryReconciliation"
 )
 
 // DirectorySyncServiceClient is a client for the core.v1.DirectorySyncService service.
 type DirectorySyncServiceClient interface {
-	// Get the directory
+	// List directories
 	//
-	// Get the organization's directory and its tokens. Not found when the
-	// organization has none.
+	// List the organization's directories and their tokens, oldest first.
+	ListDirectories(context.Context, *connect.Request[v1.ListDirectoriesRequest]) (*connect.Response[v1.ListDirectoriesResponse], error)
+	// Get a directory
+	//
+	// Get a directory and its tokens.
 	GetDirectory(context.Context, *connect.Request[v1.GetDirectoryRequest]) (*connect.Response[v1.GetDirectoryResponse], error)
-	// Create the directory
+	// Create a directory
 	//
-	// Create the organization's directory. Fails with already exists if the
-	// organization has one.
+	// Create a directory for one of the organization's identity providers. Fails
+	// with already exists if another directory has the name.
 	CreateDirectory(context.Context, *connect.Request[v1.CreateDirectoryRequest]) (*connect.Response[v1.CreateDirectoryResponse], error)
-	// Delete the directory
+	// Update a directory
 	//
-	// Delete the organization's directory and revoke its tokens. The users and
-	// groups it provisioned stay in Formal, and can be edited there again.
+	// Rename a directory or change its identity provider. Fails with already
+	// exists if another directory has the name, and with failed precondition when
+	// changing the identity provider of a directory connected to its API.
+	UpdateDirectory(context.Context, *connect.Request[v1.UpdateDirectoryRequest]) (*connect.Response[v1.UpdateDirectoryResponse], error)
+	// Delete a directory
+	//
+	// Delete a directory and revoke its tokens. The users and groups it
+	// provisioned stay in Formal, and can be edited there again.
 	DeleteDirectory(context.Context, *connect.Request[v1.DeleteDirectoryRequest]) (*connect.Response[v1.DeleteDirectoryResponse], error)
 	// Create a SCIM token
 	//
-	// Create a bearer token for the identity provider. The token is returned only
-	// once. A directory has at most two, so one can be rotated without downtime.
+	// Create a bearer token for a directory's identity provider. The token is
+	// returned only once. A directory has at most two, so one can be rotated
+	// without downtime.
 	CreateSCIMToken(context.Context, *connect.Request[v1.CreateSCIMTokenRequest]) (*connect.Response[v1.CreateSCIMTokenResponse], error)
 	// Delete a SCIM token
 	//
 	// Delete a token, revoking it: the identity provider's requests with it fail
 	// from then on.
 	DeleteSCIMToken(context.Context, *connect.Request[v1.DeleteSCIMTokenRequest]) (*connect.Response[v1.DeleteSCIMTokenResponse], error)
+	// Get a directory's identity provider connection
+	//
+	// Get the connection to a directory's identity provider API, with its last
+	// run. Fails with not found if the directory has none.
+	GetDirectoryIdpConnection(context.Context, *connect.Request[v1.GetDirectoryIdpConnectionRequest]) (*connect.Response[v1.GetDirectoryIdpConnectionResponse], error)
+	// Connect a directory to its identity provider
+	//
+	// Connect a directory to its identity provider's API, and return what to
+	// register with the identity provider. Fails with failed precondition unless
+	// the directory supports it, and with already exists if it has a connection.
+	CreateDirectoryIdpConnection(context.Context, *connect.Request[v1.CreateDirectoryIdpConnectionRequest]) (*connect.Response[v1.CreateDirectoryIdpConnectionResponse], error)
+	// Update a directory's identity provider connection
+	//
+	// Set the identity provider's settings. They're saved only once the identity
+	// provider accepts them; otherwise this fails with failed precondition and
+	// what to fix.
+	UpdateDirectoryIdpConnection(context.Context, *connect.Request[v1.UpdateDirectoryIdpConnectionRequest]) (*connect.Response[v1.UpdateDirectoryIdpConnectionResponse], error)
+	// List the identity provider's groups
+	//
+	// List every group the identity provider has, to choose which to sync. They're
+	// read with the given settings, which needn't be saved yet, so groups can be
+	// chosen before the directory is first corrected. Fails with invalid argument
+	// when the settings are for another identity provider than the directory's,
+	// and with failed precondition and what to fix when the identity provider
+	// refuses them.
+	ListDirectoryIdpGroups(context.Context, *connect.Request[v1.ListDirectoryIdpGroupsRequest]) (*connect.Response[v1.ListDirectoryIdpGroupsResponse], error)
+	// Delete a directory's identity provider connection
+	//
+	// Disconnect a directory from its identity provider's API. The directory
+	// keeps its users and groups, and SCIM keeps working.
+	DeleteDirectoryIdpConnection(context.Context, *connect.Request[v1.DeleteDirectoryIdpConnectionRequest]) (*connect.Response[v1.DeleteDirectoryIdpConnectionResponse], error)
+	// Correct a directory now
+	//
+	// Start correcting a directory to match its identity provider, without waiting
+	// for the hourly run. Returns once the run starts; get the connection to see
+	// how it went. A run already in progress isn't started again.
+	CreateDirectoryReconciliation(context.Context, *connect.Request[v1.CreateDirectoryReconciliationRequest]) (*connect.Response[v1.CreateDirectoryReconciliationResponse], error)
 }
 
 // NewDirectorySyncServiceClient constructs a client for the core.v1.DirectorySyncService service.
@@ -90,6 +161,13 @@ func NewDirectorySyncServiceClient(httpClient connect.HTTPClient, baseURL string
 	baseURL = strings.TrimRight(baseURL, "/")
 	directorySyncServiceMethods := v1.File_core_v1_directory_sync_proto.Services().ByName("DirectorySyncService").Methods()
 	return &directorySyncServiceClient{
+		listDirectories: connect.NewClient[v1.ListDirectoriesRequest, v1.ListDirectoriesResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceListDirectoriesProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("ListDirectories")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 		getDirectory: connect.NewClient[v1.GetDirectoryRequest, v1.GetDirectoryResponse](
 			httpClient,
 			baseURL+DirectorySyncServiceGetDirectoryProcedure,
@@ -101,6 +179,12 @@ func NewDirectorySyncServiceClient(httpClient connect.HTTPClient, baseURL string
 			httpClient,
 			baseURL+DirectorySyncServiceCreateDirectoryProcedure,
 			connect.WithSchema(directorySyncServiceMethods.ByName("CreateDirectory")),
+			connect.WithClientOptions(opts...),
+		),
+		updateDirectory: connect.NewClient[v1.UpdateDirectoryRequest, v1.UpdateDirectoryResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceUpdateDirectoryProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("UpdateDirectory")),
 			connect.WithClientOptions(opts...),
 		),
 		deleteDirectory: connect.NewClient[v1.DeleteDirectoryRequest, v1.DeleteDirectoryResponse](
@@ -121,16 +205,66 @@ func NewDirectorySyncServiceClient(httpClient connect.HTTPClient, baseURL string
 			connect.WithSchema(directorySyncServiceMethods.ByName("DeleteSCIMToken")),
 			connect.WithClientOptions(opts...),
 		),
+		getDirectoryIdpConnection: connect.NewClient[v1.GetDirectoryIdpConnectionRequest, v1.GetDirectoryIdpConnectionResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceGetDirectoryIdpConnectionProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("GetDirectoryIdpConnection")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		createDirectoryIdpConnection: connect.NewClient[v1.CreateDirectoryIdpConnectionRequest, v1.CreateDirectoryIdpConnectionResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceCreateDirectoryIdpConnectionProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("CreateDirectoryIdpConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		updateDirectoryIdpConnection: connect.NewClient[v1.UpdateDirectoryIdpConnectionRequest, v1.UpdateDirectoryIdpConnectionResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceUpdateDirectoryIdpConnectionProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("UpdateDirectoryIdpConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		listDirectoryIdpGroups: connect.NewClient[v1.ListDirectoryIdpGroupsRequest, v1.ListDirectoryIdpGroupsResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceListDirectoryIdpGroupsProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("ListDirectoryIdpGroups")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteDirectoryIdpConnection: connect.NewClient[v1.DeleteDirectoryIdpConnectionRequest, v1.DeleteDirectoryIdpConnectionResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceDeleteDirectoryIdpConnectionProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("DeleteDirectoryIdpConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		createDirectoryReconciliation: connect.NewClient[v1.CreateDirectoryReconciliationRequest, v1.CreateDirectoryReconciliationResponse](
+			httpClient,
+			baseURL+DirectorySyncServiceCreateDirectoryReconciliationProcedure,
+			connect.WithSchema(directorySyncServiceMethods.ByName("CreateDirectoryReconciliation")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // directorySyncServiceClient implements DirectorySyncServiceClient.
 type directorySyncServiceClient struct {
-	getDirectory    *connect.Client[v1.GetDirectoryRequest, v1.GetDirectoryResponse]
-	createDirectory *connect.Client[v1.CreateDirectoryRequest, v1.CreateDirectoryResponse]
-	deleteDirectory *connect.Client[v1.DeleteDirectoryRequest, v1.DeleteDirectoryResponse]
-	createSCIMToken *connect.Client[v1.CreateSCIMTokenRequest, v1.CreateSCIMTokenResponse]
-	deleteSCIMToken *connect.Client[v1.DeleteSCIMTokenRequest, v1.DeleteSCIMTokenResponse]
+	listDirectories               *connect.Client[v1.ListDirectoriesRequest, v1.ListDirectoriesResponse]
+	getDirectory                  *connect.Client[v1.GetDirectoryRequest, v1.GetDirectoryResponse]
+	createDirectory               *connect.Client[v1.CreateDirectoryRequest, v1.CreateDirectoryResponse]
+	updateDirectory               *connect.Client[v1.UpdateDirectoryRequest, v1.UpdateDirectoryResponse]
+	deleteDirectory               *connect.Client[v1.DeleteDirectoryRequest, v1.DeleteDirectoryResponse]
+	createSCIMToken               *connect.Client[v1.CreateSCIMTokenRequest, v1.CreateSCIMTokenResponse]
+	deleteSCIMToken               *connect.Client[v1.DeleteSCIMTokenRequest, v1.DeleteSCIMTokenResponse]
+	getDirectoryIdpConnection     *connect.Client[v1.GetDirectoryIdpConnectionRequest, v1.GetDirectoryIdpConnectionResponse]
+	createDirectoryIdpConnection  *connect.Client[v1.CreateDirectoryIdpConnectionRequest, v1.CreateDirectoryIdpConnectionResponse]
+	updateDirectoryIdpConnection  *connect.Client[v1.UpdateDirectoryIdpConnectionRequest, v1.UpdateDirectoryIdpConnectionResponse]
+	listDirectoryIdpGroups        *connect.Client[v1.ListDirectoryIdpGroupsRequest, v1.ListDirectoryIdpGroupsResponse]
+	deleteDirectoryIdpConnection  *connect.Client[v1.DeleteDirectoryIdpConnectionRequest, v1.DeleteDirectoryIdpConnectionResponse]
+	createDirectoryReconciliation *connect.Client[v1.CreateDirectoryReconciliationRequest, v1.CreateDirectoryReconciliationResponse]
+}
+
+// ListDirectories calls core.v1.DirectorySyncService.ListDirectories.
+func (c *directorySyncServiceClient) ListDirectories(ctx context.Context, req *connect.Request[v1.ListDirectoriesRequest]) (*connect.Response[v1.ListDirectoriesResponse], error) {
+	return c.listDirectories.CallUnary(ctx, req)
 }
 
 // GetDirectory calls core.v1.DirectorySyncService.GetDirectory.
@@ -141,6 +275,11 @@ func (c *directorySyncServiceClient) GetDirectory(ctx context.Context, req *conn
 // CreateDirectory calls core.v1.DirectorySyncService.CreateDirectory.
 func (c *directorySyncServiceClient) CreateDirectory(ctx context.Context, req *connect.Request[v1.CreateDirectoryRequest]) (*connect.Response[v1.CreateDirectoryResponse], error) {
 	return c.createDirectory.CallUnary(ctx, req)
+}
+
+// UpdateDirectory calls core.v1.DirectorySyncService.UpdateDirectory.
+func (c *directorySyncServiceClient) UpdateDirectory(ctx context.Context, req *connect.Request[v1.UpdateDirectoryRequest]) (*connect.Response[v1.UpdateDirectoryResponse], error) {
+	return c.updateDirectory.CallUnary(ctx, req)
 }
 
 // DeleteDirectory calls core.v1.DirectorySyncService.DeleteDirectory.
@@ -158,33 +297,110 @@ func (c *directorySyncServiceClient) DeleteSCIMToken(ctx context.Context, req *c
 	return c.deleteSCIMToken.CallUnary(ctx, req)
 }
 
+// GetDirectoryIdpConnection calls core.v1.DirectorySyncService.GetDirectoryIdpConnection.
+func (c *directorySyncServiceClient) GetDirectoryIdpConnection(ctx context.Context, req *connect.Request[v1.GetDirectoryIdpConnectionRequest]) (*connect.Response[v1.GetDirectoryIdpConnectionResponse], error) {
+	return c.getDirectoryIdpConnection.CallUnary(ctx, req)
+}
+
+// CreateDirectoryIdpConnection calls core.v1.DirectorySyncService.CreateDirectoryIdpConnection.
+func (c *directorySyncServiceClient) CreateDirectoryIdpConnection(ctx context.Context, req *connect.Request[v1.CreateDirectoryIdpConnectionRequest]) (*connect.Response[v1.CreateDirectoryIdpConnectionResponse], error) {
+	return c.createDirectoryIdpConnection.CallUnary(ctx, req)
+}
+
+// UpdateDirectoryIdpConnection calls core.v1.DirectorySyncService.UpdateDirectoryIdpConnection.
+func (c *directorySyncServiceClient) UpdateDirectoryIdpConnection(ctx context.Context, req *connect.Request[v1.UpdateDirectoryIdpConnectionRequest]) (*connect.Response[v1.UpdateDirectoryIdpConnectionResponse], error) {
+	return c.updateDirectoryIdpConnection.CallUnary(ctx, req)
+}
+
+// ListDirectoryIdpGroups calls core.v1.DirectorySyncService.ListDirectoryIdpGroups.
+func (c *directorySyncServiceClient) ListDirectoryIdpGroups(ctx context.Context, req *connect.Request[v1.ListDirectoryIdpGroupsRequest]) (*connect.Response[v1.ListDirectoryIdpGroupsResponse], error) {
+	return c.listDirectoryIdpGroups.CallUnary(ctx, req)
+}
+
+// DeleteDirectoryIdpConnection calls core.v1.DirectorySyncService.DeleteDirectoryIdpConnection.
+func (c *directorySyncServiceClient) DeleteDirectoryIdpConnection(ctx context.Context, req *connect.Request[v1.DeleteDirectoryIdpConnectionRequest]) (*connect.Response[v1.DeleteDirectoryIdpConnectionResponse], error) {
+	return c.deleteDirectoryIdpConnection.CallUnary(ctx, req)
+}
+
+// CreateDirectoryReconciliation calls core.v1.DirectorySyncService.CreateDirectoryReconciliation.
+func (c *directorySyncServiceClient) CreateDirectoryReconciliation(ctx context.Context, req *connect.Request[v1.CreateDirectoryReconciliationRequest]) (*connect.Response[v1.CreateDirectoryReconciliationResponse], error) {
+	return c.createDirectoryReconciliation.CallUnary(ctx, req)
+}
+
 // DirectorySyncServiceHandler is an implementation of the core.v1.DirectorySyncService service.
 type DirectorySyncServiceHandler interface {
-	// Get the directory
+	// List directories
 	//
-	// Get the organization's directory and its tokens. Not found when the
-	// organization has none.
+	// List the organization's directories and their tokens, oldest first.
+	ListDirectories(context.Context, *connect.Request[v1.ListDirectoriesRequest]) (*connect.Response[v1.ListDirectoriesResponse], error)
+	// Get a directory
+	//
+	// Get a directory and its tokens.
 	GetDirectory(context.Context, *connect.Request[v1.GetDirectoryRequest]) (*connect.Response[v1.GetDirectoryResponse], error)
-	// Create the directory
+	// Create a directory
 	//
-	// Create the organization's directory. Fails with already exists if the
-	// organization has one.
+	// Create a directory for one of the organization's identity providers. Fails
+	// with already exists if another directory has the name.
 	CreateDirectory(context.Context, *connect.Request[v1.CreateDirectoryRequest]) (*connect.Response[v1.CreateDirectoryResponse], error)
-	// Delete the directory
+	// Update a directory
 	//
-	// Delete the organization's directory and revoke its tokens. The users and
-	// groups it provisioned stay in Formal, and can be edited there again.
+	// Rename a directory or change its identity provider. Fails with already
+	// exists if another directory has the name, and with failed precondition when
+	// changing the identity provider of a directory connected to its API.
+	UpdateDirectory(context.Context, *connect.Request[v1.UpdateDirectoryRequest]) (*connect.Response[v1.UpdateDirectoryResponse], error)
+	// Delete a directory
+	//
+	// Delete a directory and revoke its tokens. The users and groups it
+	// provisioned stay in Formal, and can be edited there again.
 	DeleteDirectory(context.Context, *connect.Request[v1.DeleteDirectoryRequest]) (*connect.Response[v1.DeleteDirectoryResponse], error)
 	// Create a SCIM token
 	//
-	// Create a bearer token for the identity provider. The token is returned only
-	// once. A directory has at most two, so one can be rotated without downtime.
+	// Create a bearer token for a directory's identity provider. The token is
+	// returned only once. A directory has at most two, so one can be rotated
+	// without downtime.
 	CreateSCIMToken(context.Context, *connect.Request[v1.CreateSCIMTokenRequest]) (*connect.Response[v1.CreateSCIMTokenResponse], error)
 	// Delete a SCIM token
 	//
 	// Delete a token, revoking it: the identity provider's requests with it fail
 	// from then on.
 	DeleteSCIMToken(context.Context, *connect.Request[v1.DeleteSCIMTokenRequest]) (*connect.Response[v1.DeleteSCIMTokenResponse], error)
+	// Get a directory's identity provider connection
+	//
+	// Get the connection to a directory's identity provider API, with its last
+	// run. Fails with not found if the directory has none.
+	GetDirectoryIdpConnection(context.Context, *connect.Request[v1.GetDirectoryIdpConnectionRequest]) (*connect.Response[v1.GetDirectoryIdpConnectionResponse], error)
+	// Connect a directory to its identity provider
+	//
+	// Connect a directory to its identity provider's API, and return what to
+	// register with the identity provider. Fails with failed precondition unless
+	// the directory supports it, and with already exists if it has a connection.
+	CreateDirectoryIdpConnection(context.Context, *connect.Request[v1.CreateDirectoryIdpConnectionRequest]) (*connect.Response[v1.CreateDirectoryIdpConnectionResponse], error)
+	// Update a directory's identity provider connection
+	//
+	// Set the identity provider's settings. They're saved only once the identity
+	// provider accepts them; otherwise this fails with failed precondition and
+	// what to fix.
+	UpdateDirectoryIdpConnection(context.Context, *connect.Request[v1.UpdateDirectoryIdpConnectionRequest]) (*connect.Response[v1.UpdateDirectoryIdpConnectionResponse], error)
+	// List the identity provider's groups
+	//
+	// List every group the identity provider has, to choose which to sync. They're
+	// read with the given settings, which needn't be saved yet, so groups can be
+	// chosen before the directory is first corrected. Fails with invalid argument
+	// when the settings are for another identity provider than the directory's,
+	// and with failed precondition and what to fix when the identity provider
+	// refuses them.
+	ListDirectoryIdpGroups(context.Context, *connect.Request[v1.ListDirectoryIdpGroupsRequest]) (*connect.Response[v1.ListDirectoryIdpGroupsResponse], error)
+	// Delete a directory's identity provider connection
+	//
+	// Disconnect a directory from its identity provider's API. The directory
+	// keeps its users and groups, and SCIM keeps working.
+	DeleteDirectoryIdpConnection(context.Context, *connect.Request[v1.DeleteDirectoryIdpConnectionRequest]) (*connect.Response[v1.DeleteDirectoryIdpConnectionResponse], error)
+	// Correct a directory now
+	//
+	// Start correcting a directory to match its identity provider, without waiting
+	// for the hourly run. Returns once the run starts; get the connection to see
+	// how it went. A run already in progress isn't started again.
+	CreateDirectoryReconciliation(context.Context, *connect.Request[v1.CreateDirectoryReconciliationRequest]) (*connect.Response[v1.CreateDirectoryReconciliationResponse], error)
 }
 
 // NewDirectorySyncServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -194,6 +410,13 @@ type DirectorySyncServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewDirectorySyncServiceHandler(svc DirectorySyncServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	directorySyncServiceMethods := v1.File_core_v1_directory_sync_proto.Services().ByName("DirectorySyncService").Methods()
+	directorySyncServiceListDirectoriesHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceListDirectoriesProcedure,
+		svc.ListDirectories,
+		connect.WithSchema(directorySyncServiceMethods.ByName("ListDirectories")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	directorySyncServiceGetDirectoryHandler := connect.NewUnaryHandler(
 		DirectorySyncServiceGetDirectoryProcedure,
 		svc.GetDirectory,
@@ -205,6 +428,12 @@ func NewDirectorySyncServiceHandler(svc DirectorySyncServiceHandler, opts ...con
 		DirectorySyncServiceCreateDirectoryProcedure,
 		svc.CreateDirectory,
 		connect.WithSchema(directorySyncServiceMethods.ByName("CreateDirectory")),
+		connect.WithHandlerOptions(opts...),
+	)
+	directorySyncServiceUpdateDirectoryHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceUpdateDirectoryProcedure,
+		svc.UpdateDirectory,
+		connect.WithSchema(directorySyncServiceMethods.ByName("UpdateDirectory")),
 		connect.WithHandlerOptions(opts...),
 	)
 	directorySyncServiceDeleteDirectoryHandler := connect.NewUnaryHandler(
@@ -225,18 +454,71 @@ func NewDirectorySyncServiceHandler(svc DirectorySyncServiceHandler, opts ...con
 		connect.WithSchema(directorySyncServiceMethods.ByName("DeleteSCIMToken")),
 		connect.WithHandlerOptions(opts...),
 	)
+	directorySyncServiceGetDirectoryIdpConnectionHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceGetDirectoryIdpConnectionProcedure,
+		svc.GetDirectoryIdpConnection,
+		connect.WithSchema(directorySyncServiceMethods.ByName("GetDirectoryIdpConnection")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	directorySyncServiceCreateDirectoryIdpConnectionHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceCreateDirectoryIdpConnectionProcedure,
+		svc.CreateDirectoryIdpConnection,
+		connect.WithSchema(directorySyncServiceMethods.ByName("CreateDirectoryIdpConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	directorySyncServiceUpdateDirectoryIdpConnectionHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceUpdateDirectoryIdpConnectionProcedure,
+		svc.UpdateDirectoryIdpConnection,
+		connect.WithSchema(directorySyncServiceMethods.ByName("UpdateDirectoryIdpConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	directorySyncServiceListDirectoryIdpGroupsHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceListDirectoryIdpGroupsProcedure,
+		svc.ListDirectoryIdpGroups,
+		connect.WithSchema(directorySyncServiceMethods.ByName("ListDirectoryIdpGroups")),
+		connect.WithHandlerOptions(opts...),
+	)
+	directorySyncServiceDeleteDirectoryIdpConnectionHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceDeleteDirectoryIdpConnectionProcedure,
+		svc.DeleteDirectoryIdpConnection,
+		connect.WithSchema(directorySyncServiceMethods.ByName("DeleteDirectoryIdpConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	directorySyncServiceCreateDirectoryReconciliationHandler := connect.NewUnaryHandler(
+		DirectorySyncServiceCreateDirectoryReconciliationProcedure,
+		svc.CreateDirectoryReconciliation,
+		connect.WithSchema(directorySyncServiceMethods.ByName("CreateDirectoryReconciliation")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/core.v1.DirectorySyncService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case DirectorySyncServiceListDirectoriesProcedure:
+			directorySyncServiceListDirectoriesHandler.ServeHTTP(w, r)
 		case DirectorySyncServiceGetDirectoryProcedure:
 			directorySyncServiceGetDirectoryHandler.ServeHTTP(w, r)
 		case DirectorySyncServiceCreateDirectoryProcedure:
 			directorySyncServiceCreateDirectoryHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceUpdateDirectoryProcedure:
+			directorySyncServiceUpdateDirectoryHandler.ServeHTTP(w, r)
 		case DirectorySyncServiceDeleteDirectoryProcedure:
 			directorySyncServiceDeleteDirectoryHandler.ServeHTTP(w, r)
 		case DirectorySyncServiceCreateSCIMTokenProcedure:
 			directorySyncServiceCreateSCIMTokenHandler.ServeHTTP(w, r)
 		case DirectorySyncServiceDeleteSCIMTokenProcedure:
 			directorySyncServiceDeleteSCIMTokenHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceGetDirectoryIdpConnectionProcedure:
+			directorySyncServiceGetDirectoryIdpConnectionHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceCreateDirectoryIdpConnectionProcedure:
+			directorySyncServiceCreateDirectoryIdpConnectionHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceUpdateDirectoryIdpConnectionProcedure:
+			directorySyncServiceUpdateDirectoryIdpConnectionHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceListDirectoryIdpGroupsProcedure:
+			directorySyncServiceListDirectoryIdpGroupsHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceDeleteDirectoryIdpConnectionProcedure:
+			directorySyncServiceDeleteDirectoryIdpConnectionHandler.ServeHTTP(w, r)
+		case DirectorySyncServiceCreateDirectoryReconciliationProcedure:
+			directorySyncServiceCreateDirectoryReconciliationHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -246,12 +528,20 @@ func NewDirectorySyncServiceHandler(svc DirectorySyncServiceHandler, opts ...con
 // UnimplementedDirectorySyncServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedDirectorySyncServiceHandler struct{}
 
+func (UnimplementedDirectorySyncServiceHandler) ListDirectories(context.Context, *connect.Request[v1.ListDirectoriesRequest]) (*connect.Response[v1.ListDirectoriesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.ListDirectories is not implemented"))
+}
+
 func (UnimplementedDirectorySyncServiceHandler) GetDirectory(context.Context, *connect.Request[v1.GetDirectoryRequest]) (*connect.Response[v1.GetDirectoryResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.GetDirectory is not implemented"))
 }
 
 func (UnimplementedDirectorySyncServiceHandler) CreateDirectory(context.Context, *connect.Request[v1.CreateDirectoryRequest]) (*connect.Response[v1.CreateDirectoryResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.CreateDirectory is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) UpdateDirectory(context.Context, *connect.Request[v1.UpdateDirectoryRequest]) (*connect.Response[v1.UpdateDirectoryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.UpdateDirectory is not implemented"))
 }
 
 func (UnimplementedDirectorySyncServiceHandler) DeleteDirectory(context.Context, *connect.Request[v1.DeleteDirectoryRequest]) (*connect.Response[v1.DeleteDirectoryResponse], error) {
@@ -264,4 +554,28 @@ func (UnimplementedDirectorySyncServiceHandler) CreateSCIMToken(context.Context,
 
 func (UnimplementedDirectorySyncServiceHandler) DeleteSCIMToken(context.Context, *connect.Request[v1.DeleteSCIMTokenRequest]) (*connect.Response[v1.DeleteSCIMTokenResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.DeleteSCIMToken is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) GetDirectoryIdpConnection(context.Context, *connect.Request[v1.GetDirectoryIdpConnectionRequest]) (*connect.Response[v1.GetDirectoryIdpConnectionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.GetDirectoryIdpConnection is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) CreateDirectoryIdpConnection(context.Context, *connect.Request[v1.CreateDirectoryIdpConnectionRequest]) (*connect.Response[v1.CreateDirectoryIdpConnectionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.CreateDirectoryIdpConnection is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) UpdateDirectoryIdpConnection(context.Context, *connect.Request[v1.UpdateDirectoryIdpConnectionRequest]) (*connect.Response[v1.UpdateDirectoryIdpConnectionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.UpdateDirectoryIdpConnection is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) ListDirectoryIdpGroups(context.Context, *connect.Request[v1.ListDirectoryIdpGroupsRequest]) (*connect.Response[v1.ListDirectoryIdpGroupsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.ListDirectoryIdpGroups is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) DeleteDirectoryIdpConnection(context.Context, *connect.Request[v1.DeleteDirectoryIdpConnectionRequest]) (*connect.Response[v1.DeleteDirectoryIdpConnectionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.DeleteDirectoryIdpConnection is not implemented"))
+}
+
+func (UnimplementedDirectorySyncServiceHandler) CreateDirectoryReconciliation(context.Context, *connect.Request[v1.CreateDirectoryReconciliationRequest]) (*connect.Response[v1.CreateDirectoryReconciliationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.DirectorySyncService.CreateDirectoryReconciliation is not implemented"))
 }

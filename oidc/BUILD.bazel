@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "oidc",
+    srcs = ["oidc.go"],
+    importpath = "github.com/formalco/monorepo/sdk/go/oidc",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_samber_mo//:mo"],
+)
+
+go_test(
+    name = "oidc_test",
+    srcs = ["oidc_test.go"],
+    deps = [
+        ":oidc",
+        "//common/typeid",
+        "@com_github_stretchr_testify//require",
+    ],
+)

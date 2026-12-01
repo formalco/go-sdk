@@ -2583,9 +2583,15 @@ type SSOConnection struct {
 	// Whether the connection signs users in. When several enabled connections have a user's domain, the
 	// oldest one is used, so a replacement can be tried through its own login URL before the old one is
 	// disabled.
-	Enabled       bool `protobuf:"varint,10,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Enabled bool `protobuf:"varint,10,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// Whether clients can redeem Identity Assertion JWT Authorization Grants (ID-JAGs) the identity
+	// provider issued for Formal, to get Formal access tokens for its users. Off by default.
+	AcceptIdJag bool `protobuf:"varint,11,opt,name=accept_id_jag,json=acceptIdJag,proto3" json:"accept_id_jag,omitempty"`
+	// Whether Formal keeps an identity provider refresh token from each user's sign-in, so it can get
+	// ID-JAGs for other apps, such as upstream MCP servers, without a consent screen. Off by default.
+	RetainRefreshToken bool `protobuf:"varint,12,opt,name=retain_refresh_token,json=retainRefreshToken,proto3" json:"retain_refresh_token,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *SSOConnection) Reset() {
@@ -2686,6 +2692,20 @@ func (x *SSOConnection) GetUpdatedAt() *timestamppb.Timestamp {
 func (x *SSOConnection) GetEnabled() bool {
 	if x != nil {
 		return x.Enabled
+	}
+	return false
+}
+
+func (x *SSOConnection) GetAcceptIdJag() bool {
+	if x != nil {
+		return x.AcceptIdJag
+	}
+	return false
+}
+
+func (x *SSOConnection) GetRetainRefreshToken() bool {
+	if x != nil {
+		return x.RetainRefreshToken
 	}
 	return false
 }
@@ -2930,9 +2950,11 @@ type CreateSSOConnectionRequest struct {
 	// Types that are valid to be assigned to Protocol:
 	//
 	//	*CreateSSOConnectionRequest_Oidc
-	Protocol      isCreateSSOConnectionRequest_Protocol `protobuf_oneof:"protocol"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Protocol           isCreateSSOConnectionRequest_Protocol `protobuf_oneof:"protocol"`
+	AcceptIdJag        bool                                  `protobuf:"varint,6,opt,name=accept_id_jag,json=acceptIdJag,proto3" json:"accept_id_jag,omitempty"`
+	RetainRefreshToken bool                                  `protobuf:"varint,7,opt,name=retain_refresh_token,json=retainRefreshToken,proto3" json:"retain_refresh_token,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *CreateSSOConnectionRequest) Reset() {
@@ -3000,6 +3022,20 @@ func (x *CreateSSOConnectionRequest) GetOidc() *OIDCConnectionSettings {
 		}
 	}
 	return nil
+}
+
+func (x *CreateSSOConnectionRequest) GetAcceptIdJag() bool {
+	if x != nil {
+		return x.AcceptIdJag
+	}
+	return false
+}
+
+func (x *CreateSSOConnectionRequest) GetRetainRefreshToken() bool {
+	if x != nil {
+		return x.RetainRefreshToken
+	}
+	return false
 }
 
 type isCreateSSOConnectionRequest_Protocol interface {
@@ -3248,6 +3284,110 @@ func (x *UpdateSSOConnectionEnabledResponse) GetConnection() *SSOConnection {
 	return nil
 }
 
+type UpdateSSOConnectionIDJAGSettingsRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AcceptIdJag        bool                   `protobuf:"varint,2,opt,name=accept_id_jag,json=acceptIdJag,proto3" json:"accept_id_jag,omitempty"`
+	RetainRefreshToken bool                   `protobuf:"varint,3,opt,name=retain_refresh_token,json=retainRefreshToken,proto3" json:"retain_refresh_token,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsRequest) Reset() {
+	*x = UpdateSSOConnectionIDJAGSettingsRequest{}
+	mi := &file_core_v1_user_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateSSOConnectionIDJAGSettingsRequest) ProtoMessage() {}
+
+func (x *UpdateSSOConnectionIDJAGSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_user_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateSSOConnectionIDJAGSettingsRequest.ProtoReflect.Descriptor instead.
+func (*UpdateSSOConnectionIDJAGSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_user_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsRequest) GetAcceptIdJag() bool {
+	if x != nil {
+		return x.AcceptIdJag
+	}
+	return false
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsRequest) GetRetainRefreshToken() bool {
+	if x != nil {
+		return x.RetainRefreshToken
+	}
+	return false
+}
+
+type UpdateSSOConnectionIDJAGSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Connection    *SSOConnection         `protobuf:"bytes,1,opt,name=connection,proto3" json:"connection,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsResponse) Reset() {
+	*x = UpdateSSOConnectionIDJAGSettingsResponse{}
+	mi := &file_core_v1_user_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateSSOConnectionIDJAGSettingsResponse) ProtoMessage() {}
+
+func (x *UpdateSSOConnectionIDJAGSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_user_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateSSOConnectionIDJAGSettingsResponse.ProtoReflect.Descriptor instead.
+func (*UpdateSSOConnectionIDJAGSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_user_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *UpdateSSOConnectionIDJAGSettingsResponse) GetConnection() *SSOConnection {
+	if x != nil {
+		return x.Connection
+	}
+	return nil
+}
+
 type DeleteSSOConnectionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -3257,7 +3397,7 @@ type DeleteSSOConnectionRequest struct {
 
 func (x *DeleteSSOConnectionRequest) Reset() {
 	*x = DeleteSSOConnectionRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[61]
+	mi := &file_core_v1_user_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3269,7 +3409,7 @@ func (x *DeleteSSOConnectionRequest) String() string {
 func (*DeleteSSOConnectionRequest) ProtoMessage() {}
 
 func (x *DeleteSSOConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[61]
+	mi := &file_core_v1_user_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3282,7 +3422,7 @@ func (x *DeleteSSOConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSSOConnectionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSSOConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{61}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *DeleteSSOConnectionRequest) GetId() string {
@@ -3300,7 +3440,7 @@ type DeleteSSOConnectionResponse struct {
 
 func (x *DeleteSSOConnectionResponse) Reset() {
 	*x = DeleteSSOConnectionResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[62]
+	mi := &file_core_v1_user_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3312,7 +3452,7 @@ func (x *DeleteSSOConnectionResponse) String() string {
 func (*DeleteSSOConnectionResponse) ProtoMessage() {}
 
 func (x *DeleteSSOConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[62]
+	mi := &file_core_v1_user_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3325,7 +3465,7 @@ func (x *DeleteSSOConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSSOConnectionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteSSOConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{62}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{64}
 }
 
 var File_core_v1_user_proto protoreflect.FileDescriptor
@@ -3494,7 +3634,7 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\x1aUpdateSignInMethodsRequest\x12\"\n" +
 	"\amethods\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\amethods\"7\n" +
 	"\x1bUpdateSignInMethodsResponse\x12\x18\n" +
-	"\amethods\x18\x01 \x03(\tR\amethods\"\xfd\x02\n" +
+	"\amethods\x18\x01 \x03(\tR\amethods\"\xd3\x03\n" +
 	"\rSSOConnection\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12\x16\n" +
@@ -3507,7 +3647,9 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x18\n" +
 	"\aenabled\x18\n" +
-	" \x01(\bR\aenabledB\n" +
+	" \x01(\bR\aenabled\x12\"\n" +
+	"\raccept_id_jag\x18\v \x01(\bR\vacceptIdJag\x120\n" +
+	"\x14retain_refresh_token\x18\f \x01(\bR\x12retainRefreshTokenB\n" +
 	"\n" +
 	"\bprotocolJ\x04\b\x02\x10\x03R\vprovider_id\"h\n" +
 	"\x16OIDCConnectionSettings\x12$\n" +
@@ -3521,12 +3663,14 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\x18GetSSOConnectionResponse\x126\n" +
 	"\n" +
 	"connection\x18\x01 \x01(\v2\x16.core.v1.SSOConnectionR\n" +
-	"connection\"\xe0\x01\n" +
+	"connection\"\xb6\x02\n" +
 	"\x1aCreateSSOConnectionRequest\x12*\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdisplayName\x12\x1f\n" +
 	"\x06issuer\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06issuer\x12\x18\n" +
 	"\adomains\x18\x04 \x03(\tR\adomains\x125\n" +
-	"\x04oidc\x18\x05 \x01(\v2\x1f.core.v1.OIDCConnectionSettingsH\x00R\x04oidcB\x11\n" +
+	"\x04oidc\x18\x05 \x01(\v2\x1f.core.v1.OIDCConnectionSettingsH\x00R\x04oidc\x12\"\n" +
+	"\raccept_id_jag\x18\x06 \x01(\bR\vacceptIdJag\x120\n" +
+	"\x14retain_refresh_token\x18\a \x01(\bR\x12retainRefreshTokenB\x11\n" +
 	"\bprotocol\x12\x05\xbaH\x02\b\x01J\x04\b\x01\x10\x02R\vprovider_id\"U\n" +
 	"\x1bCreateSSOConnectionResponse\x126\n" +
 	"\n" +
@@ -3546,10 +3690,18 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\"UpdateSSOConnectionEnabledResponse\x126\n" +
 	"\n" +
 	"connection\x18\x01 \x01(\v2\x16.core.v1.SSOConnectionR\n" +
+	"connection\"\x98\x01\n" +
+	"'UpdateSSOConnectionIDJAGSettingsRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\"\n" +
+	"\raccept_id_jag\x18\x02 \x01(\bR\vacceptIdJag\x120\n" +
+	"\x14retain_refresh_token\x18\x03 \x01(\bR\x12retainRefreshToken\"b\n" +
+	"(UpdateSSOConnectionIDJAGSettingsResponse\x126\n" +
+	"\n" +
+	"connection\x18\x01 \x01(\v2\x16.core.v1.SSOConnectionR\n" +
 	"connection\"5\n" +
 	"\x1aDeleteSSOConnectionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x1d\n" +
-	"\x1bDeleteSSOConnectionResponse2\xb5\x16\n" +
+	"\x1bDeleteSSOConnectionResponse2\xc1\x17\n" +
 	"\vUserService\x12G\n" +
 	"\n" +
 	"CreateUser\x12\x1a.core.v1.CreateUserRequest\x1a\x1b.core.v1.CreateUserResponse\"\x00\x12G\n" +
@@ -3574,7 +3726,8 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\x10GetSSOConnection\x12 .core.v1.GetSSOConnectionRequest\x1a!.core.v1.GetSSOConnectionResponse\"\x03\x90\x02\x01\x12b\n" +
 	"\x13CreateSSOConnection\x12#.core.v1.CreateSSOConnectionRequest\x1a$.core.v1.CreateSSOConnectionResponse\"\x00\x12\x86\x01\n" +
 	"\x1fUpdateSSOConnectionClientSecret\x12/.core.v1.UpdateSSOConnectionClientSecretRequest\x1a0.core.v1.UpdateSSOConnectionClientSecretResponse\"\x00\x12w\n" +
-	"\x1aUpdateSSOConnectionEnabled\x12*.core.v1.UpdateSSOConnectionEnabledRequest\x1a+.core.v1.UpdateSSOConnectionEnabledResponse\"\x00\x12b\n" +
+	"\x1aUpdateSSOConnectionEnabled\x12*.core.v1.UpdateSSOConnectionEnabledRequest\x1a+.core.v1.UpdateSSOConnectionEnabledResponse\"\x00\x12\x89\x01\n" +
+	" UpdateSSOConnectionIDJAGSettings\x120.core.v1.UpdateSSOConnectionIDJAGSettingsRequest\x1a1.core.v1.UpdateSSOConnectionIDJAGSettingsResponse\"\x00\x12b\n" +
 	"\x13DeleteSSOConnection\x12#.core.v1.DeleteSSOConnectionRequest\x1a$.core.v1.DeleteSSOConnectionResponse\"\x00\x12w\n" +
 	"\x19GetMachineUserCredentials\x12).core.v1.GetMachineUserCredentialsRequest\x1a*.core.v1.GetMachineUserCredentialsResponse\"\x03\x90\x02\x01\x12t\n" +
 	"\x19CreateMachineUserPassword\x12).core.v1.CreateMachineUserPasswordRequest\x1a*.core.v1.CreateMachineUserPasswordResponse\"\x00\x12P\n" +
@@ -3597,177 +3750,182 @@ func file_core_v1_user_proto_rawDescGZIP() []byte {
 	return file_core_v1_user_proto_rawDescData
 }
 
-var file_core_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
+var file_core_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
 var file_core_v1_user_proto_goTypes = []any{
-	(*ExternalId)(nil),                              // 0: core.v1.ExternalId
-	(*CreateUserRequest)(nil),                       // 1: core.v1.CreateUserRequest
-	(*CreateUserResponse)(nil),                      // 2: core.v1.CreateUserResponse
-	(*ListUsersRequest)(nil),                        // 3: core.v1.ListUsersRequest
-	(*ListUsersResponse)(nil),                       // 4: core.v1.ListUsersResponse
-	(*GetUserRequest)(nil),                          // 5: core.v1.GetUserRequest
-	(*GetUserResponse)(nil),                         // 6: core.v1.GetUserResponse
-	(*DeleteUserRequest)(nil),                       // 7: core.v1.DeleteUserRequest
-	(*DeleteUserResponse)(nil),                      // 8: core.v1.DeleteUserResponse
-	(*UpdateUserRequest)(nil),                       // 9: core.v1.UpdateUserRequest
-	(*UpdateUserResponse)(nil),                      // 10: core.v1.UpdateUserResponse
-	(*UpdateUserExpiryRequest)(nil),                 // 11: core.v1.UpdateUserExpiryRequest
-	(*UpdateUserExpiryResponse)(nil),                // 12: core.v1.UpdateUserExpiryResponse
-	(*UpdateUserV2Request)(nil),                     // 13: core.v1.UpdateUserV2Request
-	(*UpdateUserV2Response)(nil),                    // 14: core.v1.UpdateUserV2Response
-	(*GetMachineUserCredentialsRequest)(nil),        // 15: core.v1.GetMachineUserCredentialsRequest
-	(*GetMachineUserCredentialsResponse)(nil),       // 16: core.v1.GetMachineUserCredentialsResponse
-	(*CreateHumanUserPasswordRequest)(nil),          // 17: core.v1.CreateHumanUserPasswordRequest
-	(*CreateHumanUserPasswordResponse)(nil),         // 18: core.v1.CreateHumanUserPasswordResponse
-	(*CreateMachineUserPasswordRequest)(nil),        // 19: core.v1.CreateMachineUserPasswordRequest
-	(*CreateMachineUserPasswordResponse)(nil),       // 20: core.v1.CreateMachineUserPasswordResponse
-	(*ListUserExternalIdsRequest)(nil),              // 21: core.v1.ListUserExternalIdsRequest
-	(*ListUserExternalIdsResponse)(nil),             // 22: core.v1.ListUserExternalIdsResponse
-	(*CreateUserExternalIdRequest)(nil),             // 23: core.v1.CreateUserExternalIdRequest
-	(*CreateUserExternalIdResponse)(nil),            // 24: core.v1.CreateUserExternalIdResponse
-	(*DeleteUserExternalIdRequest)(nil),             // 25: core.v1.DeleteUserExternalIdRequest
-	(*DeleteUserExternalIdResponse)(nil),            // 26: core.v1.DeleteUserExternalIdResponse
-	(*DeleteBlockedUserRequest)(nil),                // 27: core.v1.DeleteBlockedUserRequest
-	(*DeleteBlockedUserResponse)(nil),               // 28: core.v1.DeleteBlockedUserResponse
-	(*CreateBlockedUserRequest)(nil),                // 29: core.v1.CreateBlockedUserRequest
-	(*CreateBlockedUserResponse)(nil),               // 30: core.v1.CreateBlockedUserResponse
-	(*GetBlockedUserRequest)(nil),                   // 31: core.v1.GetBlockedUserRequest
-	(*GetBlockedUserResponse)(nil),                  // 32: core.v1.GetBlockedUserResponse
-	(*CreateUserKeyRequest)(nil),                    // 33: core.v1.CreateUserKeyRequest
-	(*CreateUserKeyResponse)(nil),                   // 34: core.v1.CreateUserKeyResponse
-	(*DeleteHumanUserSessionsRequest)(nil),          // 35: core.v1.DeleteHumanUserSessionsRequest
-	(*DeleteHumanUserSessionsResponse)(nil),         // 36: core.v1.DeleteHumanUserSessionsResponse
-	(*HumanSignInSettings)(nil),                     // 37: core.v1.HumanSignInSettings
-	(*UpdateMachineUserPasswordsRequest)(nil),       // 38: core.v1.UpdateMachineUserPasswordsRequest
-	(*UpdateMachineUserPasswordsResponse)(nil),      // 39: core.v1.UpdateMachineUserPasswordsResponse
-	(*MachineUserPassword)(nil),                     // 40: core.v1.MachineUserPassword
-	(*GetHumanSignInSettingsRequest)(nil),           // 41: core.v1.GetHumanSignInSettingsRequest
-	(*GetHumanSignInSettingsResponse)(nil),          // 42: core.v1.GetHumanSignInSettingsResponse
-	(*UpdateHumanSignInSettingsRequest)(nil),        // 43: core.v1.UpdateHumanSignInSettingsRequest
-	(*UpdateHumanSignInSettingsResponse)(nil),       // 44: core.v1.UpdateHumanSignInSettingsResponse
-	(*GetSignInMethodsRequest)(nil),                 // 45: core.v1.GetSignInMethodsRequest
-	(*GetSignInMethodsResponse)(nil),                // 46: core.v1.GetSignInMethodsResponse
-	(*UpdateSignInMethodsRequest)(nil),              // 47: core.v1.UpdateSignInMethodsRequest
-	(*UpdateSignInMethodsResponse)(nil),             // 48: core.v1.UpdateSignInMethodsResponse
-	(*SSOConnection)(nil),                           // 49: core.v1.SSOConnection
-	(*OIDCConnectionSettings)(nil),                  // 50: core.v1.OIDCConnectionSettings
-	(*ListSSOConnectionsRequest)(nil),               // 51: core.v1.ListSSOConnectionsRequest
-	(*ListSSOConnectionsResponse)(nil),              // 52: core.v1.ListSSOConnectionsResponse
-	(*GetSSOConnectionRequest)(nil),                 // 53: core.v1.GetSSOConnectionRequest
-	(*GetSSOConnectionResponse)(nil),                // 54: core.v1.GetSSOConnectionResponse
-	(*CreateSSOConnectionRequest)(nil),              // 55: core.v1.CreateSSOConnectionRequest
-	(*CreateSSOConnectionResponse)(nil),             // 56: core.v1.CreateSSOConnectionResponse
-	(*UpdateSSOConnectionClientSecretRequest)(nil),  // 57: core.v1.UpdateSSOConnectionClientSecretRequest
-	(*UpdateSSOConnectionClientSecretResponse)(nil), // 58: core.v1.UpdateSSOConnectionClientSecretResponse
-	(*UpdateSSOConnectionEnabledRequest)(nil),       // 59: core.v1.UpdateSSOConnectionEnabledRequest
-	(*UpdateSSOConnectionEnabledResponse)(nil),      // 60: core.v1.UpdateSSOConnectionEnabledResponse
-	(*DeleteSSOConnectionRequest)(nil),              // 61: core.v1.DeleteSSOConnectionRequest
-	(*DeleteSSOConnectionResponse)(nil),             // 62: core.v1.DeleteSSOConnectionResponse
-	(*timestamppb.Timestamp)(nil),                   // 63: google.protobuf.Timestamp
-	(*User_Human)(nil),                              // 64: core.v1.User.Human
-	(*User_Machine)(nil),                            // 65: core.v1.User.Machine
-	(*User)(nil),                                    // 66: core.v1.User
-	(*Filter)(nil),                                  // 67: core.v1.Filter
-	(*ListMetadata)(nil),                            // 68: core.v1.ListMetadata
-	(*Group)(nil),                                   // 69: core.v1.Group
+	(*ExternalId)(nil),                               // 0: core.v1.ExternalId
+	(*CreateUserRequest)(nil),                        // 1: core.v1.CreateUserRequest
+	(*CreateUserResponse)(nil),                       // 2: core.v1.CreateUserResponse
+	(*ListUsersRequest)(nil),                         // 3: core.v1.ListUsersRequest
+	(*ListUsersResponse)(nil),                        // 4: core.v1.ListUsersResponse
+	(*GetUserRequest)(nil),                           // 5: core.v1.GetUserRequest
+	(*GetUserResponse)(nil),                          // 6: core.v1.GetUserResponse
+	(*DeleteUserRequest)(nil),                        // 7: core.v1.DeleteUserRequest
+	(*DeleteUserResponse)(nil),                       // 8: core.v1.DeleteUserResponse
+	(*UpdateUserRequest)(nil),                        // 9: core.v1.UpdateUserRequest
+	(*UpdateUserResponse)(nil),                       // 10: core.v1.UpdateUserResponse
+	(*UpdateUserExpiryRequest)(nil),                  // 11: core.v1.UpdateUserExpiryRequest
+	(*UpdateUserExpiryResponse)(nil),                 // 12: core.v1.UpdateUserExpiryResponse
+	(*UpdateUserV2Request)(nil),                      // 13: core.v1.UpdateUserV2Request
+	(*UpdateUserV2Response)(nil),                     // 14: core.v1.UpdateUserV2Response
+	(*GetMachineUserCredentialsRequest)(nil),         // 15: core.v1.GetMachineUserCredentialsRequest
+	(*GetMachineUserCredentialsResponse)(nil),        // 16: core.v1.GetMachineUserCredentialsResponse
+	(*CreateHumanUserPasswordRequest)(nil),           // 17: core.v1.CreateHumanUserPasswordRequest
+	(*CreateHumanUserPasswordResponse)(nil),          // 18: core.v1.CreateHumanUserPasswordResponse
+	(*CreateMachineUserPasswordRequest)(nil),         // 19: core.v1.CreateMachineUserPasswordRequest
+	(*CreateMachineUserPasswordResponse)(nil),        // 20: core.v1.CreateMachineUserPasswordResponse
+	(*ListUserExternalIdsRequest)(nil),               // 21: core.v1.ListUserExternalIdsRequest
+	(*ListUserExternalIdsResponse)(nil),              // 22: core.v1.ListUserExternalIdsResponse
+	(*CreateUserExternalIdRequest)(nil),              // 23: core.v1.CreateUserExternalIdRequest
+	(*CreateUserExternalIdResponse)(nil),             // 24: core.v1.CreateUserExternalIdResponse
+	(*DeleteUserExternalIdRequest)(nil),              // 25: core.v1.DeleteUserExternalIdRequest
+	(*DeleteUserExternalIdResponse)(nil),             // 26: core.v1.DeleteUserExternalIdResponse
+	(*DeleteBlockedUserRequest)(nil),                 // 27: core.v1.DeleteBlockedUserRequest
+	(*DeleteBlockedUserResponse)(nil),                // 28: core.v1.DeleteBlockedUserResponse
+	(*CreateBlockedUserRequest)(nil),                 // 29: core.v1.CreateBlockedUserRequest
+	(*CreateBlockedUserResponse)(nil),                // 30: core.v1.CreateBlockedUserResponse
+	(*GetBlockedUserRequest)(nil),                    // 31: core.v1.GetBlockedUserRequest
+	(*GetBlockedUserResponse)(nil),                   // 32: core.v1.GetBlockedUserResponse
+	(*CreateUserKeyRequest)(nil),                     // 33: core.v1.CreateUserKeyRequest
+	(*CreateUserKeyResponse)(nil),                    // 34: core.v1.CreateUserKeyResponse
+	(*DeleteHumanUserSessionsRequest)(nil),           // 35: core.v1.DeleteHumanUserSessionsRequest
+	(*DeleteHumanUserSessionsResponse)(nil),          // 36: core.v1.DeleteHumanUserSessionsResponse
+	(*HumanSignInSettings)(nil),                      // 37: core.v1.HumanSignInSettings
+	(*UpdateMachineUserPasswordsRequest)(nil),        // 38: core.v1.UpdateMachineUserPasswordsRequest
+	(*UpdateMachineUserPasswordsResponse)(nil),       // 39: core.v1.UpdateMachineUserPasswordsResponse
+	(*MachineUserPassword)(nil),                      // 40: core.v1.MachineUserPassword
+	(*GetHumanSignInSettingsRequest)(nil),            // 41: core.v1.GetHumanSignInSettingsRequest
+	(*GetHumanSignInSettingsResponse)(nil),           // 42: core.v1.GetHumanSignInSettingsResponse
+	(*UpdateHumanSignInSettingsRequest)(nil),         // 43: core.v1.UpdateHumanSignInSettingsRequest
+	(*UpdateHumanSignInSettingsResponse)(nil),        // 44: core.v1.UpdateHumanSignInSettingsResponse
+	(*GetSignInMethodsRequest)(nil),                  // 45: core.v1.GetSignInMethodsRequest
+	(*GetSignInMethodsResponse)(nil),                 // 46: core.v1.GetSignInMethodsResponse
+	(*UpdateSignInMethodsRequest)(nil),               // 47: core.v1.UpdateSignInMethodsRequest
+	(*UpdateSignInMethodsResponse)(nil),              // 48: core.v1.UpdateSignInMethodsResponse
+	(*SSOConnection)(nil),                            // 49: core.v1.SSOConnection
+	(*OIDCConnectionSettings)(nil),                   // 50: core.v1.OIDCConnectionSettings
+	(*ListSSOConnectionsRequest)(nil),                // 51: core.v1.ListSSOConnectionsRequest
+	(*ListSSOConnectionsResponse)(nil),               // 52: core.v1.ListSSOConnectionsResponse
+	(*GetSSOConnectionRequest)(nil),                  // 53: core.v1.GetSSOConnectionRequest
+	(*GetSSOConnectionResponse)(nil),                 // 54: core.v1.GetSSOConnectionResponse
+	(*CreateSSOConnectionRequest)(nil),               // 55: core.v1.CreateSSOConnectionRequest
+	(*CreateSSOConnectionResponse)(nil),              // 56: core.v1.CreateSSOConnectionResponse
+	(*UpdateSSOConnectionClientSecretRequest)(nil),   // 57: core.v1.UpdateSSOConnectionClientSecretRequest
+	(*UpdateSSOConnectionClientSecretResponse)(nil),  // 58: core.v1.UpdateSSOConnectionClientSecretResponse
+	(*UpdateSSOConnectionEnabledRequest)(nil),        // 59: core.v1.UpdateSSOConnectionEnabledRequest
+	(*UpdateSSOConnectionEnabledResponse)(nil),       // 60: core.v1.UpdateSSOConnectionEnabledResponse
+	(*UpdateSSOConnectionIDJAGSettingsRequest)(nil),  // 61: core.v1.UpdateSSOConnectionIDJAGSettingsRequest
+	(*UpdateSSOConnectionIDJAGSettingsResponse)(nil), // 62: core.v1.UpdateSSOConnectionIDJAGSettingsResponse
+	(*DeleteSSOConnectionRequest)(nil),               // 63: core.v1.DeleteSSOConnectionRequest
+	(*DeleteSSOConnectionResponse)(nil),              // 64: core.v1.DeleteSSOConnectionResponse
+	(*timestamppb.Timestamp)(nil),                    // 65: google.protobuf.Timestamp
+	(*User_Human)(nil),                               // 66: core.v1.User.Human
+	(*User_Machine)(nil),                             // 67: core.v1.User.Machine
+	(*User)(nil),                                     // 68: core.v1.User
+	(*Filter)(nil),                                   // 69: core.v1.Filter
+	(*ListMetadata)(nil),                             // 70: core.v1.ListMetadata
+	(*Group)(nil),                                    // 71: core.v1.Group
 }
 var file_core_v1_user_proto_depIdxs = []int32{
-	63, // 0: core.v1.ExternalId.created_at:type_name -> google.protobuf.Timestamp
-	63, // 1: core.v1.ExternalId.updated_at:type_name -> google.protobuf.Timestamp
-	64, // 2: core.v1.CreateUserRequest.human:type_name -> core.v1.User.Human
-	65, // 3: core.v1.CreateUserRequest.machine:type_name -> core.v1.User.Machine
-	63, // 4: core.v1.CreateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
-	66, // 5: core.v1.CreateUserResponse.user:type_name -> core.v1.User
-	67, // 6: core.v1.ListUsersRequest.filter:type_name -> core.v1.Filter
-	66, // 7: core.v1.ListUsersResponse.users:type_name -> core.v1.User
-	68, // 8: core.v1.ListUsersResponse.list_metadata:type_name -> core.v1.ListMetadata
-	66, // 9: core.v1.GetUserResponse.user:type_name -> core.v1.User
-	66, // 10: core.v1.UpdateUserResponse.user:type_name -> core.v1.User
-	63, // 11: core.v1.UpdateUserExpiryRequest.expire_at:type_name -> google.protobuf.Timestamp
-	66, // 12: core.v1.UpdateUserV2Request.user:type_name -> core.v1.User
-	66, // 13: core.v1.UpdateUserV2Response.user:type_name -> core.v1.User
-	69, // 14: core.v1.CreateHumanUserPasswordResponse.groups:type_name -> core.v1.Group
-	63, // 15: core.v1.CreateHumanUserPasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
-	63, // 16: core.v1.CreateHumanUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
-	63, // 17: core.v1.CreateMachineUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
+	65, // 0: core.v1.ExternalId.created_at:type_name -> google.protobuf.Timestamp
+	65, // 1: core.v1.ExternalId.updated_at:type_name -> google.protobuf.Timestamp
+	66, // 2: core.v1.CreateUserRequest.human:type_name -> core.v1.User.Human
+	67, // 3: core.v1.CreateUserRequest.machine:type_name -> core.v1.User.Machine
+	65, // 4: core.v1.CreateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
+	68, // 5: core.v1.CreateUserResponse.user:type_name -> core.v1.User
+	69, // 6: core.v1.ListUsersRequest.filter:type_name -> core.v1.Filter
+	68, // 7: core.v1.ListUsersResponse.users:type_name -> core.v1.User
+	70, // 8: core.v1.ListUsersResponse.list_metadata:type_name -> core.v1.ListMetadata
+	68, // 9: core.v1.GetUserResponse.user:type_name -> core.v1.User
+	68, // 10: core.v1.UpdateUserResponse.user:type_name -> core.v1.User
+	65, // 11: core.v1.UpdateUserExpiryRequest.expire_at:type_name -> google.protobuf.Timestamp
+	68, // 12: core.v1.UpdateUserV2Request.user:type_name -> core.v1.User
+	68, // 13: core.v1.UpdateUserV2Response.user:type_name -> core.v1.User
+	71, // 14: core.v1.CreateHumanUserPasswordResponse.groups:type_name -> core.v1.Group
+	65, // 15: core.v1.CreateHumanUserPasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
+	65, // 16: core.v1.CreateHumanUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
+	65, // 17: core.v1.CreateMachineUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
 	0,  // 18: core.v1.ListUserExternalIdsResponse.external_ids:type_name -> core.v1.ExternalId
-	68, // 19: core.v1.ListUserExternalIdsResponse.list_metadata:type_name -> core.v1.ListMetadata
+	70, // 19: core.v1.ListUserExternalIdsResponse.list_metadata:type_name -> core.v1.ListMetadata
 	0,  // 20: core.v1.CreateUserExternalIdResponse.external_id:type_name -> core.v1.ExternalId
-	63, // 21: core.v1.CreateUserKeyResponse.created_at:type_name -> google.protobuf.Timestamp
+	65, // 21: core.v1.CreateUserKeyResponse.created_at:type_name -> google.protobuf.Timestamp
 	40, // 22: core.v1.UpdateMachineUserPasswordsResponse.passwords:type_name -> core.v1.MachineUserPassword
 	37, // 23: core.v1.GetHumanSignInSettingsResponse.settings:type_name -> core.v1.HumanSignInSettings
 	37, // 24: core.v1.UpdateHumanSignInSettingsResponse.settings:type_name -> core.v1.HumanSignInSettings
 	50, // 25: core.v1.SSOConnection.oidc:type_name -> core.v1.OIDCConnectionSettings
-	63, // 26: core.v1.SSOConnection.created_at:type_name -> google.protobuf.Timestamp
-	63, // 27: core.v1.SSOConnection.updated_at:type_name -> google.protobuf.Timestamp
+	65, // 26: core.v1.SSOConnection.created_at:type_name -> google.protobuf.Timestamp
+	65, // 27: core.v1.SSOConnection.updated_at:type_name -> google.protobuf.Timestamp
 	49, // 28: core.v1.ListSSOConnectionsResponse.connections:type_name -> core.v1.SSOConnection
 	49, // 29: core.v1.GetSSOConnectionResponse.connection:type_name -> core.v1.SSOConnection
 	50, // 30: core.v1.CreateSSOConnectionRequest.oidc:type_name -> core.v1.OIDCConnectionSettings
 	49, // 31: core.v1.CreateSSOConnectionResponse.connection:type_name -> core.v1.SSOConnection
 	49, // 32: core.v1.UpdateSSOConnectionClientSecretResponse.connection:type_name -> core.v1.SSOConnection
 	49, // 33: core.v1.UpdateSSOConnectionEnabledResponse.connection:type_name -> core.v1.SSOConnection
-	1,  // 34: core.v1.UserService.CreateUser:input_type -> core.v1.CreateUserRequest
-	7,  // 35: core.v1.UserService.DeleteUser:input_type -> core.v1.DeleteUserRequest
-	9,  // 36: core.v1.UserService.UpdateUser:input_type -> core.v1.UpdateUserRequest
-	11, // 37: core.v1.UserService.UpdateUserExpiry:input_type -> core.v1.UpdateUserExpiryRequest
-	13, // 38: core.v1.UserService.UpdateUserV2:input_type -> core.v1.UpdateUserV2Request
-	3,  // 39: core.v1.UserService.ListUsers:input_type -> core.v1.ListUsersRequest
-	5,  // 40: core.v1.UserService.GetUser:input_type -> core.v1.GetUserRequest
-	27, // 41: core.v1.UserService.DeleteBlockedUser:input_type -> core.v1.DeleteBlockedUserRequest
-	29, // 42: core.v1.UserService.CreateBlockedUser:input_type -> core.v1.CreateBlockedUserRequest
-	31, // 43: core.v1.UserService.GetBlockedUser:input_type -> core.v1.GetBlockedUserRequest
-	35, // 44: core.v1.UserService.DeleteHumanUserSessions:input_type -> core.v1.DeleteHumanUserSessionsRequest
-	38, // 45: core.v1.UserService.UpdateMachineUserPasswords:input_type -> core.v1.UpdateMachineUserPasswordsRequest
-	41, // 46: core.v1.UserService.GetHumanSignInSettings:input_type -> core.v1.GetHumanSignInSettingsRequest
-	43, // 47: core.v1.UserService.UpdateHumanSignInSettings:input_type -> core.v1.UpdateHumanSignInSettingsRequest
-	45, // 48: core.v1.UserService.GetSignInMethods:input_type -> core.v1.GetSignInMethodsRequest
-	47, // 49: core.v1.UserService.UpdateSignInMethods:input_type -> core.v1.UpdateSignInMethodsRequest
-	51, // 50: core.v1.UserService.ListSSOConnections:input_type -> core.v1.ListSSOConnectionsRequest
-	53, // 51: core.v1.UserService.GetSSOConnection:input_type -> core.v1.GetSSOConnectionRequest
-	55, // 52: core.v1.UserService.CreateSSOConnection:input_type -> core.v1.CreateSSOConnectionRequest
-	57, // 53: core.v1.UserService.UpdateSSOConnectionClientSecret:input_type -> core.v1.UpdateSSOConnectionClientSecretRequest
-	59, // 54: core.v1.UserService.UpdateSSOConnectionEnabled:input_type -> core.v1.UpdateSSOConnectionEnabledRequest
-	61, // 55: core.v1.UserService.DeleteSSOConnection:input_type -> core.v1.DeleteSSOConnectionRequest
-	15, // 56: core.v1.UserService.GetMachineUserCredentials:input_type -> core.v1.GetMachineUserCredentialsRequest
-	19, // 57: core.v1.UserService.CreateMachineUserPassword:input_type -> core.v1.CreateMachineUserPasswordRequest
-	33, // 58: core.v1.UserService.CreateUserKey:input_type -> core.v1.CreateUserKeyRequest
-	17, // 59: core.v1.UserService.CreateHumanUserPassword:input_type -> core.v1.CreateHumanUserPasswordRequest
-	21, // 60: core.v1.UserService.ListUserExternalIds:input_type -> core.v1.ListUserExternalIdsRequest
-	23, // 61: core.v1.UserService.CreateUserExternalId:input_type -> core.v1.CreateUserExternalIdRequest
-	25, // 62: core.v1.UserService.DeleteUserExternalId:input_type -> core.v1.DeleteUserExternalIdRequest
-	2,  // 63: core.v1.UserService.CreateUser:output_type -> core.v1.CreateUserResponse
-	8,  // 64: core.v1.UserService.DeleteUser:output_type -> core.v1.DeleteUserResponse
-	10, // 65: core.v1.UserService.UpdateUser:output_type -> core.v1.UpdateUserResponse
-	12, // 66: core.v1.UserService.UpdateUserExpiry:output_type -> core.v1.UpdateUserExpiryResponse
-	14, // 67: core.v1.UserService.UpdateUserV2:output_type -> core.v1.UpdateUserV2Response
-	4,  // 68: core.v1.UserService.ListUsers:output_type -> core.v1.ListUsersResponse
-	6,  // 69: core.v1.UserService.GetUser:output_type -> core.v1.GetUserResponse
-	28, // 70: core.v1.UserService.DeleteBlockedUser:output_type -> core.v1.DeleteBlockedUserResponse
-	30, // 71: core.v1.UserService.CreateBlockedUser:output_type -> core.v1.CreateBlockedUserResponse
-	32, // 72: core.v1.UserService.GetBlockedUser:output_type -> core.v1.GetBlockedUserResponse
-	36, // 73: core.v1.UserService.DeleteHumanUserSessions:output_type -> core.v1.DeleteHumanUserSessionsResponse
-	39, // 74: core.v1.UserService.UpdateMachineUserPasswords:output_type -> core.v1.UpdateMachineUserPasswordsResponse
-	42, // 75: core.v1.UserService.GetHumanSignInSettings:output_type -> core.v1.GetHumanSignInSettingsResponse
-	44, // 76: core.v1.UserService.UpdateHumanSignInSettings:output_type -> core.v1.UpdateHumanSignInSettingsResponse
-	46, // 77: core.v1.UserService.GetSignInMethods:output_type -> core.v1.GetSignInMethodsResponse
-	48, // 78: core.v1.UserService.UpdateSignInMethods:output_type -> core.v1.UpdateSignInMethodsResponse
-	52, // 79: core.v1.UserService.ListSSOConnections:output_type -> core.v1.ListSSOConnectionsResponse
-	54, // 80: core.v1.UserService.GetSSOConnection:output_type -> core.v1.GetSSOConnectionResponse
-	56, // 81: core.v1.UserService.CreateSSOConnection:output_type -> core.v1.CreateSSOConnectionResponse
-	58, // 82: core.v1.UserService.UpdateSSOConnectionClientSecret:output_type -> core.v1.UpdateSSOConnectionClientSecretResponse
-	60, // 83: core.v1.UserService.UpdateSSOConnectionEnabled:output_type -> core.v1.UpdateSSOConnectionEnabledResponse
-	62, // 84: core.v1.UserService.DeleteSSOConnection:output_type -> core.v1.DeleteSSOConnectionResponse
-	16, // 85: core.v1.UserService.GetMachineUserCredentials:output_type -> core.v1.GetMachineUserCredentialsResponse
-	20, // 86: core.v1.UserService.CreateMachineUserPassword:output_type -> core.v1.CreateMachineUserPasswordResponse
-	34, // 87: core.v1.UserService.CreateUserKey:output_type -> core.v1.CreateUserKeyResponse
-	18, // 88: core.v1.UserService.CreateHumanUserPassword:output_type -> core.v1.CreateHumanUserPasswordResponse
-	22, // 89: core.v1.UserService.ListUserExternalIds:output_type -> core.v1.ListUserExternalIdsResponse
-	24, // 90: core.v1.UserService.CreateUserExternalId:output_type -> core.v1.CreateUserExternalIdResponse
-	26, // 91: core.v1.UserService.DeleteUserExternalId:output_type -> core.v1.DeleteUserExternalIdResponse
-	63, // [63:92] is the sub-list for method output_type
-	34, // [34:63] is the sub-list for method input_type
-	34, // [34:34] is the sub-list for extension type_name
-	34, // [34:34] is the sub-list for extension extendee
-	0,  // [0:34] is the sub-list for field type_name
+	49, // 34: core.v1.UpdateSSOConnectionIDJAGSettingsResponse.connection:type_name -> core.v1.SSOConnection
+	1,  // 35: core.v1.UserService.CreateUser:input_type -> core.v1.CreateUserRequest
+	7,  // 36: core.v1.UserService.DeleteUser:input_type -> core.v1.DeleteUserRequest
+	9,  // 37: core.v1.UserService.UpdateUser:input_type -> core.v1.UpdateUserRequest
+	11, // 38: core.v1.UserService.UpdateUserExpiry:input_type -> core.v1.UpdateUserExpiryRequest
+	13, // 39: core.v1.UserService.UpdateUserV2:input_type -> core.v1.UpdateUserV2Request
+	3,  // 40: core.v1.UserService.ListUsers:input_type -> core.v1.ListUsersRequest
+	5,  // 41: core.v1.UserService.GetUser:input_type -> core.v1.GetUserRequest
+	27, // 42: core.v1.UserService.DeleteBlockedUser:input_type -> core.v1.DeleteBlockedUserRequest
+	29, // 43: core.v1.UserService.CreateBlockedUser:input_type -> core.v1.CreateBlockedUserRequest
+	31, // 44: core.v1.UserService.GetBlockedUser:input_type -> core.v1.GetBlockedUserRequest
+	35, // 45: core.v1.UserService.DeleteHumanUserSessions:input_type -> core.v1.DeleteHumanUserSessionsRequest
+	38, // 46: core.v1.UserService.UpdateMachineUserPasswords:input_type -> core.v1.UpdateMachineUserPasswordsRequest
+	41, // 47: core.v1.UserService.GetHumanSignInSettings:input_type -> core.v1.GetHumanSignInSettingsRequest
+	43, // 48: core.v1.UserService.UpdateHumanSignInSettings:input_type -> core.v1.UpdateHumanSignInSettingsRequest
+	45, // 49: core.v1.UserService.GetSignInMethods:input_type -> core.v1.GetSignInMethodsRequest
+	47, // 50: core.v1.UserService.UpdateSignInMethods:input_type -> core.v1.UpdateSignInMethodsRequest
+	51, // 51: core.v1.UserService.ListSSOConnections:input_type -> core.v1.ListSSOConnectionsRequest
+	53, // 52: core.v1.UserService.GetSSOConnection:input_type -> core.v1.GetSSOConnectionRequest
+	55, // 53: core.v1.UserService.CreateSSOConnection:input_type -> core.v1.CreateSSOConnectionRequest
+	57, // 54: core.v1.UserService.UpdateSSOConnectionClientSecret:input_type -> core.v1.UpdateSSOConnectionClientSecretRequest
+	59, // 55: core.v1.UserService.UpdateSSOConnectionEnabled:input_type -> core.v1.UpdateSSOConnectionEnabledRequest
+	61, // 56: core.v1.UserService.UpdateSSOConnectionIDJAGSettings:input_type -> core.v1.UpdateSSOConnectionIDJAGSettingsRequest
+	63, // 57: core.v1.UserService.DeleteSSOConnection:input_type -> core.v1.DeleteSSOConnectionRequest
+	15, // 58: core.v1.UserService.GetMachineUserCredentials:input_type -> core.v1.GetMachineUserCredentialsRequest
+	19, // 59: core.v1.UserService.CreateMachineUserPassword:input_type -> core.v1.CreateMachineUserPasswordRequest
+	33, // 60: core.v1.UserService.CreateUserKey:input_type -> core.v1.CreateUserKeyRequest
+	17, // 61: core.v1.UserService.CreateHumanUserPassword:input_type -> core.v1.CreateHumanUserPasswordRequest
+	21, // 62: core.v1.UserService.ListUserExternalIds:input_type -> core.v1.ListUserExternalIdsRequest
+	23, // 63: core.v1.UserService.CreateUserExternalId:input_type -> core.v1.CreateUserExternalIdRequest
+	25, // 64: core.v1.UserService.DeleteUserExternalId:input_type -> core.v1.DeleteUserExternalIdRequest
+	2,  // 65: core.v1.UserService.CreateUser:output_type -> core.v1.CreateUserResponse
+	8,  // 66: core.v1.UserService.DeleteUser:output_type -> core.v1.DeleteUserResponse
+	10, // 67: core.v1.UserService.UpdateUser:output_type -> core.v1.UpdateUserResponse
+	12, // 68: core.v1.UserService.UpdateUserExpiry:output_type -> core.v1.UpdateUserExpiryResponse
+	14, // 69: core.v1.UserService.UpdateUserV2:output_type -> core.v1.UpdateUserV2Response
+	4,  // 70: core.v1.UserService.ListUsers:output_type -> core.v1.ListUsersResponse
+	6,  // 71: core.v1.UserService.GetUser:output_type -> core.v1.GetUserResponse
+	28, // 72: core.v1.UserService.DeleteBlockedUser:output_type -> core.v1.DeleteBlockedUserResponse
+	30, // 73: core.v1.UserService.CreateBlockedUser:output_type -> core.v1.CreateBlockedUserResponse
+	32, // 74: core.v1.UserService.GetBlockedUser:output_type -> core.v1.GetBlockedUserResponse
+	36, // 75: core.v1.UserService.DeleteHumanUserSessions:output_type -> core.v1.DeleteHumanUserSessionsResponse
+	39, // 76: core.v1.UserService.UpdateMachineUserPasswords:output_type -> core.v1.UpdateMachineUserPasswordsResponse
+	42, // 77: core.v1.UserService.GetHumanSignInSettings:output_type -> core.v1.GetHumanSignInSettingsResponse
+	44, // 78: core.v1.UserService.UpdateHumanSignInSettings:output_type -> core.v1.UpdateHumanSignInSettingsResponse
+	46, // 79: core.v1.UserService.GetSignInMethods:output_type -> core.v1.GetSignInMethodsResponse
+	48, // 80: core.v1.UserService.UpdateSignInMethods:output_type -> core.v1.UpdateSignInMethodsResponse
+	52, // 81: core.v1.UserService.ListSSOConnections:output_type -> core.v1.ListSSOConnectionsResponse
+	54, // 82: core.v1.UserService.GetSSOConnection:output_type -> core.v1.GetSSOConnectionResponse
+	56, // 83: core.v1.UserService.CreateSSOConnection:output_type -> core.v1.CreateSSOConnectionResponse
+	58, // 84: core.v1.UserService.UpdateSSOConnectionClientSecret:output_type -> core.v1.UpdateSSOConnectionClientSecretResponse
+	60, // 85: core.v1.UserService.UpdateSSOConnectionEnabled:output_type -> core.v1.UpdateSSOConnectionEnabledResponse
+	62, // 86: core.v1.UserService.UpdateSSOConnectionIDJAGSettings:output_type -> core.v1.UpdateSSOConnectionIDJAGSettingsResponse
+	64, // 87: core.v1.UserService.DeleteSSOConnection:output_type -> core.v1.DeleteSSOConnectionResponse
+	16, // 88: core.v1.UserService.GetMachineUserCredentials:output_type -> core.v1.GetMachineUserCredentialsResponse
+	20, // 89: core.v1.UserService.CreateMachineUserPassword:output_type -> core.v1.CreateMachineUserPasswordResponse
+	34, // 90: core.v1.UserService.CreateUserKey:output_type -> core.v1.CreateUserKeyResponse
+	18, // 91: core.v1.UserService.CreateHumanUserPassword:output_type -> core.v1.CreateHumanUserPasswordResponse
+	22, // 92: core.v1.UserService.ListUserExternalIds:output_type -> core.v1.ListUserExternalIdsResponse
+	24, // 93: core.v1.UserService.CreateUserExternalId:output_type -> core.v1.CreateUserExternalIdResponse
+	26, // 94: core.v1.UserService.DeleteUserExternalId:output_type -> core.v1.DeleteUserExternalIdResponse
+	65, // [65:95] is the sub-list for method output_type
+	35, // [35:65] is the sub-list for method input_type
+	35, // [35:35] is the sub-list for extension type_name
+	35, // [35:35] is the sub-list for extension extendee
+	0,  // [0:35] is the sub-list for field type_name
 }
 
 func init() { file_core_v1_user_proto_init() }
@@ -3801,7 +3959,7 @@ func file_core_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_v1_user_proto_rawDesc), len(file_core_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   63,
+			NumMessages:   65,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

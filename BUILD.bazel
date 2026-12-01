@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "go",
+    srcs = [
+        "client.gen.go",
+        "client.go",
+        "constants.go",
+        "generate.go",
+    ],
+    embedsrcs = ["VERSION"],
+    importpath = "github.com/formalco/monorepo/sdk/go",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//sdk/go/core/v1:core",
+        "//sdk/go/core/v1/corev1connect",
+        "//sdk/go/oidc",
+        "@com_connectrpc_connect//:connect",
+    ],
+)
+
+go_test(
+    name = "go_test",
+    srcs = ["client_test.go"],
+    deps = [
+        ":go",
+        "//sdk/go/core/v1:core",
+        "//sdk/go/oidc",
+        "@com_github_samber_mo//:mo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

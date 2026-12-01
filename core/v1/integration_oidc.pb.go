@@ -37,8 +37,13 @@ type IntegrationOIDC struct {
 	// Optional CEL expression over claims that must evaluate to a string email.
 	// Unset/empty means machine-only (no end-user attachment).
 	EndUserEmailExpression *string `protobuf:"bytes,10,opt,name=end_user_email_expression,json=endUserEmailExpression,proto3,oneof" json:"end_user_email_expression,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Audience that tokens must carry when the request selects this integration
+	// with the X-Formal-OIDC-Integration-Id header, for providers whose audience
+	// cannot be set to oidc.formal.ai/{id}. Unset disables header selection.
+	// On update, unset keeps the stored value and an empty string clears it.
+	ProviderAudience *string `protobuf:"bytes,12,opt,name=provider_audience,json=providerAudience,proto3,oneof" json:"provider_audience,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *IntegrationOIDC) Reset() {
@@ -141,6 +146,13 @@ func (x *IntegrationOIDC) GetEndUserEmailExpression() string {
 	return ""
 }
 
+func (x *IntegrationOIDC) GetProviderAudience() string {
+	if x != nil && x.ProviderAudience != nil {
+		return *x.ProviderAudience
+	}
+	return ""
+}
+
 type CreateIntegrationOIDCRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -152,8 +164,12 @@ type CreateIntegrationOIDCRequest struct {
 	// Optional CEL expression over claims that must evaluate to a string email.
 	// Unset/empty means machine-only (no end-user attachment).
 	EndUserEmailExpression *string `protobuf:"bytes,7,opt,name=end_user_email_expression,json=endUserEmailExpression,proto3,oneof" json:"end_user_email_expression,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Audience that tokens must carry when the request selects this integration
+	// with the X-Formal-OIDC-Integration-Id header, for providers whose audience
+	// cannot be set to oidc.formal.ai/{id}. Unset disables header selection.
+	ProviderAudience *string `protobuf:"bytes,9,opt,name=provider_audience,json=providerAudience,proto3,oneof" json:"provider_audience,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *CreateIntegrationOIDCRequest) Reset() {
@@ -231,6 +247,13 @@ func (x *CreateIntegrationOIDCRequest) GetStatus() string {
 func (x *CreateIntegrationOIDCRequest) GetEndUserEmailExpression() string {
 	if x != nil && x.EndUserEmailExpression != nil {
 		return *x.EndUserEmailExpression
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCRequest) GetProviderAudience() string {
+	if x != nil && x.ProviderAudience != nil {
+		return *x.ProviderAudience
 	}
 	return ""
 }
@@ -683,7 +706,7 @@ var File_core_v1_integration_oidc_proto protoreflect.FileDescriptor
 
 const file_core_v1_integration_oidc_proto_rawDesc = "" +
 	"\n" +
-	"\x1ecore/v1/integration_oidc.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x91\x04\n" +
+	"\x1ecore/v1/integration_oidc.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x04\n" +
 	"\x0fIntegrationOIDC\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
@@ -698,9 +721,11 @@ const file_core_v1_integration_oidc_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAt\x12>\n" +
 	"\x19end_user_email_expression\x18\n" +
-	" \x01(\tH\x01R\x16endUserEmailExpression\x88\x01\x01B\v\n" +
+	" \x01(\tH\x01R\x16endUserEmailExpression\x88\x01\x01\x120\n" +
+	"\x11provider_audience\x18\f \x01(\tH\x02R\x10providerAudience\x88\x01\x01B\v\n" +
 	"\t_jwks_uriB\x1c\n" +
-	"\x1a_end_user_email_expression\"\xfb\x02\n" +
+	"\x1a_end_user_email_expressionB\x14\n" +
+	"\x12_provider_audience\"\xc3\x03\n" +
 	"\x1cCreateIntegrationOIDCRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x04name\x12\x1f\n" +
@@ -709,9 +734,11 @@ const file_core_v1_integration_oidc_proto_rawDesc = "" +
 	"\x0fmachine_user_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\rmachineUserId\x120\n" +
 	"\x0fclaim_condition\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0eclaimCondition\x12,\n" +
 	"\x06status\x18\x06 \x01(\tB\x14\xbaH\x11r\x0fR\x06activeR\x05draftR\x06status\x12>\n" +
-	"\x19end_user_email_expression\x18\a \x01(\tH\x01R\x16endUserEmailExpression\x88\x01\x01B\v\n" +
+	"\x19end_user_email_expression\x18\a \x01(\tH\x01R\x16endUserEmailExpression\x88\x01\x01\x120\n" +
+	"\x11provider_audience\x18\t \x01(\tH\x02R\x10providerAudience\x88\x01\x01B\v\n" +
 	"\t_jwks_uriB\x1c\n" +
-	"\x1a_end_user_email_expression\"[\n" +
+	"\x1a_end_user_email_expressionB\x14\n" +
+	"\x12_provider_audience\"[\n" +
 	"\x1dCreateIntegrationOIDCResponse\x12:\n" +
 	"\vintegration\x18\x01 \x01(\v2\x18.core.v1.IntegrationOIDCR\vintegration\"4\n" +
 	"\x19GetIntegrationOIDCRequest\x12\x17\n" +

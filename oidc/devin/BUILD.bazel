@@ -1,0 +1,9 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "devin",
+    srcs = ["devin.go"],
+    importpath = "github.com/formalco/monorepo/sdk/go/oidc/devin",
+    visibility = ["//visibility:public"],
+    deps = ["//sdk/go/oidc"],
+)

@@ -1117,10 +1117,10 @@ type DirectorySyncServiceClient struct {
 	inner corev1connect.DirectorySyncServiceClient
 }
 
-// Create the directory
+// Create a directory
 //
-// Create the organization's directory. Fails with already exists if the
-// organization has one.
+// Create a directory for one of the organization's identity providers. Fails
+// with already exists if another directory has the name.
 func (c *DirectorySyncServiceClient) CreateDirectory(ctx context.Context, req *corev1.CreateDirectoryRequest) (*corev1.CreateDirectoryResponse, error) {
 	res, err := c.inner.CreateDirectory(ctx, connect.NewRequest(req))
 	if err != nil {
@@ -1129,10 +1129,37 @@ func (c *DirectorySyncServiceClient) CreateDirectory(ctx context.Context, req *c
 	return res.Msg, nil
 }
 
+// Connect a directory to its identity provider
+//
+// Connect a directory to its identity provider's API, and return what to
+// register with the identity provider. Fails with failed precondition unless
+// the directory supports it, and with already exists if it has a connection.
+func (c *DirectorySyncServiceClient) CreateDirectoryIdpConnection(ctx context.Context, req *corev1.CreateDirectoryIdpConnectionRequest) (*corev1.CreateDirectoryIdpConnectionResponse, error) {
+	res, err := c.inner.CreateDirectoryIdpConnection(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Correct a directory now
+//
+// Start correcting a directory to match its identity provider, without waiting
+// for the hourly run. Returns once the run starts; get the connection to see
+// how it went. A run already in progress isn't started again.
+func (c *DirectorySyncServiceClient) CreateDirectoryReconciliation(ctx context.Context, req *corev1.CreateDirectoryReconciliationRequest) (*corev1.CreateDirectoryReconciliationResponse, error) {
+	res, err := c.inner.CreateDirectoryReconciliation(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
 // Create a SCIM token
 //
-// Create a bearer token for the identity provider. The token is returned only
-// once. A directory has at most two, so one can be rotated without downtime.
+// Create a bearer token for a directory's identity provider. The token is
+// returned only once. A directory has at most two, so one can be rotated
+// without downtime.
 func (c *DirectorySyncServiceClient) CreateSCIMToken(ctx context.Context, req *corev1.CreateSCIMTokenRequest) (*corev1.CreateSCIMTokenResponse, error) {
 	res, err := c.inner.CreateSCIMToken(ctx, connect.NewRequest(req))
 	if err != nil {
@@ -1141,12 +1168,24 @@ func (c *DirectorySyncServiceClient) CreateSCIMToken(ctx context.Context, req *c
 	return res.Msg, nil
 }
 
-// Delete the directory
+// Delete a directory
 //
-// Delete the organization's directory and revoke its tokens. The users and
-// groups it provisioned stay in Formal, and can be edited there again.
+// Delete a directory and revoke its tokens. The users and groups it
+// provisioned stay in Formal, and can be edited there again.
 func (c *DirectorySyncServiceClient) DeleteDirectory(ctx context.Context, req *corev1.DeleteDirectoryRequest) (*corev1.DeleteDirectoryResponse, error) {
 	res, err := c.inner.DeleteDirectory(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Delete a directory's identity provider connection
+//
+// Disconnect a directory from its identity provider's API. The directory
+// keeps its users and groups, and SCIM keeps working.
+func (c *DirectorySyncServiceClient) DeleteDirectoryIdpConnection(ctx context.Context, req *corev1.DeleteDirectoryIdpConnectionRequest) (*corev1.DeleteDirectoryIdpConnectionResponse, error) {
+	res, err := c.inner.DeleteDirectoryIdpConnection(ctx, connect.NewRequest(req))
 	if err != nil {
 		return nil, err
 	}
@@ -1165,12 +1204,76 @@ func (c *DirectorySyncServiceClient) DeleteSCIMToken(ctx context.Context, req *c
 	return res.Msg, nil
 }
 
-// Get the directory
+// Get a directory
 //
-// Get the organization's directory and its tokens. Not found when the
-// organization has none.
+// Get a directory and its tokens.
 func (c *DirectorySyncServiceClient) GetDirectory(ctx context.Context, req *corev1.GetDirectoryRequest) (*corev1.GetDirectoryResponse, error) {
 	res, err := c.inner.GetDirectory(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Get a directory's identity provider connection
+//
+// Get the connection to a directory's identity provider API, with its last
+// run. Fails with not found if the directory has none.
+func (c *DirectorySyncServiceClient) GetDirectoryIdpConnection(ctx context.Context, req *corev1.GetDirectoryIdpConnectionRequest) (*corev1.GetDirectoryIdpConnectionResponse, error) {
+	res, err := c.inner.GetDirectoryIdpConnection(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// List directories
+//
+// List the organization's directories and their tokens, oldest first.
+func (c *DirectorySyncServiceClient) ListDirectories(ctx context.Context, req *corev1.ListDirectoriesRequest) (*corev1.ListDirectoriesResponse, error) {
+	res, err := c.inner.ListDirectories(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// List the identity provider's groups
+//
+// List every group the identity provider has, to choose which to sync. They're
+// read with the given settings, which needn't be saved yet, so groups can be
+// chosen before the directory is first corrected. Fails with invalid argument
+// when the settings are for another identity provider than the directory's,
+// and with failed precondition and what to fix when the identity provider
+// refuses them.
+func (c *DirectorySyncServiceClient) ListDirectoryIdpGroups(ctx context.Context, req *corev1.ListDirectoryIdpGroupsRequest) (*corev1.ListDirectoryIdpGroupsResponse, error) {
+	res, err := c.inner.ListDirectoryIdpGroups(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Update a directory
+//
+// Rename a directory or change its identity provider. Fails with already
+// exists if another directory has the name, and with failed precondition when
+// changing the identity provider of a directory connected to its API.
+func (c *DirectorySyncServiceClient) UpdateDirectory(ctx context.Context, req *corev1.UpdateDirectoryRequest) (*corev1.UpdateDirectoryResponse, error) {
+	res, err := c.inner.UpdateDirectory(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Update a directory's identity provider connection
+//
+// Set the identity provider's settings. They're saved only once the identity
+// provider accepts them; otherwise this fails with failed precondition and
+// what to fix.
+func (c *DirectorySyncServiceClient) UpdateDirectoryIdpConnection(ctx context.Context, req *corev1.UpdateDirectoryIdpConnectionRequest) (*corev1.UpdateDirectoryIdpConnectionResponse, error) {
+	res, err := c.inner.UpdateDirectoryIdpConnection(ctx, connect.NewRequest(req))
 	if err != nil {
 		return nil, err
 	}
@@ -4577,7 +4680,7 @@ func (c *UserServiceClient) GetSSOConnection(ctx context.Context, req *corev1.Ge
 
 // Get sign-in methods
 //
-// How the organization's users sign in with Formal's own sign-in: emailed codes, its SSO connection,
+// How the organization's users sign in with Formal's own sign-in: emailed links, its SSO connection,
 // or both. Organizations that sign in through WorkOS keep their methods for when they switch.
 func (c *UserServiceClient) GetSignInMethods(ctx context.Context, req *corev1.GetSignInMethodsRequest) (*corev1.GetSignInMethodsResponse, error) {
 	res, err := c.inner.GetSignInMethods(ctx, connect.NewRequest(req))
@@ -4675,6 +4778,18 @@ func (c *UserServiceClient) UpdateSSOConnectionClientSecret(ctx context.Context,
 // through it, including sign-ins already in progress. Disabling is refused whenever deleting would be.
 func (c *UserServiceClient) UpdateSSOConnectionEnabled(ctx context.Context, req *corev1.UpdateSSOConnectionEnabledRequest) (*corev1.UpdateSSOConnectionEnabledResponse, error) {
 	res, err := c.inner.UpdateSSOConnectionEnabled(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Update SSO connection ID-JAG settings
+//
+// Set how an OIDC connection's identity provider manages users' access to apps through Identity
+// Assertion JWT Authorization Grants (ID-JAGs). Neither setting changes who can sign in.
+func (c *UserServiceClient) UpdateSSOConnectionIDJAGSettings(ctx context.Context, req *corev1.UpdateSSOConnectionIDJAGSettingsRequest) (*corev1.UpdateSSOConnectionIDJAGSettingsResponse, error) {
+	res, err := c.inner.UpdateSSOConnectionIDJAGSettings(ctx, connect.NewRequest(req))
 	if err != nil {
 		return nil, err
 	}

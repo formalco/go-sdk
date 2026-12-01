@@ -1659,7 +1659,7 @@ type User struct {
 	UpdatedAt             *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	GroupIds              []string               `protobuf:"bytes,10,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
 	FullName              string                 `protobuf:"bytes,11,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
-	// The organization's directory provisions this user: its name and deletion are changed in the identity provider.
+	// One of the organization's directories provisions this user: its name and deletion are changed in the identity provider.
 	ManagedByDirectory bool `protobuf:"varint,12,opt,name=managed_by_directory,json=managedByDirectory,proto3" json:"managed_by_directory,omitempty"`
 	// Deactivated users can't sign in or connect to resources.
 	Deactivated   bool `protobuf:"varint,13,opt,name=deactivated,proto3" json:"deactivated,omitempty"`
@@ -1824,7 +1824,7 @@ type Group struct {
 	TerminationProtection bool                   `protobuf:"varint,5,opt,name=termination_protection,json=terminationProtection,proto3" json:"termination_protection,omitempty"`
 	CreatedAt             *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt             *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	// The organization's directory provisions this group: its name, members and deletion are changed in the identity provider.
+	// One of the organization's directories provisions this group: its name, members and deletion are changed in the identity provider.
 	ManagedByDirectory bool `protobuf:"varint,8,opt,name=managed_by_directory,json=managedByDirectory,proto3" json:"managed_by_directory,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache

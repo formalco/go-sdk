@@ -91,6 +91,9 @@ const (
 	// UserServiceUpdateSSOConnectionEnabledProcedure is the fully-qualified name of the UserService's
 	// UpdateSSOConnectionEnabled RPC.
 	UserServiceUpdateSSOConnectionEnabledProcedure = "/core.v1.UserService/UpdateSSOConnectionEnabled"
+	// UserServiceUpdateSSOConnectionIDJAGSettingsProcedure is the fully-qualified name of the
+	// UserService's UpdateSSOConnectionIDJAGSettings RPC.
+	UserServiceUpdateSSOConnectionIDJAGSettingsProcedure = "/core.v1.UserService/UpdateSSOConnectionIDJAGSettings"
 	// UserServiceDeleteSSOConnectionProcedure is the fully-qualified name of the UserService's
 	// DeleteSSOConnection RPC.
 	UserServiceDeleteSSOConnectionProcedure = "/core.v1.UserService/DeleteSSOConnection"
@@ -180,7 +183,7 @@ type UserServiceClient interface {
 	UpdateHumanSignInSettings(context.Context, *connect.Request[v1.UpdateHumanSignInSettingsRequest]) (*connect.Response[v1.UpdateHumanSignInSettingsResponse], error)
 	// Get sign-in methods
 	//
-	// How the organization's users sign in with Formal's own sign-in: emailed codes, its SSO connection,
+	// How the organization's users sign in with Formal's own sign-in: emailed links, its SSO connection,
 	// or both. Organizations that sign in through WorkOS keep their methods for when they switch.
 	GetSignInMethods(context.Context, *connect.Request[v1.GetSignInMethodsRequest]) (*connect.Response[v1.GetSignInMethodsResponse], error)
 	// Update sign-in methods
@@ -216,6 +219,11 @@ type UserServiceClient interface {
 	// Enable or disable an SSO connection. A disabled connection keeps its settings, but nobody signs in
 	// through it, including sign-ins already in progress. Disabling is refused whenever deleting would be.
 	UpdateSSOConnectionEnabled(context.Context, *connect.Request[v1.UpdateSSOConnectionEnabledRequest]) (*connect.Response[v1.UpdateSSOConnectionEnabledResponse], error)
+	// Update SSO connection ID-JAG settings
+	//
+	// Set how an OIDC connection's identity provider manages users' access to apps through Identity
+	// Assertion JWT Authorization Grants (ID-JAGs). Neither setting changes who can sign in.
+	UpdateSSOConnectionIDJAGSettings(context.Context, *connect.Request[v1.UpdateSSOConnectionIDJAGSettingsRequest]) (*connect.Response[v1.UpdateSSOConnectionIDJAGSettingsResponse], error)
 	// Delete SSO connection
 	//
 	// Delete an SSO connection. Refused if the organization's users couldn't sign in without it: while the
@@ -396,6 +404,12 @@ func NewUserServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(userServiceMethods.ByName("UpdateSSOConnectionEnabled")),
 			connect.WithClientOptions(opts...),
 		),
+		updateSSOConnectionIDJAGSettings: connect.NewClient[v1.UpdateSSOConnectionIDJAGSettingsRequest, v1.UpdateSSOConnectionIDJAGSettingsResponse](
+			httpClient,
+			baseURL+UserServiceUpdateSSOConnectionIDJAGSettingsProcedure,
+			connect.WithSchema(userServiceMethods.ByName("UpdateSSOConnectionIDJAGSettings")),
+			connect.WithClientOptions(opts...),
+		),
 		deleteSSOConnection: connect.NewClient[v1.DeleteSSOConnectionRequest, v1.DeleteSSOConnectionResponse](
 			httpClient,
 			baseURL+UserServiceDeleteSSOConnectionProcedure,
@@ -451,35 +465,36 @@ func NewUserServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 
 // userServiceClient implements UserServiceClient.
 type userServiceClient struct {
-	createUser                      *connect.Client[v1.CreateUserRequest, v1.CreateUserResponse]
-	deleteUser                      *connect.Client[v1.DeleteUserRequest, v1.DeleteUserResponse]
-	updateUser                      *connect.Client[v1.UpdateUserRequest, v1.UpdateUserResponse]
-	updateUserExpiry                *connect.Client[v1.UpdateUserExpiryRequest, v1.UpdateUserExpiryResponse]
-	updateUserV2                    *connect.Client[v1.UpdateUserV2Request, v1.UpdateUserV2Response]
-	listUsers                       *connect.Client[v1.ListUsersRequest, v1.ListUsersResponse]
-	getUser                         *connect.Client[v1.GetUserRequest, v1.GetUserResponse]
-	deleteBlockedUser               *connect.Client[v1.DeleteBlockedUserRequest, v1.DeleteBlockedUserResponse]
-	createBlockedUser               *connect.Client[v1.CreateBlockedUserRequest, v1.CreateBlockedUserResponse]
-	getBlockedUser                  *connect.Client[v1.GetBlockedUserRequest, v1.GetBlockedUserResponse]
-	deleteHumanUserSessions         *connect.Client[v1.DeleteHumanUserSessionsRequest, v1.DeleteHumanUserSessionsResponse]
-	updateMachineUserPasswords      *connect.Client[v1.UpdateMachineUserPasswordsRequest, v1.UpdateMachineUserPasswordsResponse]
-	getHumanSignInSettings          *connect.Client[v1.GetHumanSignInSettingsRequest, v1.GetHumanSignInSettingsResponse]
-	updateHumanSignInSettings       *connect.Client[v1.UpdateHumanSignInSettingsRequest, v1.UpdateHumanSignInSettingsResponse]
-	getSignInMethods                *connect.Client[v1.GetSignInMethodsRequest, v1.GetSignInMethodsResponse]
-	updateSignInMethods             *connect.Client[v1.UpdateSignInMethodsRequest, v1.UpdateSignInMethodsResponse]
-	listSSOConnections              *connect.Client[v1.ListSSOConnectionsRequest, v1.ListSSOConnectionsResponse]
-	getSSOConnection                *connect.Client[v1.GetSSOConnectionRequest, v1.GetSSOConnectionResponse]
-	createSSOConnection             *connect.Client[v1.CreateSSOConnectionRequest, v1.CreateSSOConnectionResponse]
-	updateSSOConnectionClientSecret *connect.Client[v1.UpdateSSOConnectionClientSecretRequest, v1.UpdateSSOConnectionClientSecretResponse]
-	updateSSOConnectionEnabled      *connect.Client[v1.UpdateSSOConnectionEnabledRequest, v1.UpdateSSOConnectionEnabledResponse]
-	deleteSSOConnection             *connect.Client[v1.DeleteSSOConnectionRequest, v1.DeleteSSOConnectionResponse]
-	getMachineUserCredentials       *connect.Client[v1.GetMachineUserCredentialsRequest, v1.GetMachineUserCredentialsResponse]
-	createMachineUserPassword       *connect.Client[v1.CreateMachineUserPasswordRequest, v1.CreateMachineUserPasswordResponse]
-	createUserKey                   *connect.Client[v1.CreateUserKeyRequest, v1.CreateUserKeyResponse]
-	createHumanUserPassword         *connect.Client[v1.CreateHumanUserPasswordRequest, v1.CreateHumanUserPasswordResponse]
-	listUserExternalIds             *connect.Client[v1.ListUserExternalIdsRequest, v1.ListUserExternalIdsResponse]
-	createUserExternalId            *connect.Client[v1.CreateUserExternalIdRequest, v1.CreateUserExternalIdResponse]
-	deleteUserExternalId            *connect.Client[v1.DeleteUserExternalIdRequest, v1.DeleteUserExternalIdResponse]
+	createUser                       *connect.Client[v1.CreateUserRequest, v1.CreateUserResponse]
+	deleteUser                       *connect.Client[v1.DeleteUserRequest, v1.DeleteUserResponse]
+	updateUser                       *connect.Client[v1.UpdateUserRequest, v1.UpdateUserResponse]
+	updateUserExpiry                 *connect.Client[v1.UpdateUserExpiryRequest, v1.UpdateUserExpiryResponse]
+	updateUserV2                     *connect.Client[v1.UpdateUserV2Request, v1.UpdateUserV2Response]
+	listUsers                        *connect.Client[v1.ListUsersRequest, v1.ListUsersResponse]
+	getUser                          *connect.Client[v1.GetUserRequest, v1.GetUserResponse]
+	deleteBlockedUser                *connect.Client[v1.DeleteBlockedUserRequest, v1.DeleteBlockedUserResponse]
+	createBlockedUser                *connect.Client[v1.CreateBlockedUserRequest, v1.CreateBlockedUserResponse]
+	getBlockedUser                   *connect.Client[v1.GetBlockedUserRequest, v1.GetBlockedUserResponse]
+	deleteHumanUserSessions          *connect.Client[v1.DeleteHumanUserSessionsRequest, v1.DeleteHumanUserSessionsResponse]
+	updateMachineUserPasswords       *connect.Client[v1.UpdateMachineUserPasswordsRequest, v1.UpdateMachineUserPasswordsResponse]
+	getHumanSignInSettings           *connect.Client[v1.GetHumanSignInSettingsRequest, v1.GetHumanSignInSettingsResponse]
+	updateHumanSignInSettings        *connect.Client[v1.UpdateHumanSignInSettingsRequest, v1.UpdateHumanSignInSettingsResponse]
+	getSignInMethods                 *connect.Client[v1.GetSignInMethodsRequest, v1.GetSignInMethodsResponse]
+	updateSignInMethods              *connect.Client[v1.UpdateSignInMethodsRequest, v1.UpdateSignInMethodsResponse]
+	listSSOConnections               *connect.Client[v1.ListSSOConnectionsRequest, v1.ListSSOConnectionsResponse]
+	getSSOConnection                 *connect.Client[v1.GetSSOConnectionRequest, v1.GetSSOConnectionResponse]
+	createSSOConnection              *connect.Client[v1.CreateSSOConnectionRequest, v1.CreateSSOConnectionResponse]
+	updateSSOConnectionClientSecret  *connect.Client[v1.UpdateSSOConnectionClientSecretRequest, v1.UpdateSSOConnectionClientSecretResponse]
+	updateSSOConnectionEnabled       *connect.Client[v1.UpdateSSOConnectionEnabledRequest, v1.UpdateSSOConnectionEnabledResponse]
+	updateSSOConnectionIDJAGSettings *connect.Client[v1.UpdateSSOConnectionIDJAGSettingsRequest, v1.UpdateSSOConnectionIDJAGSettingsResponse]
+	deleteSSOConnection              *connect.Client[v1.DeleteSSOConnectionRequest, v1.DeleteSSOConnectionResponse]
+	getMachineUserCredentials        *connect.Client[v1.GetMachineUserCredentialsRequest, v1.GetMachineUserCredentialsResponse]
+	createMachineUserPassword        *connect.Client[v1.CreateMachineUserPasswordRequest, v1.CreateMachineUserPasswordResponse]
+	createUserKey                    *connect.Client[v1.CreateUserKeyRequest, v1.CreateUserKeyResponse]
+	createHumanUserPassword          *connect.Client[v1.CreateHumanUserPasswordRequest, v1.CreateHumanUserPasswordResponse]
+	listUserExternalIds              *connect.Client[v1.ListUserExternalIdsRequest, v1.ListUserExternalIdsResponse]
+	createUserExternalId             *connect.Client[v1.CreateUserExternalIdRequest, v1.CreateUserExternalIdResponse]
+	deleteUserExternalId             *connect.Client[v1.DeleteUserExternalIdRequest, v1.DeleteUserExternalIdResponse]
 }
 
 // CreateUser calls core.v1.UserService.CreateUser.
@@ -587,6 +602,11 @@ func (c *userServiceClient) UpdateSSOConnectionEnabled(ctx context.Context, req 
 	return c.updateSSOConnectionEnabled.CallUnary(ctx, req)
 }
 
+// UpdateSSOConnectionIDJAGSettings calls core.v1.UserService.UpdateSSOConnectionIDJAGSettings.
+func (c *userServiceClient) UpdateSSOConnectionIDJAGSettings(ctx context.Context, req *connect.Request[v1.UpdateSSOConnectionIDJAGSettingsRequest]) (*connect.Response[v1.UpdateSSOConnectionIDJAGSettingsResponse], error) {
+	return c.updateSSOConnectionIDJAGSettings.CallUnary(ctx, req)
+}
+
 // DeleteSSOConnection calls core.v1.UserService.DeleteSSOConnection.
 func (c *userServiceClient) DeleteSSOConnection(ctx context.Context, req *connect.Request[v1.DeleteSSOConnectionRequest]) (*connect.Response[v1.DeleteSSOConnectionResponse], error) {
 	return c.deleteSSOConnection.CallUnary(ctx, req)
@@ -690,7 +710,7 @@ type UserServiceHandler interface {
 	UpdateHumanSignInSettings(context.Context, *connect.Request[v1.UpdateHumanSignInSettingsRequest]) (*connect.Response[v1.UpdateHumanSignInSettingsResponse], error)
 	// Get sign-in methods
 	//
-	// How the organization's users sign in with Formal's own sign-in: emailed codes, its SSO connection,
+	// How the organization's users sign in with Formal's own sign-in: emailed links, its SSO connection,
 	// or both. Organizations that sign in through WorkOS keep their methods for when they switch.
 	GetSignInMethods(context.Context, *connect.Request[v1.GetSignInMethodsRequest]) (*connect.Response[v1.GetSignInMethodsResponse], error)
 	// Update sign-in methods
@@ -726,6 +746,11 @@ type UserServiceHandler interface {
 	// Enable or disable an SSO connection. A disabled connection keeps its settings, but nobody signs in
 	// through it, including sign-ins already in progress. Disabling is refused whenever deleting would be.
 	UpdateSSOConnectionEnabled(context.Context, *connect.Request[v1.UpdateSSOConnectionEnabledRequest]) (*connect.Response[v1.UpdateSSOConnectionEnabledResponse], error)
+	// Update SSO connection ID-JAG settings
+	//
+	// Set how an OIDC connection's identity provider manages users' access to apps through Identity
+	// Assertion JWT Authorization Grants (ID-JAGs). Neither setting changes who can sign in.
+	UpdateSSOConnectionIDJAGSettings(context.Context, *connect.Request[v1.UpdateSSOConnectionIDJAGSettingsRequest]) (*connect.Response[v1.UpdateSSOConnectionIDJAGSettingsResponse], error)
 	// Delete SSO connection
 	//
 	// Delete an SSO connection. Refused if the organization's users couldn't sign in without it: while the
@@ -902,6 +927,12 @@ func NewUserServiceHandler(svc UserServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(userServiceMethods.ByName("UpdateSSOConnectionEnabled")),
 		connect.WithHandlerOptions(opts...),
 	)
+	userServiceUpdateSSOConnectionIDJAGSettingsHandler := connect.NewUnaryHandler(
+		UserServiceUpdateSSOConnectionIDJAGSettingsProcedure,
+		svc.UpdateSSOConnectionIDJAGSettings,
+		connect.WithSchema(userServiceMethods.ByName("UpdateSSOConnectionIDJAGSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
 	userServiceDeleteSSOConnectionHandler := connect.NewUnaryHandler(
 		UserServiceDeleteSSOConnectionProcedure,
 		svc.DeleteSSOConnection,
@@ -996,6 +1027,8 @@ func NewUserServiceHandler(svc UserServiceHandler, opts ...connect.HandlerOption
 			userServiceUpdateSSOConnectionClientSecretHandler.ServeHTTP(w, r)
 		case UserServiceUpdateSSOConnectionEnabledProcedure:
 			userServiceUpdateSSOConnectionEnabledHandler.ServeHTTP(w, r)
+		case UserServiceUpdateSSOConnectionIDJAGSettingsProcedure:
+			userServiceUpdateSSOConnectionIDJAGSettingsHandler.ServeHTTP(w, r)
 		case UserServiceDeleteSSOConnectionProcedure:
 			userServiceDeleteSSOConnectionHandler.ServeHTTP(w, r)
 		case UserServiceGetMachineUserCredentialsProcedure:
@@ -1103,6 +1136,10 @@ func (UnimplementedUserServiceHandler) UpdateSSOConnectionClientSecret(context.C
 
 func (UnimplementedUserServiceHandler) UpdateSSOConnectionEnabled(context.Context, *connect.Request[v1.UpdateSSOConnectionEnabledRequest]) (*connect.Response[v1.UpdateSSOConnectionEnabledResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.UserService.UpdateSSOConnectionEnabled is not implemented"))
+}
+
+func (UnimplementedUserServiceHandler) UpdateSSOConnectionIDJAGSettings(context.Context, *connect.Request[v1.UpdateSSOConnectionIDJAGSettingsRequest]) (*connect.Response[v1.UpdateSSOConnectionIDJAGSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.UserService.UpdateSSOConnectionIDJAGSettings is not implemented"))
 }
 
 func (UnimplementedUserServiceHandler) DeleteSSOConnection(context.Context, *connect.Request[v1.DeleteSSOConnectionRequest]) (*connect.Response[v1.DeleteSSOConnectionResponse], error) {

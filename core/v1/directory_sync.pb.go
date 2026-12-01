@@ -23,17 +23,85 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Directory is where the organization's identity provider provisions its users
-// and groups over SCIM. Only organizations that sign in with Formal's own
-// sign-in can have one, and each has at most one.
+// DirectoryProvider is the identity provider that provisions a directory.
+type DirectoryProvider int32
+
+const (
+	DirectoryProvider_DIRECTORY_PROVIDER_UNSPECIFIED      DirectoryProvider = 0
+	DirectoryProvider_DIRECTORY_PROVIDER_OKTA             DirectoryProvider = 1
+	DirectoryProvider_DIRECTORY_PROVIDER_ENTRA_ID         DirectoryProvider = 2
+	DirectoryProvider_DIRECTORY_PROVIDER_GOOGLE_WORKSPACE DirectoryProvider = 3
+	DirectoryProvider_DIRECTORY_PROVIDER_OTHER            DirectoryProvider = 4
+)
+
+// Enum value maps for DirectoryProvider.
+var (
+	DirectoryProvider_name = map[int32]string{
+		0: "DIRECTORY_PROVIDER_UNSPECIFIED",
+		1: "DIRECTORY_PROVIDER_OKTA",
+		2: "DIRECTORY_PROVIDER_ENTRA_ID",
+		3: "DIRECTORY_PROVIDER_GOOGLE_WORKSPACE",
+		4: "DIRECTORY_PROVIDER_OTHER",
+	}
+	DirectoryProvider_value = map[string]int32{
+		"DIRECTORY_PROVIDER_UNSPECIFIED":      0,
+		"DIRECTORY_PROVIDER_OKTA":             1,
+		"DIRECTORY_PROVIDER_ENTRA_ID":         2,
+		"DIRECTORY_PROVIDER_GOOGLE_WORKSPACE": 3,
+		"DIRECTORY_PROVIDER_OTHER":            4,
+	}
+)
+
+func (x DirectoryProvider) Enum() *DirectoryProvider {
+	p := new(DirectoryProvider)
+	*p = x
+	return p
+}
+
+func (x DirectoryProvider) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DirectoryProvider) Descriptor() protoreflect.EnumDescriptor {
+	return file_core_v1_directory_sync_proto_enumTypes[0].Descriptor()
+}
+
+func (DirectoryProvider) Type() protoreflect.EnumType {
+	return &file_core_v1_directory_sync_proto_enumTypes[0]
+}
+
+func (x DirectoryProvider) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DirectoryProvider.Descriptor instead.
+func (DirectoryProvider) EnumDescriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{0}
+}
+
+// Directory is where one of the organization's identity providers provisions
+// its users and groups, over SCIM or through Formal reading its API. Only
+// organizations that sign in with Formal's own sign-in can have them. A user or
+// group belongs to the first directory that provisions it; another directory
+// sending the same email is refused.
 type Directory struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The SCIM base URL to configure in the identity provider.
-	ScimBaseUrl   string                 `protobuf:"bytes,2,opt,name=scim_base_url,json=scimBaseUrl,proto3" json:"scim_base_url,omitempty"`
-	Tokens        []*SCIMToken           `protobuf:"bytes,3,rep,name=tokens,proto3" json:"tokens,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// Unique within the organization, whatever its case.
+	DisplayName string `protobuf:"bytes,6,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	// The SCIM base URL to configure in the identity provider. Every directory in
+	// the organization has the same one; the token says which directory it is.
+	ScimBaseUrl string                 `protobuf:"bytes,2,opt,name=scim_base_url,json=scimBaseUrl,proto3" json:"scim_base_url,omitempty"`
+	Tokens      []*SCIMToken           `protobuf:"bytes,3,rep,name=tokens,proto3" json:"tokens,omitempty"`
+	CreatedAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Provider    DirectoryProvider      `protobuf:"varint,7,opt,name=provider,proto3,enum=core.v1.DirectoryProvider" json:"provider,omitempty"`
+	// Whether the directory can be connected to its identity provider's API.
+	IdpConnectionSupported bool `protobuf:"varint,8,opt,name=idp_connection_supported,json=idpConnectionSupported,proto3" json:"idp_connection_supported,omitempty"`
+	// Whether the identity provider sends changes over SCIM. Google Workspace
+	// doesn't: its directories are filled only by reading its API, and refuse
+	// SCIM tokens.
+	ScimSupported bool `protobuf:"varint,9,opt,name=scim_supported,json=scimSupported,proto3" json:"scim_supported,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -75,6 +143,13 @@ func (x *Directory) GetId() string {
 	return ""
 }
 
+func (x *Directory) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
 func (x *Directory) GetScimBaseUrl() string {
 	if x != nil {
 		return x.ScimBaseUrl
@@ -101,6 +176,27 @@ func (x *Directory) GetUpdatedAt() *timestamppb.Timestamp {
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *Directory) GetProvider() DirectoryProvider {
+	if x != nil {
+		return x.Provider
+	}
+	return DirectoryProvider_DIRECTORY_PROVIDER_UNSPECIFIED
+}
+
+func (x *Directory) GetIdpConnectionSupported() bool {
+	if x != nil {
+		return x.IdpConnectionSupported
+	}
+	return false
+}
+
+func (x *Directory) GetScimSupported() bool {
+	if x != nil {
+		return x.ScimSupported
+	}
+	return false
 }
 
 // SCIMToken is a bearer token the identity provider authenticates with. Tokens
@@ -176,15 +272,1368 @@ func (x *SCIMToken) GetLastUsedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// DirectoryIdpConnection connects a directory to its identity provider's API.
+// Formal reads what the identity provider provisions and corrects the directory
+// to match: every five minutes for identity providers that don't send changes
+// over SCIM, whose directories are filled only this way, and every hour for
+// those that do, so a change whose SCIM request never arrived is still applied.
+type DirectoryIdpConnection struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	DirectoryId string                 `protobuf:"bytes,2,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	// The directory's provider.
+	Provider DirectoryProvider `protobuf:"varint,3,opt,name=provider,proto3,enum=core.v1.DirectoryProvider" json:"provider,omitempty"`
+	// What to register with the identity provider.
+	//
+	// Types that are valid to be assigned to Setup:
+	//
+	//	*DirectoryIdpConnection_OktaSetup
+	//	*DirectoryIdpConnection_GoogleWorkspaceSetup
+	Setup isDirectoryIdpConnection_Setup `protobuf_oneof:"setup"`
+	// The identity provider's settings. Unset until they're entered; the
+	// directory isn't corrected until then.
+	//
+	// Types that are valid to be assigned to Config:
+	//
+	//	*DirectoryIdpConnection_OktaConfig
+	//	*DirectoryIdpConnection_GoogleWorkspaceConfig
+	Config isDirectoryIdpConnection_Config `protobuf_oneof:"config"`
+	// The ID of the user who created the connection.
+	CreatedBy string                 `protobuf:"bytes,6,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// Unset until a run has finished.
+	LastRun       *DirectoryReconciliation `protobuf:"bytes,9,opt,name=last_run,json=lastRun,proto3" json:"last_run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DirectoryIdpConnection) Reset() {
+	*x = DirectoryIdpConnection{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DirectoryIdpConnection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DirectoryIdpConnection) ProtoMessage() {}
+
+func (x *DirectoryIdpConnection) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DirectoryIdpConnection.ProtoReflect.Descriptor instead.
+func (*DirectoryIdpConnection) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DirectoryIdpConnection) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DirectoryIdpConnection) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+func (x *DirectoryIdpConnection) GetProvider() DirectoryProvider {
+	if x != nil {
+		return x.Provider
+	}
+	return DirectoryProvider_DIRECTORY_PROVIDER_UNSPECIFIED
+}
+
+func (x *DirectoryIdpConnection) GetSetup() isDirectoryIdpConnection_Setup {
+	if x != nil {
+		return x.Setup
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetOktaSetup() *OktaSetup {
+	if x != nil {
+		if x, ok := x.Setup.(*DirectoryIdpConnection_OktaSetup); ok {
+			return x.OktaSetup
+		}
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetGoogleWorkspaceSetup() *GoogleWorkspaceSetup {
+	if x != nil {
+		if x, ok := x.Setup.(*DirectoryIdpConnection_GoogleWorkspaceSetup); ok {
+			return x.GoogleWorkspaceSetup
+		}
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetConfig() isDirectoryIdpConnection_Config {
+	if x != nil {
+		return x.Config
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetOktaConfig() *OktaConfig {
+	if x != nil {
+		if x, ok := x.Config.(*DirectoryIdpConnection_OktaConfig); ok {
+			return x.OktaConfig
+		}
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetGoogleWorkspaceConfig() *GoogleWorkspaceConfig {
+	if x != nil {
+		if x, ok := x.Config.(*DirectoryIdpConnection_GoogleWorkspaceConfig); ok {
+			return x.GoogleWorkspaceConfig
+		}
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetCreatedBy() string {
+	if x != nil {
+		return x.CreatedBy
+	}
+	return ""
+}
+
+func (x *DirectoryIdpConnection) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *DirectoryIdpConnection) GetLastRun() *DirectoryReconciliation {
+	if x != nil {
+		return x.LastRun
+	}
+	return nil
+}
+
+type isDirectoryIdpConnection_Setup interface {
+	isDirectoryIdpConnection_Setup()
+}
+
+type DirectoryIdpConnection_OktaSetup struct {
+	OktaSetup *OktaSetup `protobuf:"bytes,4,opt,name=okta_setup,json=oktaSetup,proto3,oneof"`
+}
+
+type DirectoryIdpConnection_GoogleWorkspaceSetup struct {
+	GoogleWorkspaceSetup *GoogleWorkspaceSetup `protobuf:"bytes,10,opt,name=google_workspace_setup,json=googleWorkspaceSetup,proto3,oneof"`
+}
+
+func (*DirectoryIdpConnection_OktaSetup) isDirectoryIdpConnection_Setup() {}
+
+func (*DirectoryIdpConnection_GoogleWorkspaceSetup) isDirectoryIdpConnection_Setup() {}
+
+type isDirectoryIdpConnection_Config interface {
+	isDirectoryIdpConnection_Config()
+}
+
+type DirectoryIdpConnection_OktaConfig struct {
+	OktaConfig *OktaConfig `protobuf:"bytes,5,opt,name=okta_config,json=oktaConfig,proto3,oneof"`
+}
+
+type DirectoryIdpConnection_GoogleWorkspaceConfig struct {
+	GoogleWorkspaceConfig *GoogleWorkspaceConfig `protobuf:"bytes,11,opt,name=google_workspace_config,json=googleWorkspaceConfig,proto3,oneof"`
+}
+
+func (*DirectoryIdpConnection_OktaConfig) isDirectoryIdpConnection_Config() {}
+
+func (*DirectoryIdpConnection_GoogleWorkspaceConfig) isDirectoryIdpConnection_Config() {}
+
+// OktaSetup is what to register with the Okta API service app the connection
+// signs in as.
+type OktaSetup struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The public key to add to the API service app, as a JWK.
+	PublicJwk string `protobuf:"bytes,1,opt,name=public_jwk,json=publicJwk,proto3" json:"public_jwk,omitempty"`
+	// The scopes to grant the API service app.
+	Scopes        []string `protobuf:"bytes,2,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OktaSetup) Reset() {
+	*x = OktaSetup{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OktaSetup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OktaSetup) ProtoMessage() {}
+
+func (x *OktaSetup) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OktaSetup.ProtoReflect.Descriptor instead.
+func (*OktaSetup) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *OktaSetup) GetPublicJwk() string {
+	if x != nil {
+		return x.PublicJwk
+	}
+	return ""
+}
+
+func (x *OktaSetup) GetScopes() []string {
+	if x != nil {
+		return x.Scopes
+	}
+	return nil
+}
+
+type OktaConfig struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Okta org's domain, such as example.okta.com.
+	Domain string `protobuf:"bytes,1,opt,name=domain,proto3" json:"domain,omitempty"`
+	// The client ID of the API service app.
+	ClientId string `protobuf:"bytes,2,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	// The ID of the app integration that provisions the directory.
+	AppId         string `protobuf:"bytes,3,opt,name=app_id,json=appId,proto3" json:"app_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OktaConfig) Reset() {
+	*x = OktaConfig{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OktaConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OktaConfig) ProtoMessage() {}
+
+func (x *OktaConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OktaConfig.ProtoReflect.Descriptor instead.
+func (*OktaConfig) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *OktaConfig) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+func (x *OktaConfig) GetClientId() string {
+	if x != nil {
+		return x.ClientId
+	}
+	return ""
+}
+
+func (x *OktaConfig) GetAppId() string {
+	if x != nil {
+		return x.AppId
+	}
+	return ""
+}
+
+// GoogleWorkspaceSetup is what to upload to the service account the connection
+// signs in as. The service account needs an admin role with the Users > Read
+// and Groups > Read Admin API privileges.
+type GoogleWorkspaceSetup struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The certificate to upload as one of the service account's keys, in PEM. It
+	// doesn't expire.
+	Certificate   string `protobuf:"bytes,1,opt,name=certificate,proto3" json:"certificate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GoogleWorkspaceSetup) Reset() {
+	*x = GoogleWorkspaceSetup{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GoogleWorkspaceSetup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GoogleWorkspaceSetup) ProtoMessage() {}
+
+func (x *GoogleWorkspaceSetup) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GoogleWorkspaceSetup.ProtoReflect.Descriptor instead.
+func (*GoogleWorkspaceSetup) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GoogleWorkspaceSetup) GetCertificate() string {
+	if x != nil {
+		return x.Certificate
+	}
+	return ""
+}
+
+type GoogleWorkspaceConfig struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The email of the service account the certificate is uploaded to.
+	ServiceAccount string `protobuf:"bytes,1,opt,name=service_account,json=serviceAccount,proto3" json:"service_account,omitempty"`
+	// The Google Workspace account's customer ID, such as C01abcd23.
+	CustomerId string `protobuf:"bytes,3,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	// The IDs of the groups to sync, with their direct members. Empty syncs
+	// every user and group.
+	GroupIds      []string `protobuf:"bytes,2,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GoogleWorkspaceConfig) Reset() {
+	*x = GoogleWorkspaceConfig{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GoogleWorkspaceConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GoogleWorkspaceConfig) ProtoMessage() {}
+
+func (x *GoogleWorkspaceConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GoogleWorkspaceConfig.ProtoReflect.Descriptor instead.
+func (*GoogleWorkspaceConfig) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GoogleWorkspaceConfig) GetServiceAccount() string {
+	if x != nil {
+		return x.ServiceAccount
+	}
+	return ""
+}
+
+func (x *GoogleWorkspaceConfig) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *GoogleWorkspaceConfig) GetGroupIds() []string {
+	if x != nil {
+		return x.GroupIds
+	}
+	return nil
+}
+
+// DirectoryIdpGroup is one of the identity provider's groups, which can be
+// chosen to sync.
+type DirectoryIdpGroup struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Can be empty.
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Email         string `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DirectoryIdpGroup) Reset() {
+	*x = DirectoryIdpGroup{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DirectoryIdpGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DirectoryIdpGroup) ProtoMessage() {}
+
+func (x *DirectoryIdpGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DirectoryIdpGroup.ProtoReflect.Descriptor instead.
+func (*DirectoryIdpGroup) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DirectoryIdpGroup) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DirectoryIdpGroup) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DirectoryIdpGroup) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+// DirectoryReconciliation is one run correcting a directory.
+type DirectoryReconciliation struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	FinishedAt *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	Succeeded  bool                   `protobuf:"varint,2,opt,name=succeeded,proto3" json:"succeeded,omitempty"`
+	// Why the run failed, and what to fix if anything. Unset when it succeeded.
+	Error        string `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
+	CreatedUsers int32  `protobuf:"varint,4,opt,name=created_users,json=createdUsers,proto3" json:"created_users,omitempty"`
+	UpdatedUsers int32  `protobuf:"varint,5,opt,name=updated_users,json=updatedUsers,proto3" json:"updated_users,omitempty"`
+	// Users the identity provider stopped provisioning. Termination-protected
+	// users are kept, the rest are deleted.
+	RemovedUsers  int32 `protobuf:"varint,6,opt,name=removed_users,json=removedUsers,proto3" json:"removed_users,omitempty"`
+	ChangedGroups int32 `protobuf:"varint,7,opt,name=changed_groups,json=changedGroups,proto3" json:"changed_groups,omitempty"`
+	// Changes left alone because the identity provider pushed them while the run
+	// was reading it. The next run checks them again.
+	Skipped int32 `protobuf:"varint,8,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	// What the run found but couldn't correct, at most 100.
+	Unresolved []*DirectoryReconciliationFinding `protobuf:"bytes,9,rep,name=unresolved,proto3" json:"unresolved,omitempty"`
+	// How many findings there were, including those not listed.
+	UnresolvedCount int32 `protobuf:"varint,10,opt,name=unresolved_count,json=unresolvedCount,proto3" json:"unresolved_count,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *DirectoryReconciliation) Reset() {
+	*x = DirectoryReconciliation{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DirectoryReconciliation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DirectoryReconciliation) ProtoMessage() {}
+
+func (x *DirectoryReconciliation) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DirectoryReconciliation.ProtoReflect.Descriptor instead.
+func (*DirectoryReconciliation) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DirectoryReconciliation) GetFinishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return nil
+}
+
+func (x *DirectoryReconciliation) GetSucceeded() bool {
+	if x != nil {
+		return x.Succeeded
+	}
+	return false
+}
+
+func (x *DirectoryReconciliation) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *DirectoryReconciliation) GetCreatedUsers() int32 {
+	if x != nil {
+		return x.CreatedUsers
+	}
+	return 0
+}
+
+func (x *DirectoryReconciliation) GetUpdatedUsers() int32 {
+	if x != nil {
+		return x.UpdatedUsers
+	}
+	return 0
+}
+
+func (x *DirectoryReconciliation) GetRemovedUsers() int32 {
+	if x != nil {
+		return x.RemovedUsers
+	}
+	return 0
+}
+
+func (x *DirectoryReconciliation) GetChangedGroups() int32 {
+	if x != nil {
+		return x.ChangedGroups
+	}
+	return 0
+}
+
+func (x *DirectoryReconciliation) GetSkipped() int32 {
+	if x != nil {
+		return x.Skipped
+	}
+	return 0
+}
+
+func (x *DirectoryReconciliation) GetUnresolved() []*DirectoryReconciliationFinding {
+	if x != nil {
+		return x.Unresolved
+	}
+	return nil
+}
+
+func (x *DirectoryReconciliation) GetUnresolvedCount() int32 {
+	if x != nil {
+		return x.UnresolvedCount
+	}
+	return 0
+}
+
+type DirectoryReconciliationFinding struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The user's userName, when the finding is about a user.
+	User string `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	// The group's display name, when the finding is about a group.
+	Group         string `protobuf:"bytes,2,opt,name=group,proto3" json:"group,omitempty"`
+	Reason        string `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DirectoryReconciliationFinding) Reset() {
+	*x = DirectoryReconciliationFinding{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DirectoryReconciliationFinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DirectoryReconciliationFinding) ProtoMessage() {}
+
+func (x *DirectoryReconciliationFinding) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DirectoryReconciliationFinding.ProtoReflect.Descriptor instead.
+func (*DirectoryReconciliationFinding) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DirectoryReconciliationFinding) GetUser() string {
+	if x != nil {
+		return x.User
+	}
+	return ""
+}
+
+func (x *DirectoryReconciliationFinding) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
+func (x *DirectoryReconciliationFinding) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type GetDirectoryIdpConnectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId   string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDirectoryIdpConnectionRequest) Reset() {
+	*x = GetDirectoryIdpConnectionRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDirectoryIdpConnectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDirectoryIdpConnectionRequest) ProtoMessage() {}
+
+func (x *GetDirectoryIdpConnectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDirectoryIdpConnectionRequest.ProtoReflect.Descriptor instead.
+func (*GetDirectoryIdpConnectionRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetDirectoryIdpConnectionRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+type GetDirectoryIdpConnectionResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Connection    *DirectoryIdpConnection `protobuf:"bytes,1,opt,name=connection,proto3" json:"connection,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDirectoryIdpConnectionResponse) Reset() {
+	*x = GetDirectoryIdpConnectionResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDirectoryIdpConnectionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDirectoryIdpConnectionResponse) ProtoMessage() {}
+
+func (x *GetDirectoryIdpConnectionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDirectoryIdpConnectionResponse.ProtoReflect.Descriptor instead.
+func (*GetDirectoryIdpConnectionResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GetDirectoryIdpConnectionResponse) GetConnection() *DirectoryIdpConnection {
+	if x != nil {
+		return x.Connection
+	}
+	return nil
+}
+
+type CreateDirectoryIdpConnectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId   string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDirectoryIdpConnectionRequest) Reset() {
+	*x = CreateDirectoryIdpConnectionRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDirectoryIdpConnectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDirectoryIdpConnectionRequest) ProtoMessage() {}
+
+func (x *CreateDirectoryIdpConnectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDirectoryIdpConnectionRequest.ProtoReflect.Descriptor instead.
+func (*CreateDirectoryIdpConnectionRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CreateDirectoryIdpConnectionRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+type CreateDirectoryIdpConnectionResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Connection    *DirectoryIdpConnection `protobuf:"bytes,1,opt,name=connection,proto3" json:"connection,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDirectoryIdpConnectionResponse) Reset() {
+	*x = CreateDirectoryIdpConnectionResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDirectoryIdpConnectionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDirectoryIdpConnectionResponse) ProtoMessage() {}
+
+func (x *CreateDirectoryIdpConnectionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDirectoryIdpConnectionResponse.ProtoReflect.Descriptor instead.
+func (*CreateDirectoryIdpConnectionResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *CreateDirectoryIdpConnectionResponse) GetConnection() *DirectoryIdpConnection {
+	if x != nil {
+		return x.Connection
+	}
+	return nil
+}
+
+type UpdateDirectoryIdpConnectionRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	// Must be for the directory's provider.
+	//
+	// Types that are valid to be assigned to Config:
+	//
+	//	*UpdateDirectoryIdpConnectionRequest_Okta
+	//	*UpdateDirectoryIdpConnectionRequest_GoogleWorkspace
+	Config        isUpdateDirectoryIdpConnectionRequest_Config `protobuf_oneof:"config"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateDirectoryIdpConnectionRequest) Reset() {
+	*x = UpdateDirectoryIdpConnectionRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateDirectoryIdpConnectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateDirectoryIdpConnectionRequest) ProtoMessage() {}
+
+func (x *UpdateDirectoryIdpConnectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateDirectoryIdpConnectionRequest.ProtoReflect.Descriptor instead.
+func (*UpdateDirectoryIdpConnectionRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *UpdateDirectoryIdpConnectionRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+func (x *UpdateDirectoryIdpConnectionRequest) GetConfig() isUpdateDirectoryIdpConnectionRequest_Config {
+	if x != nil {
+		return x.Config
+	}
+	return nil
+}
+
+func (x *UpdateDirectoryIdpConnectionRequest) GetOkta() *OktaConfig {
+	if x != nil {
+		if x, ok := x.Config.(*UpdateDirectoryIdpConnectionRequest_Okta); ok {
+			return x.Okta
+		}
+	}
+	return nil
+}
+
+func (x *UpdateDirectoryIdpConnectionRequest) GetGoogleWorkspace() *GoogleWorkspaceConfig {
+	if x != nil {
+		if x, ok := x.Config.(*UpdateDirectoryIdpConnectionRequest_GoogleWorkspace); ok {
+			return x.GoogleWorkspace
+		}
+	}
+	return nil
+}
+
+type isUpdateDirectoryIdpConnectionRequest_Config interface {
+	isUpdateDirectoryIdpConnectionRequest_Config()
+}
+
+type UpdateDirectoryIdpConnectionRequest_Okta struct {
+	Okta *OktaConfig `protobuf:"bytes,2,opt,name=okta,proto3,oneof"`
+}
+
+type UpdateDirectoryIdpConnectionRequest_GoogleWorkspace struct {
+	GoogleWorkspace *GoogleWorkspaceConfig `protobuf:"bytes,3,opt,name=google_workspace,json=googleWorkspace,proto3,oneof"`
+}
+
+func (*UpdateDirectoryIdpConnectionRequest_Okta) isUpdateDirectoryIdpConnectionRequest_Config() {}
+
+func (*UpdateDirectoryIdpConnectionRequest_GoogleWorkspace) isUpdateDirectoryIdpConnectionRequest_Config() {
+}
+
+type UpdateDirectoryIdpConnectionResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Connection    *DirectoryIdpConnection `protobuf:"bytes,1,opt,name=connection,proto3" json:"connection,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateDirectoryIdpConnectionResponse) Reset() {
+	*x = UpdateDirectoryIdpConnectionResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateDirectoryIdpConnectionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateDirectoryIdpConnectionResponse) ProtoMessage() {}
+
+func (x *UpdateDirectoryIdpConnectionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateDirectoryIdpConnectionResponse.ProtoReflect.Descriptor instead.
+func (*UpdateDirectoryIdpConnectionResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *UpdateDirectoryIdpConnectionResponse) GetConnection() *DirectoryIdpConnection {
+	if x != nil {
+		return x.Connection
+	}
+	return nil
+}
+
+type ListDirectoryIdpGroupsRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	// The settings to read the groups with; the groups they choose are ignored.
+	// Must be for the directory's provider.
+	//
+	// Types that are valid to be assigned to Config:
+	//
+	//	*ListDirectoryIdpGroupsRequest_GoogleWorkspace
+	Config        isListDirectoryIdpGroupsRequest_Config `protobuf_oneof:"config"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDirectoryIdpGroupsRequest) Reset() {
+	*x = ListDirectoryIdpGroupsRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDirectoryIdpGroupsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDirectoryIdpGroupsRequest) ProtoMessage() {}
+
+func (x *ListDirectoryIdpGroupsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDirectoryIdpGroupsRequest.ProtoReflect.Descriptor instead.
+func (*ListDirectoryIdpGroupsRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListDirectoryIdpGroupsRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+func (x *ListDirectoryIdpGroupsRequest) GetConfig() isListDirectoryIdpGroupsRequest_Config {
+	if x != nil {
+		return x.Config
+	}
+	return nil
+}
+
+func (x *ListDirectoryIdpGroupsRequest) GetGoogleWorkspace() *GoogleWorkspaceConfig {
+	if x != nil {
+		if x, ok := x.Config.(*ListDirectoryIdpGroupsRequest_GoogleWorkspace); ok {
+			return x.GoogleWorkspace
+		}
+	}
+	return nil
+}
+
+type isListDirectoryIdpGroupsRequest_Config interface {
+	isListDirectoryIdpGroupsRequest_Config()
+}
+
+type ListDirectoryIdpGroupsRequest_GoogleWorkspace struct {
+	GoogleWorkspace *GoogleWorkspaceConfig `protobuf:"bytes,2,opt,name=google_workspace,json=googleWorkspace,proto3,oneof"`
+}
+
+func (*ListDirectoryIdpGroupsRequest_GoogleWorkspace) isListDirectoryIdpGroupsRequest_Config() {}
+
+type ListDirectoryIdpGroupsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Groups        []*DirectoryIdpGroup   `protobuf:"bytes,1,rep,name=groups,proto3" json:"groups,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDirectoryIdpGroupsResponse) Reset() {
+	*x = ListDirectoryIdpGroupsResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDirectoryIdpGroupsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDirectoryIdpGroupsResponse) ProtoMessage() {}
+
+func (x *ListDirectoryIdpGroupsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDirectoryIdpGroupsResponse.ProtoReflect.Descriptor instead.
+func (*ListDirectoryIdpGroupsResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListDirectoryIdpGroupsResponse) GetGroups() []*DirectoryIdpGroup {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+type DeleteDirectoryIdpConnectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId   string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteDirectoryIdpConnectionRequest) Reset() {
+	*x = DeleteDirectoryIdpConnectionRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteDirectoryIdpConnectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteDirectoryIdpConnectionRequest) ProtoMessage() {}
+
+func (x *DeleteDirectoryIdpConnectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteDirectoryIdpConnectionRequest.ProtoReflect.Descriptor instead.
+func (*DeleteDirectoryIdpConnectionRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *DeleteDirectoryIdpConnectionRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+type DeleteDirectoryIdpConnectionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteDirectoryIdpConnectionResponse) Reset() {
+	*x = DeleteDirectoryIdpConnectionResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteDirectoryIdpConnectionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteDirectoryIdpConnectionResponse) ProtoMessage() {}
+
+func (x *DeleteDirectoryIdpConnectionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteDirectoryIdpConnectionResponse.ProtoReflect.Descriptor instead.
+func (*DeleteDirectoryIdpConnectionResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{19}
+}
+
+type CreateDirectoryReconciliationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId   string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDirectoryReconciliationRequest) Reset() {
+	*x = CreateDirectoryReconciliationRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDirectoryReconciliationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDirectoryReconciliationRequest) ProtoMessage() {}
+
+func (x *CreateDirectoryReconciliationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDirectoryReconciliationRequest.ProtoReflect.Descriptor instead.
+func (*CreateDirectoryReconciliationRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *CreateDirectoryReconciliationRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
+}
+
+type CreateDirectoryReconciliationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDirectoryReconciliationResponse) Reset() {
+	*x = CreateDirectoryReconciliationResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDirectoryReconciliationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDirectoryReconciliationResponse) ProtoMessage() {}
+
+func (x *CreateDirectoryReconciliationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDirectoryReconciliationResponse.ProtoReflect.Descriptor instead.
+func (*CreateDirectoryReconciliationResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{21}
+}
+
+type ListDirectoriesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDirectoriesRequest) Reset() {
+	*x = ListDirectoriesRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDirectoriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDirectoriesRequest) ProtoMessage() {}
+
+func (x *ListDirectoriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDirectoriesRequest.ProtoReflect.Descriptor instead.
+func (*ListDirectoriesRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{22}
+}
+
+type ListDirectoriesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Directories   []*Directory           `protobuf:"bytes,1,rep,name=directories,proto3" json:"directories,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDirectoriesResponse) Reset() {
+	*x = ListDirectoriesResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDirectoriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDirectoriesResponse) ProtoMessage() {}
+
+func (x *ListDirectoriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDirectoriesResponse.ProtoReflect.Descriptor instead.
+func (*ListDirectoriesResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ListDirectoriesResponse) GetDirectories() []*Directory {
+	if x != nil {
+		return x.Directories
+	}
+	return nil
+}
+
 type GetDirectoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetDirectoryRequest) Reset() {
 	*x = GetDirectoryRequest{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[2]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -196,7 +1645,7 @@ func (x *GetDirectoryRequest) String() string {
 func (*GetDirectoryRequest) ProtoMessage() {}
 
 func (x *GetDirectoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[2]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -209,7 +1658,14 @@ func (x *GetDirectoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDirectoryRequest.ProtoReflect.Descriptor instead.
 func (*GetDirectoryRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{2}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *GetDirectoryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
 }
 
 type GetDirectoryResponse struct {
@@ -221,7 +1677,7 @@ type GetDirectoryResponse struct {
 
 func (x *GetDirectoryResponse) Reset() {
 	*x = GetDirectoryResponse{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[3]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -233,7 +1689,7 @@ func (x *GetDirectoryResponse) String() string {
 func (*GetDirectoryResponse) ProtoMessage() {}
 
 func (x *GetDirectoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[3]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -246,7 +1702,7 @@ func (x *GetDirectoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDirectoryResponse.ProtoReflect.Descriptor instead.
 func (*GetDirectoryResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{3}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetDirectoryResponse) GetDirectory() *Directory {
@@ -258,13 +1714,15 @@ func (x *GetDirectoryResponse) GetDirectory() *Directory {
 
 type CreateDirectoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	DisplayName   string                 `protobuf:"bytes,1,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Provider      DirectoryProvider      `protobuf:"varint,2,opt,name=provider,proto3,enum=core.v1.DirectoryProvider" json:"provider,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateDirectoryRequest) Reset() {
 	*x = CreateDirectoryRequest{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[4]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -276,7 +1734,7 @@ func (x *CreateDirectoryRequest) String() string {
 func (*CreateDirectoryRequest) ProtoMessage() {}
 
 func (x *CreateDirectoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[4]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -289,7 +1747,21 @@ func (x *CreateDirectoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDirectoryRequest.ProtoReflect.Descriptor instead.
 func (*CreateDirectoryRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{4}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *CreateDirectoryRequest) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *CreateDirectoryRequest) GetProvider() DirectoryProvider {
+	if x != nil {
+		return x.Provider
+	}
+	return DirectoryProvider_DIRECTORY_PROVIDER_UNSPECIFIED
 }
 
 type CreateDirectoryResponse struct {
@@ -301,7 +1773,7 @@ type CreateDirectoryResponse struct {
 
 func (x *CreateDirectoryResponse) Reset() {
 	*x = CreateDirectoryResponse{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[5]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -313,7 +1785,7 @@ func (x *CreateDirectoryResponse) String() string {
 func (*CreateDirectoryResponse) ProtoMessage() {}
 
 func (x *CreateDirectoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[5]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -326,7 +1798,7 @@ func (x *CreateDirectoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDirectoryResponse.ProtoReflect.Descriptor instead.
 func (*CreateDirectoryResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{5}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CreateDirectoryResponse) GetDirectory() *Directory {
@@ -336,15 +1808,120 @@ func (x *CreateDirectoryResponse) GetDirectory() *Directory {
 	return nil
 }
 
+type UpdateDirectoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	DisplayName   *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3,oneof" json:"display_name,omitempty"`
+	Provider      *DirectoryProvider     `protobuf:"varint,3,opt,name=provider,proto3,enum=core.v1.DirectoryProvider,oneof" json:"provider,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateDirectoryRequest) Reset() {
+	*x = UpdateDirectoryRequest{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateDirectoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateDirectoryRequest) ProtoMessage() {}
+
+func (x *UpdateDirectoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateDirectoryRequest.ProtoReflect.Descriptor instead.
+func (*UpdateDirectoryRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *UpdateDirectoryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateDirectoryRequest) GetDisplayName() string {
+	if x != nil && x.DisplayName != nil {
+		return *x.DisplayName
+	}
+	return ""
+}
+
+func (x *UpdateDirectoryRequest) GetProvider() DirectoryProvider {
+	if x != nil && x.Provider != nil {
+		return *x.Provider
+	}
+	return DirectoryProvider_DIRECTORY_PROVIDER_UNSPECIFIED
+}
+
+type UpdateDirectoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Directory     *Directory             `protobuf:"bytes,1,opt,name=directory,proto3" json:"directory,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateDirectoryResponse) Reset() {
+	*x = UpdateDirectoryResponse{}
+	mi := &file_core_v1_directory_sync_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateDirectoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateDirectoryResponse) ProtoMessage() {}
+
+func (x *UpdateDirectoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_directory_sync_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateDirectoryResponse.ProtoReflect.Descriptor instead.
+func (*UpdateDirectoryResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *UpdateDirectoryResponse) GetDirectory() *Directory {
+	if x != nil {
+		return x.Directory
+	}
+	return nil
+}
+
 type DeleteDirectoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DeleteDirectoryRequest) Reset() {
 	*x = DeleteDirectoryRequest{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[6]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -356,7 +1933,7 @@ func (x *DeleteDirectoryRequest) String() string {
 func (*DeleteDirectoryRequest) ProtoMessage() {}
 
 func (x *DeleteDirectoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[6]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -369,7 +1946,14 @@ func (x *DeleteDirectoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDirectoryRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDirectoryRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{6}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *DeleteDirectoryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
 }
 
 type DeleteDirectoryResponse struct {
@@ -380,7 +1964,7 @@ type DeleteDirectoryResponse struct {
 
 func (x *DeleteDirectoryResponse) Reset() {
 	*x = DeleteDirectoryResponse{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[7]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -392,7 +1976,7 @@ func (x *DeleteDirectoryResponse) String() string {
 func (*DeleteDirectoryResponse) ProtoMessage() {}
 
 func (x *DeleteDirectoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[7]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -405,18 +1989,19 @@ func (x *DeleteDirectoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDirectoryResponse.ProtoReflect.Descriptor instead.
 func (*DeleteDirectoryResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{7}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{31}
 }
 
 type CreateSCIMTokenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	DirectoryId   string                 `protobuf:"bytes,1,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateSCIMTokenRequest) Reset() {
 	*x = CreateSCIMTokenRequest{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[8]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -428,7 +2013,7 @@ func (x *CreateSCIMTokenRequest) String() string {
 func (*CreateSCIMTokenRequest) ProtoMessage() {}
 
 func (x *CreateSCIMTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[8]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -441,7 +2026,14 @@ func (x *CreateSCIMTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSCIMTokenRequest.ProtoReflect.Descriptor instead.
 func (*CreateSCIMTokenRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{8}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *CreateSCIMTokenRequest) GetDirectoryId() string {
+	if x != nil {
+		return x.DirectoryId
+	}
+	return ""
 }
 
 type CreateSCIMTokenResponse struct {
@@ -456,7 +2048,7 @@ type CreateSCIMTokenResponse struct {
 
 func (x *CreateSCIMTokenResponse) Reset() {
 	*x = CreateSCIMTokenResponse{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[9]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -468,7 +2060,7 @@ func (x *CreateSCIMTokenResponse) String() string {
 func (*CreateSCIMTokenResponse) ProtoMessage() {}
 
 func (x *CreateSCIMTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[9]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -481,7 +2073,7 @@ func (x *CreateSCIMTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSCIMTokenResponse.ProtoReflect.Descriptor instead.
 func (*CreateSCIMTokenResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{9}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CreateSCIMTokenResponse) GetToken() *SCIMToken {
@@ -507,7 +2099,7 @@ type DeleteSCIMTokenRequest struct {
 
 func (x *DeleteSCIMTokenRequest) Reset() {
 	*x = DeleteSCIMTokenRequest{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[10]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -519,7 +2111,7 @@ func (x *DeleteSCIMTokenRequest) String() string {
 func (*DeleteSCIMTokenRequest) ProtoMessage() {}
 
 func (x *DeleteSCIMTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[10]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -532,7 +2124,7 @@ func (x *DeleteSCIMTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSCIMTokenRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSCIMTokenRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{10}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *DeleteSCIMTokenRequest) GetId() string {
@@ -550,7 +2142,7 @@ type DeleteSCIMTokenResponse struct {
 
 func (x *DeleteSCIMTokenResponse) Reset() {
 	*x = DeleteSCIMTokenResponse{}
-	mi := &file_core_v1_directory_sync_proto_msgTypes[11]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -562,7 +2154,7 @@ func (x *DeleteSCIMTokenResponse) String() string {
 func (*DeleteSCIMTokenResponse) ProtoMessage() {}
 
 func (x *DeleteSCIMTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_directory_sync_proto_msgTypes[11]
+	mi := &file_core_v1_directory_sync_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -575,22 +2167,26 @@ func (x *DeleteSCIMTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSCIMTokenResponse.ProtoReflect.Descriptor instead.
 func (*DeleteSCIMTokenResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{11}
+	return file_core_v1_directory_sync_proto_rawDescGZIP(), []int{35}
 }
 
 var File_core_v1_directory_sync_proto protoreflect.FileDescriptor
 
 const file_core_v1_directory_sync_proto_rawDesc = "" +
 	"\n" +
-	"\x1ccore/v1/directory_sync.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe1\x01\n" +
+	"\x1ccore/v1/directory_sync.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9d\x03\n" +
 	"\tDirectory\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
+	"\fdisplay_name\x18\x06 \x01(\tR\vdisplayName\x12\"\n" +
 	"\rscim_base_url\x18\x02 \x01(\tR\vscimBaseUrl\x12*\n" +
 	"\x06tokens\x18\x03 \x03(\v2\x12.core.v1.SCIMTokenR\x06tokens\x129\n" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xb3\x01\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x126\n" +
+	"\bprovider\x18\a \x01(\x0e2\x1a.core.v1.DirectoryProviderR\bprovider\x128\n" +
+	"\x18idp_connection_supported\x18\b \x01(\bR\x16idpConnectionSupported\x12%\n" +
+	"\x0escim_supported\x18\t \x01(\bR\rscimSupported\"\xb3\x01\n" +
 	"\tSCIMToken\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -598,28 +2194,153 @@ const file_core_v1_directory_sync_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12<\n" +
 	"\flast_used_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"lastUsedAt\"\x15\n" +
-	"\x13GetDirectoryRequest\"H\n" +
+	"lastUsedAt\"\x86\x05\n" +
+	"\x16DirectoryIdpConnection\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
+	"\fdirectory_id\x18\x02 \x01(\tR\vdirectoryId\x126\n" +
+	"\bprovider\x18\x03 \x01(\x0e2\x1a.core.v1.DirectoryProviderR\bprovider\x123\n" +
+	"\n" +
+	"okta_setup\x18\x04 \x01(\v2\x12.core.v1.OktaSetupH\x00R\toktaSetup\x12U\n" +
+	"\x16google_workspace_setup\x18\n" +
+	" \x01(\v2\x1d.core.v1.GoogleWorkspaceSetupH\x00R\x14googleWorkspaceSetup\x126\n" +
+	"\vokta_config\x18\x05 \x01(\v2\x13.core.v1.OktaConfigH\x01R\n" +
+	"oktaConfig\x12X\n" +
+	"\x17google_workspace_config\x18\v \x01(\v2\x1e.core.v1.GoogleWorkspaceConfigH\x01R\x15googleWorkspaceConfig\x12\x1d\n" +
+	"\n" +
+	"created_by\x18\x06 \x01(\tR\tcreatedBy\x129\n" +
+	"\n" +
+	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12;\n" +
+	"\blast_run\x18\t \x01(\v2 .core.v1.DirectoryReconciliationR\alastRunB\a\n" +
+	"\x05setupB\b\n" +
+	"\x06config\"B\n" +
+	"\tOktaSetup\x12\x1d\n" +
+	"\n" +
+	"public_jwk\x18\x01 \x01(\tR\tpublicJwk\x12\x16\n" +
+	"\x06scopes\x18\x02 \x03(\tR\x06scopes\"s\n" +
+	"\n" +
+	"OktaConfig\x12\x1f\n" +
+	"\x06domain\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06domain\x12$\n" +
+	"\tclient_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bclientId\x12\x1e\n" +
+	"\x06app_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x05appId\"8\n" +
+	"\x14GoogleWorkspaceSetup\x12 \n" +
+	"\vcertificate\x18\x01 \x01(\tR\vcertificate\"\x90\x01\n" +
+	"\x15GoogleWorkspaceConfig\x120\n" +
+	"\x0fservice_account\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0eserviceAccount\x12(\n" +
+	"\vcustomer_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\n" +
+	"customerId\x12\x1b\n" +
+	"\tgroup_ids\x18\x02 \x03(\tR\bgroupIds\"M\n" +
+	"\x11DirectoryIdpGroup\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\"\xae\x03\n" +
+	"\x17DirectoryReconciliation\x12;\n" +
+	"\vfinished_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"finishedAt\x12\x1c\n" +
+	"\tsucceeded\x18\x02 \x01(\bR\tsucceeded\x12\x14\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\x12#\n" +
+	"\rcreated_users\x18\x04 \x01(\x05R\fcreatedUsers\x12#\n" +
+	"\rupdated_users\x18\x05 \x01(\x05R\fupdatedUsers\x12#\n" +
+	"\rremoved_users\x18\x06 \x01(\x05R\fremovedUsers\x12%\n" +
+	"\x0echanged_groups\x18\a \x01(\x05R\rchangedGroups\x12\x18\n" +
+	"\askipped\x18\b \x01(\x05R\askipped\x12G\n" +
+	"\n" +
+	"unresolved\x18\t \x03(\v2'.core.v1.DirectoryReconciliationFindingR\n" +
+	"unresolved\x12)\n" +
+	"\x10unresolved_count\x18\n" +
+	" \x01(\x05R\x0funresolvedCount\"b\n" +
+	"\x1eDirectoryReconciliationFinding\x12\x12\n" +
+	"\x04user\x18\x01 \x01(\tR\x04user\x12\x14\n" +
+	"\x05group\x18\x02 \x01(\tR\x05group\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"N\n" +
+	" GetDirectoryIdpConnectionRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\"d\n" +
+	"!GetDirectoryIdpConnectionResponse\x12?\n" +
+	"\n" +
+	"connection\x18\x01 \x01(\v2\x1f.core.v1.DirectoryIdpConnectionR\n" +
+	"connection\"Q\n" +
+	"#CreateDirectoryIdpConnectionRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\"g\n" +
+	"$CreateDirectoryIdpConnectionResponse\x12?\n" +
+	"\n" +
+	"connection\x18\x01 \x01(\v2\x1f.core.v1.DirectoryIdpConnectionR\n" +
+	"connection\"\xda\x01\n" +
+	"#UpdateDirectoryIdpConnectionRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\x12)\n" +
+	"\x04okta\x18\x02 \x01(\v2\x13.core.v1.OktaConfigH\x00R\x04okta\x12K\n" +
+	"\x10google_workspace\x18\x03 \x01(\v2\x1e.core.v1.GoogleWorkspaceConfigH\x00R\x0fgoogleWorkspaceB\x0f\n" +
+	"\x06config\x12\x05\xbaH\x02\b\x01\"g\n" +
+	"$UpdateDirectoryIdpConnectionResponse\x12?\n" +
+	"\n" +
+	"connection\x18\x01 \x01(\v2\x1f.core.v1.DirectoryIdpConnectionR\n" +
+	"connection\"\xa9\x01\n" +
+	"\x1dListDirectoryIdpGroupsRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\x12K\n" +
+	"\x10google_workspace\x18\x02 \x01(\v2\x1e.core.v1.GoogleWorkspaceConfigH\x00R\x0fgoogleWorkspaceB\x0f\n" +
+	"\x06config\x12\x05\xbaH\x02\b\x01\"T\n" +
+	"\x1eListDirectoryIdpGroupsResponse\x122\n" +
+	"\x06groups\x18\x01 \x03(\v2\x1a.core.v1.DirectoryIdpGroupR\x06groups\"Q\n" +
+	"#DeleteDirectoryIdpConnectionRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\"&\n" +
+	"$DeleteDirectoryIdpConnectionResponse\"R\n" +
+	"$CreateDirectoryReconciliationRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\"'\n" +
+	"%CreateDirectoryReconciliationResponse\"\x18\n" +
+	"\x16ListDirectoriesRequest\"O\n" +
+	"\x17ListDirectoriesResponse\x124\n" +
+	"\vdirectories\x18\x01 \x03(\v2\x12.core.v1.DirectoryR\vdirectories\".\n" +
+	"\x13GetDirectoryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"H\n" +
 	"\x14GetDirectoryResponse\x120\n" +
-	"\tdirectory\x18\x01 \x01(\v2\x12.core.v1.DirectoryR\tdirectory\"\x18\n" +
-	"\x16CreateDirectoryRequest\"K\n" +
+	"\tdirectory\x18\x01 \x01(\v2\x12.core.v1.DirectoryR\tdirectory\"\x88\x01\n" +
+	"\x16CreateDirectoryRequest\x12*\n" +
+	"\fdisplay_name\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdisplayName\x12B\n" +
+	"\bprovider\x18\x02 \x01(\x0e2\x1a.core.v1.DirectoryProviderB\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\bprovider\"K\n" +
 	"\x17CreateDirectoryResponse\x120\n" +
-	"\tdirectory\x18\x01 \x01(\v2\x12.core.v1.DirectoryR\tdirectory\"\x18\n" +
-	"\x16DeleteDirectoryRequest\"\x19\n" +
-	"\x17DeleteDirectoryResponse\"\x18\n" +
-	"\x16CreateSCIMTokenRequest\"`\n" +
+	"\tdirectory\x18\x01 \x01(\v2\x12.core.v1.DirectoryR\tdirectory\"\xc9\x01\n" +
+	"\x16UpdateDirectoryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12/\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\vdisplayName\x88\x01\x01\x12G\n" +
+	"\bprovider\x18\x03 \x01(\x0e2\x1a.core.v1.DirectoryProviderB\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00H\x01R\bprovider\x88\x01\x01B\x0f\n" +
+	"\r_display_nameB\v\n" +
+	"\t_provider\"K\n" +
+	"\x17UpdateDirectoryResponse\x120\n" +
+	"\tdirectory\x18\x01 \x01(\v2\x12.core.v1.DirectoryR\tdirectory\"1\n" +
+	"\x16DeleteDirectoryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x19\n" +
+	"\x17DeleteDirectoryResponse\"D\n" +
+	"\x16CreateSCIMTokenRequest\x12*\n" +
+	"\fdirectory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdirectoryId\"`\n" +
 	"\x17CreateSCIMTokenResponse\x12(\n" +
 	"\x05token\x18\x01 \x01(\v2\x12.core.v1.SCIMTokenR\x05token\x12\x1b\n" +
 	"\x06secret\x18\x02 \x01(\tB\x03\x80\x01\x01R\x06secret\"1\n" +
 	"\x16DeleteSCIMTokenRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x19\n" +
-	"\x17DeleteSCIMTokenResponse2\xc8\x03\n" +
-	"\x14DirectorySyncService\x12P\n" +
+	"\x17DeleteSCIMTokenResponse*\xbc\x01\n" +
+	"\x11DirectoryProvider\x12\"\n" +
+	"\x1eDIRECTORY_PROVIDER_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17DIRECTORY_PROVIDER_OKTA\x10\x01\x12\x1f\n" +
+	"\x1bDIRECTORY_PROVIDER_ENTRA_ID\x10\x02\x12'\n" +
+	"#DIRECTORY_PROVIDER_GOOGLE_WORKSPACE\x10\x03\x12\x1c\n" +
+	"\x18DIRECTORY_PROVIDER_OTHER\x10\x042\xe1\n" +
+	"\n" +
+	"\x14DirectorySyncService\x12Y\n" +
+	"\x0fListDirectories\x12\x1f.core.v1.ListDirectoriesRequest\x1a .core.v1.ListDirectoriesResponse\"\x03\x90\x02\x01\x12P\n" +
 	"\fGetDirectory\x12\x1c.core.v1.GetDirectoryRequest\x1a\x1d.core.v1.GetDirectoryResponse\"\x03\x90\x02\x01\x12V\n" +
 	"\x0fCreateDirectory\x12\x1f.core.v1.CreateDirectoryRequest\x1a .core.v1.CreateDirectoryResponse\"\x00\x12V\n" +
+	"\x0fUpdateDirectory\x12\x1f.core.v1.UpdateDirectoryRequest\x1a .core.v1.UpdateDirectoryResponse\"\x00\x12V\n" +
 	"\x0fDeleteDirectory\x12\x1f.core.v1.DeleteDirectoryRequest\x1a .core.v1.DeleteDirectoryResponse\"\x00\x12V\n" +
 	"\x0fCreateSCIMToken\x12\x1f.core.v1.CreateSCIMTokenRequest\x1a .core.v1.CreateSCIMTokenResponse\"\x00\x12V\n" +
-	"\x0fDeleteSCIMToken\x12\x1f.core.v1.DeleteSCIMTokenRequest\x1a .core.v1.DeleteSCIMTokenResponse\"\x00B\x8c\x01\n" +
+	"\x0fDeleteSCIMToken\x12\x1f.core.v1.DeleteSCIMTokenRequest\x1a .core.v1.DeleteSCIMTokenResponse\"\x00\x12w\n" +
+	"\x19GetDirectoryIdpConnection\x12).core.v1.GetDirectoryIdpConnectionRequest\x1a*.core.v1.GetDirectoryIdpConnectionResponse\"\x03\x90\x02\x01\x12}\n" +
+	"\x1cCreateDirectoryIdpConnection\x12,.core.v1.CreateDirectoryIdpConnectionRequest\x1a-.core.v1.CreateDirectoryIdpConnectionResponse\"\x00\x12}\n" +
+	"\x1cUpdateDirectoryIdpConnection\x12,.core.v1.UpdateDirectoryIdpConnectionRequest\x1a-.core.v1.UpdateDirectoryIdpConnectionResponse\"\x00\x12k\n" +
+	"\x16ListDirectoryIdpGroups\x12&.core.v1.ListDirectoryIdpGroupsRequest\x1a'.core.v1.ListDirectoryIdpGroupsResponse\"\x00\x12}\n" +
+	"\x1cDeleteDirectoryIdpConnection\x12,.core.v1.DeleteDirectoryIdpConnectionRequest\x1a-.core.v1.DeleteDirectoryIdpConnectionResponse\"\x00\x12\x80\x01\n" +
+	"\x1dCreateDirectoryReconciliation\x12-.core.v1.CreateDirectoryReconciliationRequest\x1a..core.v1.CreateDirectoryReconciliationResponse\"\x00B\x8c\x01\n" +
 	"\vcom.core.v1B\x12DirectorySyncProtoP\x01Z,github.com/formalco/go-sdk/v3/core/v1;corev1\xa2\x02\x03CXX\xaa\x02\aCore.V1\xca\x02\aCore\\V1\xe2\x02\x13Core\\V1\\GPBMetadata\xea\x02\bCore::V1b\x06proto3"
 
 var (
@@ -634,46 +2355,110 @@ func file_core_v1_directory_sync_proto_rawDescGZIP() []byte {
 	return file_core_v1_directory_sync_proto_rawDescData
 }
 
-var file_core_v1_directory_sync_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_core_v1_directory_sync_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_core_v1_directory_sync_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
 var file_core_v1_directory_sync_proto_goTypes = []any{
-	(*Directory)(nil),               // 0: core.v1.Directory
-	(*SCIMToken)(nil),               // 1: core.v1.SCIMToken
-	(*GetDirectoryRequest)(nil),     // 2: core.v1.GetDirectoryRequest
-	(*GetDirectoryResponse)(nil),    // 3: core.v1.GetDirectoryResponse
-	(*CreateDirectoryRequest)(nil),  // 4: core.v1.CreateDirectoryRequest
-	(*CreateDirectoryResponse)(nil), // 5: core.v1.CreateDirectoryResponse
-	(*DeleteDirectoryRequest)(nil),  // 6: core.v1.DeleteDirectoryRequest
-	(*DeleteDirectoryResponse)(nil), // 7: core.v1.DeleteDirectoryResponse
-	(*CreateSCIMTokenRequest)(nil),  // 8: core.v1.CreateSCIMTokenRequest
-	(*CreateSCIMTokenResponse)(nil), // 9: core.v1.CreateSCIMTokenResponse
-	(*DeleteSCIMTokenRequest)(nil),  // 10: core.v1.DeleteSCIMTokenRequest
-	(*DeleteSCIMTokenResponse)(nil), // 11: core.v1.DeleteSCIMTokenResponse
-	(*timestamppb.Timestamp)(nil),   // 12: google.protobuf.Timestamp
+	(DirectoryProvider)(0),                        // 0: core.v1.DirectoryProvider
+	(*Directory)(nil),                             // 1: core.v1.Directory
+	(*SCIMToken)(nil),                             // 2: core.v1.SCIMToken
+	(*DirectoryIdpConnection)(nil),                // 3: core.v1.DirectoryIdpConnection
+	(*OktaSetup)(nil),                             // 4: core.v1.OktaSetup
+	(*OktaConfig)(nil),                            // 5: core.v1.OktaConfig
+	(*GoogleWorkspaceSetup)(nil),                  // 6: core.v1.GoogleWorkspaceSetup
+	(*GoogleWorkspaceConfig)(nil),                 // 7: core.v1.GoogleWorkspaceConfig
+	(*DirectoryIdpGroup)(nil),                     // 8: core.v1.DirectoryIdpGroup
+	(*DirectoryReconciliation)(nil),               // 9: core.v1.DirectoryReconciliation
+	(*DirectoryReconciliationFinding)(nil),        // 10: core.v1.DirectoryReconciliationFinding
+	(*GetDirectoryIdpConnectionRequest)(nil),      // 11: core.v1.GetDirectoryIdpConnectionRequest
+	(*GetDirectoryIdpConnectionResponse)(nil),     // 12: core.v1.GetDirectoryIdpConnectionResponse
+	(*CreateDirectoryIdpConnectionRequest)(nil),   // 13: core.v1.CreateDirectoryIdpConnectionRequest
+	(*CreateDirectoryIdpConnectionResponse)(nil),  // 14: core.v1.CreateDirectoryIdpConnectionResponse
+	(*UpdateDirectoryIdpConnectionRequest)(nil),   // 15: core.v1.UpdateDirectoryIdpConnectionRequest
+	(*UpdateDirectoryIdpConnectionResponse)(nil),  // 16: core.v1.UpdateDirectoryIdpConnectionResponse
+	(*ListDirectoryIdpGroupsRequest)(nil),         // 17: core.v1.ListDirectoryIdpGroupsRequest
+	(*ListDirectoryIdpGroupsResponse)(nil),        // 18: core.v1.ListDirectoryIdpGroupsResponse
+	(*DeleteDirectoryIdpConnectionRequest)(nil),   // 19: core.v1.DeleteDirectoryIdpConnectionRequest
+	(*DeleteDirectoryIdpConnectionResponse)(nil),  // 20: core.v1.DeleteDirectoryIdpConnectionResponse
+	(*CreateDirectoryReconciliationRequest)(nil),  // 21: core.v1.CreateDirectoryReconciliationRequest
+	(*CreateDirectoryReconciliationResponse)(nil), // 22: core.v1.CreateDirectoryReconciliationResponse
+	(*ListDirectoriesRequest)(nil),                // 23: core.v1.ListDirectoriesRequest
+	(*ListDirectoriesResponse)(nil),               // 24: core.v1.ListDirectoriesResponse
+	(*GetDirectoryRequest)(nil),                   // 25: core.v1.GetDirectoryRequest
+	(*GetDirectoryResponse)(nil),                  // 26: core.v1.GetDirectoryResponse
+	(*CreateDirectoryRequest)(nil),                // 27: core.v1.CreateDirectoryRequest
+	(*CreateDirectoryResponse)(nil),               // 28: core.v1.CreateDirectoryResponse
+	(*UpdateDirectoryRequest)(nil),                // 29: core.v1.UpdateDirectoryRequest
+	(*UpdateDirectoryResponse)(nil),               // 30: core.v1.UpdateDirectoryResponse
+	(*DeleteDirectoryRequest)(nil),                // 31: core.v1.DeleteDirectoryRequest
+	(*DeleteDirectoryResponse)(nil),               // 32: core.v1.DeleteDirectoryResponse
+	(*CreateSCIMTokenRequest)(nil),                // 33: core.v1.CreateSCIMTokenRequest
+	(*CreateSCIMTokenResponse)(nil),               // 34: core.v1.CreateSCIMTokenResponse
+	(*DeleteSCIMTokenRequest)(nil),                // 35: core.v1.DeleteSCIMTokenRequest
+	(*DeleteSCIMTokenResponse)(nil),               // 36: core.v1.DeleteSCIMTokenResponse
+	(*timestamppb.Timestamp)(nil),                 // 37: google.protobuf.Timestamp
 }
 var file_core_v1_directory_sync_proto_depIdxs = []int32{
-	1,  // 0: core.v1.Directory.tokens:type_name -> core.v1.SCIMToken
-	12, // 1: core.v1.Directory.created_at:type_name -> google.protobuf.Timestamp
-	12, // 2: core.v1.Directory.updated_at:type_name -> google.protobuf.Timestamp
-	12, // 3: core.v1.SCIMToken.created_at:type_name -> google.protobuf.Timestamp
-	12, // 4: core.v1.SCIMToken.last_used_at:type_name -> google.protobuf.Timestamp
-	0,  // 5: core.v1.GetDirectoryResponse.directory:type_name -> core.v1.Directory
-	0,  // 6: core.v1.CreateDirectoryResponse.directory:type_name -> core.v1.Directory
-	1,  // 7: core.v1.CreateSCIMTokenResponse.token:type_name -> core.v1.SCIMToken
-	2,  // 8: core.v1.DirectorySyncService.GetDirectory:input_type -> core.v1.GetDirectoryRequest
-	4,  // 9: core.v1.DirectorySyncService.CreateDirectory:input_type -> core.v1.CreateDirectoryRequest
-	6,  // 10: core.v1.DirectorySyncService.DeleteDirectory:input_type -> core.v1.DeleteDirectoryRequest
-	8,  // 11: core.v1.DirectorySyncService.CreateSCIMToken:input_type -> core.v1.CreateSCIMTokenRequest
-	10, // 12: core.v1.DirectorySyncService.DeleteSCIMToken:input_type -> core.v1.DeleteSCIMTokenRequest
-	3,  // 13: core.v1.DirectorySyncService.GetDirectory:output_type -> core.v1.GetDirectoryResponse
-	5,  // 14: core.v1.DirectorySyncService.CreateDirectory:output_type -> core.v1.CreateDirectoryResponse
-	7,  // 15: core.v1.DirectorySyncService.DeleteDirectory:output_type -> core.v1.DeleteDirectoryResponse
-	9,  // 16: core.v1.DirectorySyncService.CreateSCIMToken:output_type -> core.v1.CreateSCIMTokenResponse
-	11, // 17: core.v1.DirectorySyncService.DeleteSCIMToken:output_type -> core.v1.DeleteSCIMTokenResponse
-	13, // [13:18] is the sub-list for method output_type
-	8,  // [8:13] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	2,  // 0: core.v1.Directory.tokens:type_name -> core.v1.SCIMToken
+	37, // 1: core.v1.Directory.created_at:type_name -> google.protobuf.Timestamp
+	37, // 2: core.v1.Directory.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 3: core.v1.Directory.provider:type_name -> core.v1.DirectoryProvider
+	37, // 4: core.v1.SCIMToken.created_at:type_name -> google.protobuf.Timestamp
+	37, // 5: core.v1.SCIMToken.last_used_at:type_name -> google.protobuf.Timestamp
+	0,  // 6: core.v1.DirectoryIdpConnection.provider:type_name -> core.v1.DirectoryProvider
+	4,  // 7: core.v1.DirectoryIdpConnection.okta_setup:type_name -> core.v1.OktaSetup
+	6,  // 8: core.v1.DirectoryIdpConnection.google_workspace_setup:type_name -> core.v1.GoogleWorkspaceSetup
+	5,  // 9: core.v1.DirectoryIdpConnection.okta_config:type_name -> core.v1.OktaConfig
+	7,  // 10: core.v1.DirectoryIdpConnection.google_workspace_config:type_name -> core.v1.GoogleWorkspaceConfig
+	37, // 11: core.v1.DirectoryIdpConnection.created_at:type_name -> google.protobuf.Timestamp
+	37, // 12: core.v1.DirectoryIdpConnection.updated_at:type_name -> google.protobuf.Timestamp
+	9,  // 13: core.v1.DirectoryIdpConnection.last_run:type_name -> core.v1.DirectoryReconciliation
+	37, // 14: core.v1.DirectoryReconciliation.finished_at:type_name -> google.protobuf.Timestamp
+	10, // 15: core.v1.DirectoryReconciliation.unresolved:type_name -> core.v1.DirectoryReconciliationFinding
+	3,  // 16: core.v1.GetDirectoryIdpConnectionResponse.connection:type_name -> core.v1.DirectoryIdpConnection
+	3,  // 17: core.v1.CreateDirectoryIdpConnectionResponse.connection:type_name -> core.v1.DirectoryIdpConnection
+	5,  // 18: core.v1.UpdateDirectoryIdpConnectionRequest.okta:type_name -> core.v1.OktaConfig
+	7,  // 19: core.v1.UpdateDirectoryIdpConnectionRequest.google_workspace:type_name -> core.v1.GoogleWorkspaceConfig
+	3,  // 20: core.v1.UpdateDirectoryIdpConnectionResponse.connection:type_name -> core.v1.DirectoryIdpConnection
+	7,  // 21: core.v1.ListDirectoryIdpGroupsRequest.google_workspace:type_name -> core.v1.GoogleWorkspaceConfig
+	8,  // 22: core.v1.ListDirectoryIdpGroupsResponse.groups:type_name -> core.v1.DirectoryIdpGroup
+	1,  // 23: core.v1.ListDirectoriesResponse.directories:type_name -> core.v1.Directory
+	1,  // 24: core.v1.GetDirectoryResponse.directory:type_name -> core.v1.Directory
+	0,  // 25: core.v1.CreateDirectoryRequest.provider:type_name -> core.v1.DirectoryProvider
+	1,  // 26: core.v1.CreateDirectoryResponse.directory:type_name -> core.v1.Directory
+	0,  // 27: core.v1.UpdateDirectoryRequest.provider:type_name -> core.v1.DirectoryProvider
+	1,  // 28: core.v1.UpdateDirectoryResponse.directory:type_name -> core.v1.Directory
+	2,  // 29: core.v1.CreateSCIMTokenResponse.token:type_name -> core.v1.SCIMToken
+	23, // 30: core.v1.DirectorySyncService.ListDirectories:input_type -> core.v1.ListDirectoriesRequest
+	25, // 31: core.v1.DirectorySyncService.GetDirectory:input_type -> core.v1.GetDirectoryRequest
+	27, // 32: core.v1.DirectorySyncService.CreateDirectory:input_type -> core.v1.CreateDirectoryRequest
+	29, // 33: core.v1.DirectorySyncService.UpdateDirectory:input_type -> core.v1.UpdateDirectoryRequest
+	31, // 34: core.v1.DirectorySyncService.DeleteDirectory:input_type -> core.v1.DeleteDirectoryRequest
+	33, // 35: core.v1.DirectorySyncService.CreateSCIMToken:input_type -> core.v1.CreateSCIMTokenRequest
+	35, // 36: core.v1.DirectorySyncService.DeleteSCIMToken:input_type -> core.v1.DeleteSCIMTokenRequest
+	11, // 37: core.v1.DirectorySyncService.GetDirectoryIdpConnection:input_type -> core.v1.GetDirectoryIdpConnectionRequest
+	13, // 38: core.v1.DirectorySyncService.CreateDirectoryIdpConnection:input_type -> core.v1.CreateDirectoryIdpConnectionRequest
+	15, // 39: core.v1.DirectorySyncService.UpdateDirectoryIdpConnection:input_type -> core.v1.UpdateDirectoryIdpConnectionRequest
+	17, // 40: core.v1.DirectorySyncService.ListDirectoryIdpGroups:input_type -> core.v1.ListDirectoryIdpGroupsRequest
+	19, // 41: core.v1.DirectorySyncService.DeleteDirectoryIdpConnection:input_type -> core.v1.DeleteDirectoryIdpConnectionRequest
+	21, // 42: core.v1.DirectorySyncService.CreateDirectoryReconciliation:input_type -> core.v1.CreateDirectoryReconciliationRequest
+	24, // 43: core.v1.DirectorySyncService.ListDirectories:output_type -> core.v1.ListDirectoriesResponse
+	26, // 44: core.v1.DirectorySyncService.GetDirectory:output_type -> core.v1.GetDirectoryResponse
+	28, // 45: core.v1.DirectorySyncService.CreateDirectory:output_type -> core.v1.CreateDirectoryResponse
+	30, // 46: core.v1.DirectorySyncService.UpdateDirectory:output_type -> core.v1.UpdateDirectoryResponse
+	32, // 47: core.v1.DirectorySyncService.DeleteDirectory:output_type -> core.v1.DeleteDirectoryResponse
+	34, // 48: core.v1.DirectorySyncService.CreateSCIMToken:output_type -> core.v1.CreateSCIMTokenResponse
+	36, // 49: core.v1.DirectorySyncService.DeleteSCIMToken:output_type -> core.v1.DeleteSCIMTokenResponse
+	12, // 50: core.v1.DirectorySyncService.GetDirectoryIdpConnection:output_type -> core.v1.GetDirectoryIdpConnectionResponse
+	14, // 51: core.v1.DirectorySyncService.CreateDirectoryIdpConnection:output_type -> core.v1.CreateDirectoryIdpConnectionResponse
+	16, // 52: core.v1.DirectorySyncService.UpdateDirectoryIdpConnection:output_type -> core.v1.UpdateDirectoryIdpConnectionResponse
+	18, // 53: core.v1.DirectorySyncService.ListDirectoryIdpGroups:output_type -> core.v1.ListDirectoryIdpGroupsResponse
+	20, // 54: core.v1.DirectorySyncService.DeleteDirectoryIdpConnection:output_type -> core.v1.DeleteDirectoryIdpConnectionResponse
+	22, // 55: core.v1.DirectorySyncService.CreateDirectoryReconciliation:output_type -> core.v1.CreateDirectoryReconciliationResponse
+	43, // [43:56] is the sub-list for method output_type
+	30, // [30:43] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_core_v1_directory_sync_proto_init() }
@@ -681,18 +2466,33 @@ func file_core_v1_directory_sync_proto_init() {
 	if File_core_v1_directory_sync_proto != nil {
 		return
 	}
+	file_core_v1_directory_sync_proto_msgTypes[2].OneofWrappers = []any{
+		(*DirectoryIdpConnection_OktaSetup)(nil),
+		(*DirectoryIdpConnection_GoogleWorkspaceSetup)(nil),
+		(*DirectoryIdpConnection_OktaConfig)(nil),
+		(*DirectoryIdpConnection_GoogleWorkspaceConfig)(nil),
+	}
+	file_core_v1_directory_sync_proto_msgTypes[14].OneofWrappers = []any{
+		(*UpdateDirectoryIdpConnectionRequest_Okta)(nil),
+		(*UpdateDirectoryIdpConnectionRequest_GoogleWorkspace)(nil),
+	}
+	file_core_v1_directory_sync_proto_msgTypes[16].OneofWrappers = []any{
+		(*ListDirectoryIdpGroupsRequest_GoogleWorkspace)(nil),
+	}
+	file_core_v1_directory_sync_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_v1_directory_sync_proto_rawDesc), len(file_core_v1_directory_sync_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   12,
+			NumEnums:      1,
+			NumMessages:   36,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_core_v1_directory_sync_proto_goTypes,
 		DependencyIndexes: file_core_v1_directory_sync_proto_depIdxs,
+		EnumInfos:         file_core_v1_directory_sync_proto_enumTypes,
 		MessageInfos:      file_core_v1_directory_sync_proto_msgTypes,
 	}.Build()
 	File_core_v1_directory_sync_proto = out.File

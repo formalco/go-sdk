@@ -1,0 +1,25 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "aws",
+    srcs = ["outbound.go"],
+    importpath = "github.com/formalco/monorepo/sdk/go/oidc/aws",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//sdk/go/oidc",
+        "@com_github_aws_aws_sdk_go_v2//aws",
+        "@com_github_aws_aws_sdk_go_v2_service_sts//:sts",
+        "@com_github_aws_smithy_go//:smithy-go",
+    ],
+)
+
+go_test(
+    name = "aws_test",
+    srcs = ["outbound_test.go"],
+    embed = [":aws"],
+    deps = [
+        "@com_github_aws_aws_sdk_go_v2//aws",
+        "@com_github_aws_aws_sdk_go_v2_service_sts//:sts",
+        "@com_github_stretchr_testify//require",
+    ],
+)
