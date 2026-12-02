@@ -1112,6 +1112,8 @@ type CreateResourceRequest struct {
 	Tags                   []*ResourceTag         `protobuf:"bytes,8,rep,name=tags,proto3" json:"tags,omitempty"`
 	Aliases                []string               `protobuf:"bytes,9,rep,name=aliases,proto3" json:"aliases,omitempty"`
 	NativeUserSelectionCel *string                `protobuf:"bytes,10,opt,name=native_user_selection_cel,json=nativeUserSelectionCel,proto3,oneof" json:"native_user_selection_cel,omitempty"`
+	ForwardClientIpHeaders *bool                  `protobuf:"varint,11,opt,name=forward_client_ip_headers,json=forwardClientIpHeaders,proto3,oneof" json:"forward_client_ip_headers,omitempty"`
+	ForwardUsernameHeader  *bool                  `protobuf:"varint,12,opt,name=forward_username_header,json=forwardUsernameHeader,proto3,oneof" json:"forward_username_header,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -1214,6 +1216,20 @@ func (x *CreateResourceRequest) GetNativeUserSelectionCel() string {
 		return *x.NativeUserSelectionCel
 	}
 	return ""
+}
+
+func (x *CreateResourceRequest) GetForwardClientIpHeaders() bool {
+	if x != nil && x.ForwardClientIpHeaders != nil {
+		return *x.ForwardClientIpHeaders
+	}
+	return false
+}
+
+func (x *CreateResourceRequest) GetForwardUsernameHeader() bool {
+	if x != nil && x.ForwardUsernameHeader != nil {
+		return *x.ForwardUsernameHeader
+	}
+	return false
 }
 
 type CreateResourceResponse struct {
@@ -1776,6 +1792,8 @@ type UpdateResourceRequest struct {
 	Tags                   *UpdateResourceRequest_UpdateResourceTag   `protobuf:"bytes,7,opt,name=tags,proto3,oneof" json:"tags,omitempty"`
 	Aliases                *UpdateResourceRequest_UpdateResourceAlias `protobuf:"bytes,8,opt,name=aliases,proto3,oneof" json:"aliases,omitempty"`
 	NativeUserSelectionCel *string                                    `protobuf:"bytes,9,opt,name=native_user_selection_cel,json=nativeUserSelectionCel,proto3,oneof" json:"native_user_selection_cel,omitempty"`
+	ForwardClientIpHeaders *bool                                      `protobuf:"varint,10,opt,name=forward_client_ip_headers,json=forwardClientIpHeaders,proto3,oneof" json:"forward_client_ip_headers,omitempty"`
+	ForwardUsernameHeader  *bool                                      `protobuf:"varint,11,opt,name=forward_username_header,json=forwardUsernameHeader,proto3,oneof" json:"forward_username_header,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -1871,6 +1889,20 @@ func (x *UpdateResourceRequest) GetNativeUserSelectionCel() string {
 		return *x.NativeUserSelectionCel
 	}
 	return ""
+}
+
+func (x *UpdateResourceRequest) GetForwardClientIpHeaders() bool {
+	if x != nil && x.ForwardClientIpHeaders != nil {
+		return *x.ForwardClientIpHeaders
+	}
+	return false
+}
+
+func (x *UpdateResourceRequest) GetForwardUsernameHeader() bool {
+	if x != nil && x.ForwardUsernameHeader != nil {
+		return *x.ForwardUsernameHeader
+	}
+	return false
 }
 
 type UpdateResourceResponse struct {
@@ -8710,7 +8742,7 @@ const file_core_v1_resource_proto_rawDesc = "" +
 	" DeleteResourceHealthCheckRequest\x12\x1b\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\aR\x02id\"<\n" +
 	"!DeleteResourceHealthCheckResponse\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x83\x05\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\xba\x06\n" +
 	"\x15CreateResourceRequest\x12-\n" +
 	"\x04name\x18\x01 \x01(\tB\x19\xbaH\x16r\x14\x10\x03\x18\x80\x022\r^[0-9a-z\\-]+$R\x04name\x12#\n" +
 	"\bhostname\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bhostname\x12\x1f\n" +
@@ -8726,9 +8758,13 @@ const file_core_v1_resource_proto_rawDesc = "" +
 	"\x04tags\x18\b \x03(\v2\x14.core.v1.ResourceTagR\x04tags\x12\x18\n" +
 	"\aaliases\x18\t \x03(\tR\aaliases\x12>\n" +
 	"\x19native_user_selection_cel\x18\n" +
-	" \x01(\tH\x01R\x16nativeUserSelectionCel\x88\x01\x01B\v\n" +
+	" \x01(\tH\x01R\x16nativeUserSelectionCel\x88\x01\x01\x12>\n" +
+	"\x19forward_client_ip_headers\x18\v \x01(\bH\x02R\x16forwardClientIpHeaders\x88\x01\x01\x12;\n" +
+	"\x17forward_username_header\x18\f \x01(\bH\x03R\x15forwardUsernameHeader\x88\x01\x01B\v\n" +
 	"\t_space_idB\x1c\n" +
-	"\x1a_native_user_selection_cel\"G\n" +
+	"\x1a_native_user_selection_celB\x1c\n" +
+	"\x1a_forward_client_ip_headersB\x1a\n" +
+	"\x18_forward_username_header\"G\n" +
 	"\x16CreateResourceResponse\x12-\n" +
 	"\bresource\x18\x01 \x01(\v2\x11.core.v1.ResourceR\bresource\"1\n" +
 	"\x12GetResourceRequest\x12\x1b\n" +
@@ -8764,7 +8800,7 @@ const file_core_v1_resource_proto_rawDesc = "" +
 	"(DeleteResourceNativeUserSelectionRequest\x12\x1b\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x02R\x02id\"D\n" +
 	")DeleteResourceNativeUserSelectionResponse\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\xdb\x05\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x92\a\n" +
 	"\x15UpdateResourceRequest\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe0\xf9\x18\x02R\x02id\x122\n" +
 	"\x04name\x18\x02 \x01(\tB\x19\xbaH\x16r\x14\x10\x03\x18\x80\x022\r^[0-9a-z\\-]+$H\x00R\x04name\x88\x01\x01\x12:\n" +
@@ -8774,7 +8810,10 @@ const file_core_v1_resource_proto_rawDesc = "" +
 	"\x04port\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03 \x00H\x04R\x04port\x88\x01\x01\x12I\n" +
 	"\x04tags\x18\a \x01(\v20.core.v1.UpdateResourceRequest.UpdateResourceTagH\x05R\x04tags\x88\x01\x01\x12Q\n" +
 	"\aaliases\x18\b \x01(\v22.core.v1.UpdateResourceRequest.UpdateResourceAliasH\x06R\aaliases\x88\x01\x01\x12>\n" +
-	"\x19native_user_selection_cel\x18\t \x01(\tH\aR\x16nativeUserSelectionCel\x88\x01\x01\x1a=\n" +
+	"\x19native_user_selection_cel\x18\t \x01(\tH\aR\x16nativeUserSelectionCel\x88\x01\x01\x12>\n" +
+	"\x19forward_client_ip_headers\x18\n" +
+	" \x01(\bH\bR\x16forwardClientIpHeaders\x88\x01\x01\x12;\n" +
+	"\x17forward_username_header\x18\v \x01(\bH\tR\x15forwardUsernameHeader\x88\x01\x01\x1a=\n" +
 	"\x11UpdateResourceTag\x12(\n" +
 	"\x04tags\x18\x01 \x03(\v2\x14.core.v1.ResourceTagR\x04tags\x1a/\n" +
 	"\x13UpdateResourceAlias\x12\x18\n" +
@@ -8787,7 +8826,9 @@ const file_core_v1_resource_proto_rawDesc = "" +
 	"\x05_tagsB\n" +
 	"\n" +
 	"\b_aliasesB\x1c\n" +
-	"\x1a_native_user_selection_cel\"1\n" +
+	"\x1a_native_user_selection_celB\x1c\n" +
+	"\x1a_forward_client_ip_headersB\x1a\n" +
+	"\x18_forward_username_header\"1\n" +
 	"\x16UpdateResourceResponse\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"P\n" +
 	"\x17UpdateResourceV2Request\x125\n" +

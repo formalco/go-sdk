@@ -343,6 +343,8 @@ type Resource struct {
 	Aliases                []string               `protobuf:"bytes,14,rep,name=aliases,proto3" json:"aliases,omitempty"`
 	NativeUserSelectionCel *string                `protobuf:"bytes,15,opt,name=native_user_selection_cel,json=nativeUserSelectionCel,proto3,oneof" json:"native_user_selection_cel,omitempty"`
 	NativeUsersV3EnabledAt *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=native_users_v3_enabled_at,json=nativeUsersV3EnabledAt,proto3" json:"native_users_v3_enabled_at,omitempty"`
+	ForwardClientIpHeaders *bool                  `protobuf:"varint,17,opt,name=forward_client_ip_headers,json=forwardClientIpHeaders,proto3,oneof" json:"forward_client_ip_headers,omitempty"`
+	ForwardUsernameHeader  *bool                  `protobuf:"varint,18,opt,name=forward_username_header,json=forwardUsernameHeader,proto3,oneof" json:"forward_username_header,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -487,6 +489,20 @@ func (x *Resource) GetNativeUsersV3EnabledAt() *timestamppb.Timestamp {
 		return x.NativeUsersV3EnabledAt
 	}
 	return nil
+}
+
+func (x *Resource) GetForwardClientIpHeaders() bool {
+	if x != nil && x.ForwardClientIpHeaders != nil {
+		return *x.ForwardClientIpHeaders
+	}
+	return false
+}
+
+func (x *Resource) GetForwardUsernameHeader() bool {
+	if x != nil && x.ForwardUsernameHeader != nil {
+		return *x.ForwardUsernameHeader
+	}
+	return false
 }
 
 type Connector struct {
@@ -3554,7 +3570,7 @@ const file_core_v1_types_proto_rawDesc = "" +
 	"\vResourceTag\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03key\x12\x1d\n" +
 	"\x05value\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x05value\x12\x0e\n" +
-	"\x02id\x18\x03 \x01(\tR\x02id\"\xac\a\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\"\xe3\b\n" +
 	"\bResource\x12\x1b\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x02R\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04name\x12\xc4\x01\n" +
@@ -3578,8 +3594,12 @@ const file_core_v1_types_proto_rawDesc = "" +
 	"\x04tags\x18\r \x03(\v2\x14.core.v1.ResourceTagR\x04tags\x12\x18\n" +
 	"\aaliases\x18\x0e \x03(\tR\aaliases\x12>\n" +
 	"\x19native_user_selection_cel\x18\x0f \x01(\tH\x00R\x16nativeUserSelectionCel\x88\x01\x01\x12V\n" +
-	"\x1anative_users_v3_enabled_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x16nativeUsersV3EnabledAtB\x1c\n" +
-	"\x1a_native_user_selection_cel\"\xcd\x02\n" +
+	"\x1anative_users_v3_enabled_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x16nativeUsersV3EnabledAt\x12>\n" +
+	"\x19forward_client_ip_headers\x18\x11 \x01(\bH\x01R\x16forwardClientIpHeaders\x88\x01\x01\x12;\n" +
+	"\x17forward_username_header\x18\x12 \x01(\bH\x02R\x15forwardUsernameHeader\x88\x01\x01B\x1c\n" +
+	"\x1a_native_user_selection_celB\x1c\n" +
+	"\x1a_forward_client_ip_headersB\x1a\n" +
+	"\x18_forward_username_header\"\xcd\x02\n" +
 	"\tConnector\x12\x1b\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x0fR\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04name\x125\n" +
