@@ -149,9 +149,12 @@ type ResourceOAuthSettings struct {
 	// The upstream authorization server's issuer. Set when the upstream publishes
 	// no protected resource metadata (RFC 9728); unset means the authorization
 	// server is discovered from the upstream itself.
-	Issuer        *string `protobuf:"bytes,9,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Issuer *string `protobuf:"bytes,9,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// The org's OIDC SSO connection whose IdP issues ID-JAGs when
+	// upstream_oauth_mode is "enterprise"; unset for every other mode.
+	SsoConnectionId *string `protobuf:"bytes,10,opt,name=sso_connection_id,json=ssoConnectionId,proto3,oneof" json:"sso_connection_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ResourceOAuthSettings) Reset() {
@@ -247,6 +250,13 @@ func (x *ResourceOAuthSettings) GetIssuer() string {
 	return ""
 }
 
+func (x *ResourceOAuthSettings) GetSsoConnectionId() string {
+	if x != nil && x.SsoConnectionId != nil {
+		return *x.SsoConnectionId
+	}
+	return ""
+}
+
 type CreateResourceOAuthSettingsRequest struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	ResourceId string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
@@ -274,9 +284,13 @@ type CreateResourceOAuthSettingsRequest struct {
 	// registration_endpoint, and fails with FAILED_PRECONDITION when the server
 	// offers no registration or rejects it. Formal never registers again: replace
 	// the settings to register a new client, which unlinks every account.
-	Issuer        *string `protobuf:"bytes,6,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Issuer *string `protobuf:"bytes,6,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// Required when upstream_oauth_mode is "enterprise"; must be unset for every
+	// other mode. Must name an enabled OIDC SSO connection in the org with
+	// retain_refresh_token enabled.
+	SsoConnectionId *string `protobuf:"bytes,7,opt,name=sso_connection_id,json=ssoConnectionId,proto3,oneof" json:"sso_connection_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CreateResourceOAuthSettingsRequest) Reset() {
@@ -347,6 +361,13 @@ func (x *CreateResourceOAuthSettingsRequest) GetClientSecret() string {
 func (x *CreateResourceOAuthSettingsRequest) GetIssuer() string {
 	if x != nil && x.Issuer != nil {
 		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *CreateResourceOAuthSettingsRequest) GetSsoConnectionId() string {
+	if x != nil && x.SsoConnectionId != nil {
+		return *x.SsoConnectionId
 	}
 	return ""
 }
@@ -8670,7 +8691,7 @@ var File_core_v1_resource_proto protoreflect.FileDescriptor
 
 const file_core_v1_resource_proto_rawDesc = "" +
 	"\n" +
-	"\x16core/v1/resource.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x13core/v1/group.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fcore/v1/permission_target.proto\x1a\x13core/v1/types.proto\x1a\x12core/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8a\x03\n" +
+	"\x16core/v1/resource.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x13core/v1/group.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fcore/v1/permission_target.proto\x1a\x13core/v1/types.proto\x1a\x12core/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd1\x03\n" +
 	"\x15ResourceOAuthSettings\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\vresource_id\x18\x02 \x01(\tR\n" +
@@ -8683,19 +8704,25 @@ const file_core_v1_resource_proto_rawDesc = "" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n" +
 	"\tclient_id\x18\a \x01(\tR\bclientId\x12*\n" +
 	"\x11client_secret_set\x18\b \x01(\bR\x0fclientSecretSet\x12\x1b\n" +
-	"\x06issuer\x18\t \x01(\tH\x00R\x06issuer\x88\x01\x01B\t\n" +
-	"\a_issuer\"\xc4\x03\n" +
+	"\x06issuer\x18\t \x01(\tH\x00R\x06issuer\x88\x01\x01\x12/\n" +
+	"\x11sso_connection_id\x18\n" +
+	" \x01(\tH\x01R\x0fssoConnectionId\x88\x01\x01B\t\n" +
+	"\a_issuerB\x14\n" +
+	"\x12_sso_connection_id\"\xa4\x04\n" +
 	"\"CreateResourceOAuthSettingsRequest\x12,\n" +
 	"\vresource_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x02R\n" +
-	"resourceId\x12Z\n" +
-	"\x13upstream_oauth_mode\x18\x02 \x01(\tB*\xbaH'r%R\x00R\x06formalR\x0epre_registeredR\x03dcrR\x04noneR\x11upstreamOauthMode\x12\\\n" +
+	"resourceId\x12f\n" +
+	"\x13upstream_oauth_mode\x18\x02 \x01(\tB6\xbaH3r1R\x00R\x06formalR\x0epre_registeredR\x03dcrR\n" +
+	"enterpriseR\x04noneR\x11upstreamOauthMode\x12\\\n" +
 	"\x10requested_scopes\x18\x03 \x03(\tB1\xbaH.\x92\x01+\x102\x18\x01\"%r#2!^[\\x21\\x23-\\x5B\\x5D-\\x7E]{1,256}$R\x0frequestedScopes\x12A\n" +
 	"\tclient_id\x18\x04 \x01(\tB\x1f\xbaH\x18r\x162\x14^[\\x21-\\x7E]{1,512}$\xe8\xf9\x18\x01H\x00R\bclientId\x88\x01\x01\x120\n" +
 	"\rclient_secret\x18\x05 \x01(\tB\v\xbaH\x05r\x03\x18\x80\b\x80\x01\x01R\fclientSecret\x12(\n" +
-	"\x06issuer\x18\x06 \x01(\tB\v\xbaH\br\x06\x18\x80\x10\x88\x01\x01H\x01R\x06issuer\x88\x01\x01B\f\n" +
+	"\x06issuer\x18\x06 \x01(\tB\v\xbaH\br\x06\x18\x80\x10\x88\x01\x01H\x01R\x06issuer\x88\x01\x01\x12<\n" +
+	"\x11sso_connection_id\x18\a \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01H\x02R\x0fssoConnectionId\x88\x01\x01B\f\n" +
 	"\n" +
 	"_client_idB\t\n" +
-	"\a_issuer\"}\n" +
+	"\a_issuerB\x14\n" +
+	"\x12_sso_connection_id\"}\n" +
 	"#CreateResourceOAuthSettingsResponse\x12V\n" +
 	"\x17resource_oauth_settings\x18\x01 \x01(\v2\x1e.core.v1.ResourceOAuthSettingsR\x15resourceOauthSettings\"\xf9\x01\n" +
 	"\"UpdateResourceOAuthSettingsRequest\x12,\n" +

@@ -1141,9 +1141,11 @@ type DesktopDevice struct {
 	TlsCertificateTrusted   bool                       `protobuf:"varint,8,opt,name=tls_certificate_trusted,json=tlsCertificateTrusted,proto3" json:"tls_certificate_trusted,omitempty"`
 	Config                  *DesktopConfig             `protobuf:"bytes,9,opt,name=config,proto3" json:"config,omitempty"`
 	// Formal VPN status from the latest heartbeat; see telemetry.v1.CreateDesktopEventRequest.vpn_status.
-	VpnStatus     string `protobuf:"bytes,10,opt,name=vpn_status,json=vpnStatus,proto3" json:"vpn_status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	VpnStatus string `protobuf:"bytes,10,opt,name=vpn_status,json=vpnStatus,proto3" json:"vpn_status,omitempty"`
+	// macOS network extension status; see telemetry.v1.CreateDesktopEventRequest.transparent_proxy_extension_status.
+	TransparentProxyExtensionStatus string `protobuf:"bytes,11,opt,name=transparent_proxy_extension_status,json=transparentProxyExtensionStatus,proto3" json:"transparent_proxy_extension_status,omitempty"`
+	unknownFields                   protoimpl.UnknownFields
+	sizeCache                       protoimpl.SizeCache
 }
 
 func (x *DesktopDevice) Reset() {
@@ -1242,6 +1244,13 @@ func (x *DesktopDevice) GetConfig() *DesktopConfig {
 func (x *DesktopDevice) GetVpnStatus() string {
 	if x != nil {
 		return x.VpnStatus
+	}
+	return ""
+}
+
+func (x *DesktopDevice) GetTransparentProxyExtensionStatus() string {
+	if x != nil {
+		return x.TransparentProxyExtensionStatus
 	}
 	return ""
 }
@@ -1626,7 +1635,7 @@ const file_core_v1_desktop_proto_rawDesc = "" +
 	"\x06cursor\x18\x03 \x01(\tR\x06cursor\"\x87\x01\n" +
 	"\x17ListUserDevicesResponse\x120\n" +
 	"\adevices\x18\x01 \x03(\v2\x16.core.v1.DesktopDeviceR\adevices\x12:\n" +
-	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xf8\x03\n" +
+	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xc5\x04\n" +
 	"\rDesktopDevice\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12\x1d\n" +
@@ -1641,7 +1650,8 @@ const file_core_v1_desktop_proto_rawDesc = "" +
 	"\x06config\x18\t \x01(\v2\x16.core.v1.DesktopConfigR\x06config\x12\x1d\n" +
 	"\n" +
 	"vpn_status\x18\n" +
-	" \x01(\tR\tvpnStatus\"\xb3\x01\n" +
+	" \x01(\tR\tvpnStatus\x12K\n" +
+	"\"transparent_proxy_extension_status\x18\v \x01(\tR\x1ftransparentProxyExtensionStatus\"\xb3\x01\n" +
 	"\x1dDesktopTransparentProxyConfig\x12\x1b\n" +
 	"\x06enable\x18\x01 \x01(\bH\x00R\x06enable\x88\x01\x01\x12\x1d\n" +
 	"\aenforce\x18\x02 \x01(\bH\x01R\aenforce\x88\x01\x01\x12\x17\n" +

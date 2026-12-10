@@ -924,11 +924,13 @@ func (x *GetMachineUserCredentialsRequest) GetId() string {
 }
 
 type GetMachineUserCredentialsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Password      string                 `protobuf:"bytes,1,opt,name=password,proto3" json:"password,omitempty"`
-	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Password string                 `protobuf:"bytes,1,opt,name=password,proto3" json:"password,omitempty"`
+	Username string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	// The password this one replaced keeps working until the rotation is finished.
+	RotationPending bool `protobuf:"varint,3,opt,name=rotation_pending,json=rotationPending,proto3" json:"rotation_pending,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GetMachineUserCredentialsResponse) Reset() {
@@ -973,6 +975,13 @@ func (x *GetMachineUserCredentialsResponse) GetUsername() string {
 		return x.Username
 	}
 	return ""
+}
+
+func (x *GetMachineUserCredentialsResponse) GetRotationPending() bool {
+	if x != nil {
+		return x.RotationPending
+	}
+	return false
 }
 
 type CreateHumanUserPasswordRequest struct {
@@ -2171,6 +2180,168 @@ func (x *UpdateMachineUserPasswordsResponse) GetPasswords() []*MachineUserPasswo
 	return nil
 }
 
+type GetMachineUserPasswordRotationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMachineUserPasswordRotationRequest) Reset() {
+	*x = GetMachineUserPasswordRotationRequest{}
+	mi := &file_core_v1_user_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMachineUserPasswordRotationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMachineUserPasswordRotationRequest) ProtoMessage() {}
+
+func (x *GetMachineUserPasswordRotationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_user_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMachineUserPasswordRotationRequest.ProtoReflect.Descriptor instead.
+func (*GetMachineUserPasswordRotationRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_user_proto_rawDescGZIP(), []int{40}
+}
+
+type GetMachineUserPasswordRotationResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// A machine user's replaced password keeps working until the rotation is finished.
+	RotationPending bool `protobuf:"varint,1,opt,name=rotation_pending,json=rotationPending,proto3" json:"rotation_pending,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetMachineUserPasswordRotationResponse) Reset() {
+	*x = GetMachineUserPasswordRotationResponse{}
+	mi := &file_core_v1_user_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMachineUserPasswordRotationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMachineUserPasswordRotationResponse) ProtoMessage() {}
+
+func (x *GetMachineUserPasswordRotationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_user_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMachineUserPasswordRotationResponse.ProtoReflect.Descriptor instead.
+func (*GetMachineUserPasswordRotationResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_user_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *GetMachineUserPasswordRotationResponse) GetRotationPending() bool {
+	if x != nil {
+		return x.RotationPending
+	}
+	return false
+}
+
+type DeletePreviousMachineUserPasswordsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Empty to finish the pending rotation of every machine user.
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePreviousMachineUserPasswordsRequest) Reset() {
+	*x = DeletePreviousMachineUserPasswordsRequest{}
+	mi := &file_core_v1_user_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePreviousMachineUserPasswordsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePreviousMachineUserPasswordsRequest) ProtoMessage() {}
+
+func (x *DeletePreviousMachineUserPasswordsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_user_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePreviousMachineUserPasswordsRequest.ProtoReflect.Descriptor instead.
+func (*DeletePreviousMachineUserPasswordsRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_user_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *DeletePreviousMachineUserPasswordsRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type DeletePreviousMachineUserPasswordsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePreviousMachineUserPasswordsResponse) Reset() {
+	*x = DeletePreviousMachineUserPasswordsResponse{}
+	mi := &file_core_v1_user_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePreviousMachineUserPasswordsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePreviousMachineUserPasswordsResponse) ProtoMessage() {}
+
+func (x *DeletePreviousMachineUserPasswordsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_user_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePreviousMachineUserPasswordsResponse.ProtoReflect.Descriptor instead.
+func (*DeletePreviousMachineUserPasswordsResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_user_proto_rawDescGZIP(), []int{43}
+}
+
 type MachineUserPassword struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
@@ -2181,7 +2352,7 @@ type MachineUserPassword struct {
 
 func (x *MachineUserPassword) Reset() {
 	*x = MachineUserPassword{}
-	mi := &file_core_v1_user_proto_msgTypes[40]
+	mi := &file_core_v1_user_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2193,7 +2364,7 @@ func (x *MachineUserPassword) String() string {
 func (*MachineUserPassword) ProtoMessage() {}
 
 func (x *MachineUserPassword) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[40]
+	mi := &file_core_v1_user_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2206,7 +2377,7 @@ func (x *MachineUserPassword) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MachineUserPassword.ProtoReflect.Descriptor instead.
 func (*MachineUserPassword) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{40}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MachineUserPassword) GetUsername() string {
@@ -2231,7 +2402,7 @@ type GetHumanSignInSettingsRequest struct {
 
 func (x *GetHumanSignInSettingsRequest) Reset() {
 	*x = GetHumanSignInSettingsRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[41]
+	mi := &file_core_v1_user_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2243,7 +2414,7 @@ func (x *GetHumanSignInSettingsRequest) String() string {
 func (*GetHumanSignInSettingsRequest) ProtoMessage() {}
 
 func (x *GetHumanSignInSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[41]
+	mi := &file_core_v1_user_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2256,7 +2427,7 @@ func (x *GetHumanSignInSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHumanSignInSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetHumanSignInSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{41}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{45}
 }
 
 type GetHumanSignInSettingsResponse struct {
@@ -2268,7 +2439,7 @@ type GetHumanSignInSettingsResponse struct {
 
 func (x *GetHumanSignInSettingsResponse) Reset() {
 	*x = GetHumanSignInSettingsResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[42]
+	mi := &file_core_v1_user_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2280,7 +2451,7 @@ func (x *GetHumanSignInSettingsResponse) String() string {
 func (*GetHumanSignInSettingsResponse) ProtoMessage() {}
 
 func (x *GetHumanSignInSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[42]
+	mi := &file_core_v1_user_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2293,7 +2464,7 @@ func (x *GetHumanSignInSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHumanSignInSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetHumanSignInSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{42}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *GetHumanSignInSettingsResponse) GetSettings() *HumanSignInSettings {
@@ -2312,7 +2483,7 @@ type UpdateHumanSignInSettingsRequest struct {
 
 func (x *UpdateHumanSignInSettingsRequest) Reset() {
 	*x = UpdateHumanSignInSettingsRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[43]
+	mi := &file_core_v1_user_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2324,7 +2495,7 @@ func (x *UpdateHumanSignInSettingsRequest) String() string {
 func (*UpdateHumanSignInSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateHumanSignInSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[43]
+	mi := &file_core_v1_user_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2337,7 +2508,7 @@ func (x *UpdateHumanSignInSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateHumanSignInSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateHumanSignInSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{43}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *UpdateHumanSignInSettingsRequest) GetSignInsSuspended() bool {
@@ -2356,7 +2527,7 @@ type UpdateHumanSignInSettingsResponse struct {
 
 func (x *UpdateHumanSignInSettingsResponse) Reset() {
 	*x = UpdateHumanSignInSettingsResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[44]
+	mi := &file_core_v1_user_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2368,7 +2539,7 @@ func (x *UpdateHumanSignInSettingsResponse) String() string {
 func (*UpdateHumanSignInSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateHumanSignInSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[44]
+	mi := &file_core_v1_user_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2381,7 +2552,7 @@ func (x *UpdateHumanSignInSettingsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateHumanSignInSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateHumanSignInSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{44}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *UpdateHumanSignInSettingsResponse) GetSettings() *HumanSignInSettings {
@@ -2399,7 +2570,7 @@ type GetSignInMethodsRequest struct {
 
 func (x *GetSignInMethodsRequest) Reset() {
 	*x = GetSignInMethodsRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[45]
+	mi := &file_core_v1_user_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2411,7 +2582,7 @@ func (x *GetSignInMethodsRequest) String() string {
 func (*GetSignInMethodsRequest) ProtoMessage() {}
 
 func (x *GetSignInMethodsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[45]
+	mi := &file_core_v1_user_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2424,7 +2595,7 @@ func (x *GetSignInMethodsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSignInMethodsRequest.ProtoReflect.Descriptor instead.
 func (*GetSignInMethodsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{45}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{49}
 }
 
 type GetSignInMethodsResponse struct {
@@ -2437,7 +2608,7 @@ type GetSignInMethodsResponse struct {
 
 func (x *GetSignInMethodsResponse) Reset() {
 	*x = GetSignInMethodsResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[46]
+	mi := &file_core_v1_user_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2449,7 +2620,7 @@ func (x *GetSignInMethodsResponse) String() string {
 func (*GetSignInMethodsResponse) ProtoMessage() {}
 
 func (x *GetSignInMethodsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[46]
+	mi := &file_core_v1_user_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2462,7 +2633,7 @@ func (x *GetSignInMethodsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSignInMethodsResponse.ProtoReflect.Descriptor instead.
 func (*GetSignInMethodsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{46}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetSignInMethodsResponse) GetMethods() []string {
@@ -2482,7 +2653,7 @@ type UpdateSignInMethodsRequest struct {
 
 func (x *UpdateSignInMethodsRequest) Reset() {
 	*x = UpdateSignInMethodsRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[47]
+	mi := &file_core_v1_user_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2494,7 +2665,7 @@ func (x *UpdateSignInMethodsRequest) String() string {
 func (*UpdateSignInMethodsRequest) ProtoMessage() {}
 
 func (x *UpdateSignInMethodsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[47]
+	mi := &file_core_v1_user_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2507,7 +2678,7 @@ func (x *UpdateSignInMethodsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSignInMethodsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSignInMethodsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{47}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *UpdateSignInMethodsRequest) GetMethods() []string {
@@ -2526,7 +2697,7 @@ type UpdateSignInMethodsResponse struct {
 
 func (x *UpdateSignInMethodsResponse) Reset() {
 	*x = UpdateSignInMethodsResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[48]
+	mi := &file_core_v1_user_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2538,7 +2709,7 @@ func (x *UpdateSignInMethodsResponse) String() string {
 func (*UpdateSignInMethodsResponse) ProtoMessage() {}
 
 func (x *UpdateSignInMethodsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[48]
+	mi := &file_core_v1_user_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2551,7 +2722,7 @@ func (x *UpdateSignInMethodsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSignInMethodsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSignInMethodsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{48}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *UpdateSignInMethodsResponse) GetMethods() []string {
@@ -2596,7 +2767,7 @@ type SSOConnection struct {
 
 func (x *SSOConnection) Reset() {
 	*x = SSOConnection{}
-	mi := &file_core_v1_user_proto_msgTypes[49]
+	mi := &file_core_v1_user_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2608,7 +2779,7 @@ func (x *SSOConnection) String() string {
 func (*SSOConnection) ProtoMessage() {}
 
 func (x *SSOConnection) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[49]
+	mi := &file_core_v1_user_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2621,7 +2792,7 @@ func (x *SSOConnection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SSOConnection.ProtoReflect.Descriptor instead.
 func (*SSOConnection) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{49}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SSOConnection) GetId() string {
@@ -2731,7 +2902,7 @@ type OIDCConnectionSettings struct {
 
 func (x *OIDCConnectionSettings) Reset() {
 	*x = OIDCConnectionSettings{}
-	mi := &file_core_v1_user_proto_msgTypes[50]
+	mi := &file_core_v1_user_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2743,7 +2914,7 @@ func (x *OIDCConnectionSettings) String() string {
 func (*OIDCConnectionSettings) ProtoMessage() {}
 
 func (x *OIDCConnectionSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[50]
+	mi := &file_core_v1_user_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2756,7 +2927,7 @@ func (x *OIDCConnectionSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OIDCConnectionSettings.ProtoReflect.Descriptor instead.
 func (*OIDCConnectionSettings) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{50}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *OIDCConnectionSettings) GetClientId() string {
@@ -2781,7 +2952,7 @@ type ListSSOConnectionsRequest struct {
 
 func (x *ListSSOConnectionsRequest) Reset() {
 	*x = ListSSOConnectionsRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[51]
+	mi := &file_core_v1_user_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2793,7 +2964,7 @@ func (x *ListSSOConnectionsRequest) String() string {
 func (*ListSSOConnectionsRequest) ProtoMessage() {}
 
 func (x *ListSSOConnectionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[51]
+	mi := &file_core_v1_user_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2806,7 +2977,7 @@ func (x *ListSSOConnectionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSSOConnectionsRequest.ProtoReflect.Descriptor instead.
 func (*ListSSOConnectionsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{51}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{55}
 }
 
 type ListSSOConnectionsResponse struct {
@@ -2818,7 +2989,7 @@ type ListSSOConnectionsResponse struct {
 
 func (x *ListSSOConnectionsResponse) Reset() {
 	*x = ListSSOConnectionsResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[52]
+	mi := &file_core_v1_user_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2830,7 +3001,7 @@ func (x *ListSSOConnectionsResponse) String() string {
 func (*ListSSOConnectionsResponse) ProtoMessage() {}
 
 func (x *ListSSOConnectionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[52]
+	mi := &file_core_v1_user_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2843,7 +3014,7 @@ func (x *ListSSOConnectionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSSOConnectionsResponse.ProtoReflect.Descriptor instead.
 func (*ListSSOConnectionsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{52}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListSSOConnectionsResponse) GetConnections() []*SSOConnection {
@@ -2862,7 +3033,7 @@ type GetSSOConnectionRequest struct {
 
 func (x *GetSSOConnectionRequest) Reset() {
 	*x = GetSSOConnectionRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[53]
+	mi := &file_core_v1_user_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2874,7 +3045,7 @@ func (x *GetSSOConnectionRequest) String() string {
 func (*GetSSOConnectionRequest) ProtoMessage() {}
 
 func (x *GetSSOConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[53]
+	mi := &file_core_v1_user_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2887,7 +3058,7 @@ func (x *GetSSOConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSSOConnectionRequest.ProtoReflect.Descriptor instead.
 func (*GetSSOConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{53}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *GetSSOConnectionRequest) GetId() string {
@@ -2906,7 +3077,7 @@ type GetSSOConnectionResponse struct {
 
 func (x *GetSSOConnectionResponse) Reset() {
 	*x = GetSSOConnectionResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[54]
+	mi := &file_core_v1_user_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2918,7 +3089,7 @@ func (x *GetSSOConnectionResponse) String() string {
 func (*GetSSOConnectionResponse) ProtoMessage() {}
 
 func (x *GetSSOConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[54]
+	mi := &file_core_v1_user_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2931,7 +3102,7 @@ func (x *GetSSOConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSSOConnectionResponse.ProtoReflect.Descriptor instead.
 func (*GetSSOConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{54}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetSSOConnectionResponse) GetConnection() *SSOConnection {
@@ -2959,7 +3130,7 @@ type CreateSSOConnectionRequest struct {
 
 func (x *CreateSSOConnectionRequest) Reset() {
 	*x = CreateSSOConnectionRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[55]
+	mi := &file_core_v1_user_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2971,7 +3142,7 @@ func (x *CreateSSOConnectionRequest) String() string {
 func (*CreateSSOConnectionRequest) ProtoMessage() {}
 
 func (x *CreateSSOConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[55]
+	mi := &file_core_v1_user_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2984,7 +3155,7 @@ func (x *CreateSSOConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSSOConnectionRequest.ProtoReflect.Descriptor instead.
 func (*CreateSSOConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{55}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *CreateSSOConnectionRequest) GetDisplayName() string {
@@ -3057,7 +3228,7 @@ type CreateSSOConnectionResponse struct {
 
 func (x *CreateSSOConnectionResponse) Reset() {
 	*x = CreateSSOConnectionResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[56]
+	mi := &file_core_v1_user_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3069,7 +3240,7 @@ func (x *CreateSSOConnectionResponse) String() string {
 func (*CreateSSOConnectionResponse) ProtoMessage() {}
 
 func (x *CreateSSOConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[56]
+	mi := &file_core_v1_user_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3082,7 +3253,7 @@ func (x *CreateSSOConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSSOConnectionResponse.ProtoReflect.Descriptor instead.
 func (*CreateSSOConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{56}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CreateSSOConnectionResponse) GetConnection() *SSOConnection {
@@ -3102,7 +3273,7 @@ type UpdateSSOConnectionClientSecretRequest struct {
 
 func (x *UpdateSSOConnectionClientSecretRequest) Reset() {
 	*x = UpdateSSOConnectionClientSecretRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[57]
+	mi := &file_core_v1_user_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3114,7 +3285,7 @@ func (x *UpdateSSOConnectionClientSecretRequest) String() string {
 func (*UpdateSSOConnectionClientSecretRequest) ProtoMessage() {}
 
 func (x *UpdateSSOConnectionClientSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[57]
+	mi := &file_core_v1_user_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3127,7 +3298,7 @@ func (x *UpdateSSOConnectionClientSecretRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateSSOConnectionClientSecretRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSSOConnectionClientSecretRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{57}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *UpdateSSOConnectionClientSecretRequest) GetId() string {
@@ -3153,7 +3324,7 @@ type UpdateSSOConnectionClientSecretResponse struct {
 
 func (x *UpdateSSOConnectionClientSecretResponse) Reset() {
 	*x = UpdateSSOConnectionClientSecretResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[58]
+	mi := &file_core_v1_user_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3165,7 +3336,7 @@ func (x *UpdateSSOConnectionClientSecretResponse) String() string {
 func (*UpdateSSOConnectionClientSecretResponse) ProtoMessage() {}
 
 func (x *UpdateSSOConnectionClientSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[58]
+	mi := &file_core_v1_user_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3178,7 +3349,7 @@ func (x *UpdateSSOConnectionClientSecretResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateSSOConnectionClientSecretResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSSOConnectionClientSecretResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{58}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *UpdateSSOConnectionClientSecretResponse) GetConnection() *SSOConnection {
@@ -3198,7 +3369,7 @@ type UpdateSSOConnectionEnabledRequest struct {
 
 func (x *UpdateSSOConnectionEnabledRequest) Reset() {
 	*x = UpdateSSOConnectionEnabledRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[59]
+	mi := &file_core_v1_user_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3210,7 +3381,7 @@ func (x *UpdateSSOConnectionEnabledRequest) String() string {
 func (*UpdateSSOConnectionEnabledRequest) ProtoMessage() {}
 
 func (x *UpdateSSOConnectionEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[59]
+	mi := &file_core_v1_user_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3223,7 +3394,7 @@ func (x *UpdateSSOConnectionEnabledRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateSSOConnectionEnabledRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSSOConnectionEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{59}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UpdateSSOConnectionEnabledRequest) GetId() string {
@@ -3249,7 +3420,7 @@ type UpdateSSOConnectionEnabledResponse struct {
 
 func (x *UpdateSSOConnectionEnabledResponse) Reset() {
 	*x = UpdateSSOConnectionEnabledResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[60]
+	mi := &file_core_v1_user_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3261,7 +3432,7 @@ func (x *UpdateSSOConnectionEnabledResponse) String() string {
 func (*UpdateSSOConnectionEnabledResponse) ProtoMessage() {}
 
 func (x *UpdateSSOConnectionEnabledResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[60]
+	mi := &file_core_v1_user_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3274,7 +3445,7 @@ func (x *UpdateSSOConnectionEnabledResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateSSOConnectionEnabledResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSSOConnectionEnabledResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{60}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *UpdateSSOConnectionEnabledResponse) GetConnection() *SSOConnection {
@@ -3295,7 +3466,7 @@ type UpdateSSOConnectionIDJAGSettingsRequest struct {
 
 func (x *UpdateSSOConnectionIDJAGSettingsRequest) Reset() {
 	*x = UpdateSSOConnectionIDJAGSettingsRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[61]
+	mi := &file_core_v1_user_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3307,7 +3478,7 @@ func (x *UpdateSSOConnectionIDJAGSettingsRequest) String() string {
 func (*UpdateSSOConnectionIDJAGSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateSSOConnectionIDJAGSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[61]
+	mi := &file_core_v1_user_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3320,7 +3491,7 @@ func (x *UpdateSSOConnectionIDJAGSettingsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateSSOConnectionIDJAGSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSSOConnectionIDJAGSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{61}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *UpdateSSOConnectionIDJAGSettingsRequest) GetId() string {
@@ -3353,7 +3524,7 @@ type UpdateSSOConnectionIDJAGSettingsResponse struct {
 
 func (x *UpdateSSOConnectionIDJAGSettingsResponse) Reset() {
 	*x = UpdateSSOConnectionIDJAGSettingsResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[62]
+	mi := &file_core_v1_user_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3365,7 +3536,7 @@ func (x *UpdateSSOConnectionIDJAGSettingsResponse) String() string {
 func (*UpdateSSOConnectionIDJAGSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateSSOConnectionIDJAGSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[62]
+	mi := &file_core_v1_user_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3378,7 +3549,7 @@ func (x *UpdateSSOConnectionIDJAGSettingsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateSSOConnectionIDJAGSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSSOConnectionIDJAGSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{62}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UpdateSSOConnectionIDJAGSettingsResponse) GetConnection() *SSOConnection {
@@ -3397,7 +3568,7 @@ type DeleteSSOConnectionRequest struct {
 
 func (x *DeleteSSOConnectionRequest) Reset() {
 	*x = DeleteSSOConnectionRequest{}
-	mi := &file_core_v1_user_proto_msgTypes[63]
+	mi := &file_core_v1_user_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3409,7 +3580,7 @@ func (x *DeleteSSOConnectionRequest) String() string {
 func (*DeleteSSOConnectionRequest) ProtoMessage() {}
 
 func (x *DeleteSSOConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[63]
+	mi := &file_core_v1_user_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3422,7 +3593,7 @@ func (x *DeleteSSOConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSSOConnectionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSSOConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{63}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *DeleteSSOConnectionRequest) GetId() string {
@@ -3440,7 +3611,7 @@ type DeleteSSOConnectionResponse struct {
 
 func (x *DeleteSSOConnectionResponse) Reset() {
 	*x = DeleteSSOConnectionResponse{}
-	mi := &file_core_v1_user_proto_msgTypes[64]
+	mi := &file_core_v1_user_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3452,7 +3623,7 @@ func (x *DeleteSSOConnectionResponse) String() string {
 func (*DeleteSSOConnectionResponse) ProtoMessage() {}
 
 func (x *DeleteSSOConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_user_proto_msgTypes[64]
+	mi := &file_core_v1_user_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3465,7 +3636,7 @@ func (x *DeleteSSOConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSSOConnectionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteSSOConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_user_proto_rawDescGZIP(), []int{64}
+	return file_core_v1_user_proto_rawDescGZIP(), []int{68}
 }
 
 var File_core_v1_user_proto protoreflect.FileDescriptor
@@ -3536,11 +3707,12 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\x14UpdateUserV2Response\x12!\n" +
 	"\x04user\x18\x01 \x01(\v2\r.core.v1.UserR\x04user\";\n" +
 	" GetMachineUserCredentialsRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"p\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x9b\x01\n" +
 	"!GetMachineUserCredentialsResponse\x12&\n" +
 	"\bpassword\x18\x01 \x01(\tB\n" +
 	"\xbaH\x04r\x02\x10\x01\x80\x01\x01R\bpassword\x12#\n" +
-	"\busername\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\busername\"v\n" +
+	"\busername\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\busername\x12)\n" +
+	"\x10rotation_pending\x18\x03 \x01(\bR\x0frotationPending\"v\n" +
 	"\x1eCreateHumanUserPasswordRequest\x12\x1c\n" +
 	"\busername\x18\x01 \x01(\tH\x00R\busername\x12\x16\n" +
 	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x12\x10\n" +
@@ -3617,7 +3789,13 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\x12sign_ins_suspended\x18\x01 \x01(\bR\x10signInsSuspended\"#\n" +
 	"!UpdateMachineUserPasswordsRequest\"`\n" +
 	"\"UpdateMachineUserPasswordsResponse\x12:\n" +
-	"\tpasswords\x18\x01 \x03(\v2\x1c.core.v1.MachineUserPasswordR\tpasswords\"R\n" +
+	"\tpasswords\x18\x01 \x03(\v2\x1c.core.v1.MachineUserPasswordR\tpasswords\"'\n" +
+	"%GetMachineUserPasswordRotationRequest\"S\n" +
+	"&GetMachineUserPasswordRotationResponse\x12)\n" +
+	"\x10rotation_pending\x18\x01 \x01(\bR\x0frotationPending\";\n" +
+	")DeletePreviousMachineUserPasswordsRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\",\n" +
+	"*DeletePreviousMachineUserPasswordsResponse\"R\n" +
 	"\x13MachineUserPassword\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1f\n" +
 	"\bpassword\x18\x02 \x01(\tB\x03\x80\x01\x01R\bpassword\"\x1f\n" +
@@ -3701,7 +3879,7 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"connection\"5\n" +
 	"\x1aDeleteSSOConnectionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x1d\n" +
-	"\x1bDeleteSSOConnectionResponse2\xc1\x17\n" +
+	"\x1bDeleteSSOConnectionResponse2\xdc\x19\n" +
 	"\vUserService\x12G\n" +
 	"\n" +
 	"CreateUser\x12\x1a.core.v1.CreateUserRequest\x1a\x1b.core.v1.CreateUserResponse\"\x00\x12G\n" +
@@ -3717,7 +3895,9 @@ const file_core_v1_user_proto_rawDesc = "" +
 	"\x11CreateBlockedUser\x12!.core.v1.CreateBlockedUserRequest\x1a\".core.v1.CreateBlockedUserResponse\"\x00\x12V\n" +
 	"\x0eGetBlockedUser\x12\x1e.core.v1.GetBlockedUserRequest\x1a\x1f.core.v1.GetBlockedUserResponse\"\x03\x90\x02\x01\x12n\n" +
 	"\x17DeleteHumanUserSessions\x12'.core.v1.DeleteHumanUserSessionsRequest\x1a(.core.v1.DeleteHumanUserSessionsResponse\"\x00\x12w\n" +
-	"\x1aUpdateMachineUserPasswords\x12*.core.v1.UpdateMachineUserPasswordsRequest\x1a+.core.v1.UpdateMachineUserPasswordsResponse\"\x00\x12n\n" +
+	"\x1aUpdateMachineUserPasswords\x12*.core.v1.UpdateMachineUserPasswordsRequest\x1a+.core.v1.UpdateMachineUserPasswordsResponse\"\x00\x12\x86\x01\n" +
+	"\x1eGetMachineUserPasswordRotation\x12..core.v1.GetMachineUserPasswordRotationRequest\x1a/.core.v1.GetMachineUserPasswordRotationResponse\"\x03\x90\x02\x01\x12\x8f\x01\n" +
+	"\"DeletePreviousMachineUserPasswords\x122.core.v1.DeletePreviousMachineUserPasswordsRequest\x1a3.core.v1.DeletePreviousMachineUserPasswordsResponse\"\x00\x12n\n" +
 	"\x16GetHumanSignInSettings\x12&.core.v1.GetHumanSignInSettingsRequest\x1a'.core.v1.GetHumanSignInSettingsResponse\"\x03\x90\x02\x01\x12t\n" +
 	"\x19UpdateHumanSignInSettings\x12).core.v1.UpdateHumanSignInSettingsRequest\x1a*.core.v1.UpdateHumanSignInSettingsResponse\"\x00\x12\\\n" +
 	"\x10GetSignInMethods\x12 .core.v1.GetSignInMethodsRequest\x1a!.core.v1.GetSignInMethodsResponse\"\x03\x90\x02\x01\x12b\n" +
@@ -3750,117 +3930,121 @@ func file_core_v1_user_proto_rawDescGZIP() []byte {
 	return file_core_v1_user_proto_rawDescData
 }
 
-var file_core_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
+var file_core_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
 var file_core_v1_user_proto_goTypes = []any{
-	(*ExternalId)(nil),                               // 0: core.v1.ExternalId
-	(*CreateUserRequest)(nil),                        // 1: core.v1.CreateUserRequest
-	(*CreateUserResponse)(nil),                       // 2: core.v1.CreateUserResponse
-	(*ListUsersRequest)(nil),                         // 3: core.v1.ListUsersRequest
-	(*ListUsersResponse)(nil),                        // 4: core.v1.ListUsersResponse
-	(*GetUserRequest)(nil),                           // 5: core.v1.GetUserRequest
-	(*GetUserResponse)(nil),                          // 6: core.v1.GetUserResponse
-	(*DeleteUserRequest)(nil),                        // 7: core.v1.DeleteUserRequest
-	(*DeleteUserResponse)(nil),                       // 8: core.v1.DeleteUserResponse
-	(*UpdateUserRequest)(nil),                        // 9: core.v1.UpdateUserRequest
-	(*UpdateUserResponse)(nil),                       // 10: core.v1.UpdateUserResponse
-	(*UpdateUserExpiryRequest)(nil),                  // 11: core.v1.UpdateUserExpiryRequest
-	(*UpdateUserExpiryResponse)(nil),                 // 12: core.v1.UpdateUserExpiryResponse
-	(*UpdateUserV2Request)(nil),                      // 13: core.v1.UpdateUserV2Request
-	(*UpdateUserV2Response)(nil),                     // 14: core.v1.UpdateUserV2Response
-	(*GetMachineUserCredentialsRequest)(nil),         // 15: core.v1.GetMachineUserCredentialsRequest
-	(*GetMachineUserCredentialsResponse)(nil),        // 16: core.v1.GetMachineUserCredentialsResponse
-	(*CreateHumanUserPasswordRequest)(nil),           // 17: core.v1.CreateHumanUserPasswordRequest
-	(*CreateHumanUserPasswordResponse)(nil),          // 18: core.v1.CreateHumanUserPasswordResponse
-	(*CreateMachineUserPasswordRequest)(nil),         // 19: core.v1.CreateMachineUserPasswordRequest
-	(*CreateMachineUserPasswordResponse)(nil),        // 20: core.v1.CreateMachineUserPasswordResponse
-	(*ListUserExternalIdsRequest)(nil),               // 21: core.v1.ListUserExternalIdsRequest
-	(*ListUserExternalIdsResponse)(nil),              // 22: core.v1.ListUserExternalIdsResponse
-	(*CreateUserExternalIdRequest)(nil),              // 23: core.v1.CreateUserExternalIdRequest
-	(*CreateUserExternalIdResponse)(nil),             // 24: core.v1.CreateUserExternalIdResponse
-	(*DeleteUserExternalIdRequest)(nil),              // 25: core.v1.DeleteUserExternalIdRequest
-	(*DeleteUserExternalIdResponse)(nil),             // 26: core.v1.DeleteUserExternalIdResponse
-	(*DeleteBlockedUserRequest)(nil),                 // 27: core.v1.DeleteBlockedUserRequest
-	(*DeleteBlockedUserResponse)(nil),                // 28: core.v1.DeleteBlockedUserResponse
-	(*CreateBlockedUserRequest)(nil),                 // 29: core.v1.CreateBlockedUserRequest
-	(*CreateBlockedUserResponse)(nil),                // 30: core.v1.CreateBlockedUserResponse
-	(*GetBlockedUserRequest)(nil),                    // 31: core.v1.GetBlockedUserRequest
-	(*GetBlockedUserResponse)(nil),                   // 32: core.v1.GetBlockedUserResponse
-	(*CreateUserKeyRequest)(nil),                     // 33: core.v1.CreateUserKeyRequest
-	(*CreateUserKeyResponse)(nil),                    // 34: core.v1.CreateUserKeyResponse
-	(*DeleteHumanUserSessionsRequest)(nil),           // 35: core.v1.DeleteHumanUserSessionsRequest
-	(*DeleteHumanUserSessionsResponse)(nil),          // 36: core.v1.DeleteHumanUserSessionsResponse
-	(*HumanSignInSettings)(nil),                      // 37: core.v1.HumanSignInSettings
-	(*UpdateMachineUserPasswordsRequest)(nil),        // 38: core.v1.UpdateMachineUserPasswordsRequest
-	(*UpdateMachineUserPasswordsResponse)(nil),       // 39: core.v1.UpdateMachineUserPasswordsResponse
-	(*MachineUserPassword)(nil),                      // 40: core.v1.MachineUserPassword
-	(*GetHumanSignInSettingsRequest)(nil),            // 41: core.v1.GetHumanSignInSettingsRequest
-	(*GetHumanSignInSettingsResponse)(nil),           // 42: core.v1.GetHumanSignInSettingsResponse
-	(*UpdateHumanSignInSettingsRequest)(nil),         // 43: core.v1.UpdateHumanSignInSettingsRequest
-	(*UpdateHumanSignInSettingsResponse)(nil),        // 44: core.v1.UpdateHumanSignInSettingsResponse
-	(*GetSignInMethodsRequest)(nil),                  // 45: core.v1.GetSignInMethodsRequest
-	(*GetSignInMethodsResponse)(nil),                 // 46: core.v1.GetSignInMethodsResponse
-	(*UpdateSignInMethodsRequest)(nil),               // 47: core.v1.UpdateSignInMethodsRequest
-	(*UpdateSignInMethodsResponse)(nil),              // 48: core.v1.UpdateSignInMethodsResponse
-	(*SSOConnection)(nil),                            // 49: core.v1.SSOConnection
-	(*OIDCConnectionSettings)(nil),                   // 50: core.v1.OIDCConnectionSettings
-	(*ListSSOConnectionsRequest)(nil),                // 51: core.v1.ListSSOConnectionsRequest
-	(*ListSSOConnectionsResponse)(nil),               // 52: core.v1.ListSSOConnectionsResponse
-	(*GetSSOConnectionRequest)(nil),                  // 53: core.v1.GetSSOConnectionRequest
-	(*GetSSOConnectionResponse)(nil),                 // 54: core.v1.GetSSOConnectionResponse
-	(*CreateSSOConnectionRequest)(nil),               // 55: core.v1.CreateSSOConnectionRequest
-	(*CreateSSOConnectionResponse)(nil),              // 56: core.v1.CreateSSOConnectionResponse
-	(*UpdateSSOConnectionClientSecretRequest)(nil),   // 57: core.v1.UpdateSSOConnectionClientSecretRequest
-	(*UpdateSSOConnectionClientSecretResponse)(nil),  // 58: core.v1.UpdateSSOConnectionClientSecretResponse
-	(*UpdateSSOConnectionEnabledRequest)(nil),        // 59: core.v1.UpdateSSOConnectionEnabledRequest
-	(*UpdateSSOConnectionEnabledResponse)(nil),       // 60: core.v1.UpdateSSOConnectionEnabledResponse
-	(*UpdateSSOConnectionIDJAGSettingsRequest)(nil),  // 61: core.v1.UpdateSSOConnectionIDJAGSettingsRequest
-	(*UpdateSSOConnectionIDJAGSettingsResponse)(nil), // 62: core.v1.UpdateSSOConnectionIDJAGSettingsResponse
-	(*DeleteSSOConnectionRequest)(nil),               // 63: core.v1.DeleteSSOConnectionRequest
-	(*DeleteSSOConnectionResponse)(nil),              // 64: core.v1.DeleteSSOConnectionResponse
-	(*timestamppb.Timestamp)(nil),                    // 65: google.protobuf.Timestamp
-	(*User_Human)(nil),                               // 66: core.v1.User.Human
-	(*User_Machine)(nil),                             // 67: core.v1.User.Machine
-	(*User)(nil),                                     // 68: core.v1.User
-	(*Filter)(nil),                                   // 69: core.v1.Filter
-	(*ListMetadata)(nil),                             // 70: core.v1.ListMetadata
-	(*Group)(nil),                                    // 71: core.v1.Group
+	(*ExternalId)(nil),                                 // 0: core.v1.ExternalId
+	(*CreateUserRequest)(nil),                          // 1: core.v1.CreateUserRequest
+	(*CreateUserResponse)(nil),                         // 2: core.v1.CreateUserResponse
+	(*ListUsersRequest)(nil),                           // 3: core.v1.ListUsersRequest
+	(*ListUsersResponse)(nil),                          // 4: core.v1.ListUsersResponse
+	(*GetUserRequest)(nil),                             // 5: core.v1.GetUserRequest
+	(*GetUserResponse)(nil),                            // 6: core.v1.GetUserResponse
+	(*DeleteUserRequest)(nil),                          // 7: core.v1.DeleteUserRequest
+	(*DeleteUserResponse)(nil),                         // 8: core.v1.DeleteUserResponse
+	(*UpdateUserRequest)(nil),                          // 9: core.v1.UpdateUserRequest
+	(*UpdateUserResponse)(nil),                         // 10: core.v1.UpdateUserResponse
+	(*UpdateUserExpiryRequest)(nil),                    // 11: core.v1.UpdateUserExpiryRequest
+	(*UpdateUserExpiryResponse)(nil),                   // 12: core.v1.UpdateUserExpiryResponse
+	(*UpdateUserV2Request)(nil),                        // 13: core.v1.UpdateUserV2Request
+	(*UpdateUserV2Response)(nil),                       // 14: core.v1.UpdateUserV2Response
+	(*GetMachineUserCredentialsRequest)(nil),           // 15: core.v1.GetMachineUserCredentialsRequest
+	(*GetMachineUserCredentialsResponse)(nil),          // 16: core.v1.GetMachineUserCredentialsResponse
+	(*CreateHumanUserPasswordRequest)(nil),             // 17: core.v1.CreateHumanUserPasswordRequest
+	(*CreateHumanUserPasswordResponse)(nil),            // 18: core.v1.CreateHumanUserPasswordResponse
+	(*CreateMachineUserPasswordRequest)(nil),           // 19: core.v1.CreateMachineUserPasswordRequest
+	(*CreateMachineUserPasswordResponse)(nil),          // 20: core.v1.CreateMachineUserPasswordResponse
+	(*ListUserExternalIdsRequest)(nil),                 // 21: core.v1.ListUserExternalIdsRequest
+	(*ListUserExternalIdsResponse)(nil),                // 22: core.v1.ListUserExternalIdsResponse
+	(*CreateUserExternalIdRequest)(nil),                // 23: core.v1.CreateUserExternalIdRequest
+	(*CreateUserExternalIdResponse)(nil),               // 24: core.v1.CreateUserExternalIdResponse
+	(*DeleteUserExternalIdRequest)(nil),                // 25: core.v1.DeleteUserExternalIdRequest
+	(*DeleteUserExternalIdResponse)(nil),               // 26: core.v1.DeleteUserExternalIdResponse
+	(*DeleteBlockedUserRequest)(nil),                   // 27: core.v1.DeleteBlockedUserRequest
+	(*DeleteBlockedUserResponse)(nil),                  // 28: core.v1.DeleteBlockedUserResponse
+	(*CreateBlockedUserRequest)(nil),                   // 29: core.v1.CreateBlockedUserRequest
+	(*CreateBlockedUserResponse)(nil),                  // 30: core.v1.CreateBlockedUserResponse
+	(*GetBlockedUserRequest)(nil),                      // 31: core.v1.GetBlockedUserRequest
+	(*GetBlockedUserResponse)(nil),                     // 32: core.v1.GetBlockedUserResponse
+	(*CreateUserKeyRequest)(nil),                       // 33: core.v1.CreateUserKeyRequest
+	(*CreateUserKeyResponse)(nil),                      // 34: core.v1.CreateUserKeyResponse
+	(*DeleteHumanUserSessionsRequest)(nil),             // 35: core.v1.DeleteHumanUserSessionsRequest
+	(*DeleteHumanUserSessionsResponse)(nil),            // 36: core.v1.DeleteHumanUserSessionsResponse
+	(*HumanSignInSettings)(nil),                        // 37: core.v1.HumanSignInSettings
+	(*UpdateMachineUserPasswordsRequest)(nil),          // 38: core.v1.UpdateMachineUserPasswordsRequest
+	(*UpdateMachineUserPasswordsResponse)(nil),         // 39: core.v1.UpdateMachineUserPasswordsResponse
+	(*GetMachineUserPasswordRotationRequest)(nil),      // 40: core.v1.GetMachineUserPasswordRotationRequest
+	(*GetMachineUserPasswordRotationResponse)(nil),     // 41: core.v1.GetMachineUserPasswordRotationResponse
+	(*DeletePreviousMachineUserPasswordsRequest)(nil),  // 42: core.v1.DeletePreviousMachineUserPasswordsRequest
+	(*DeletePreviousMachineUserPasswordsResponse)(nil), // 43: core.v1.DeletePreviousMachineUserPasswordsResponse
+	(*MachineUserPassword)(nil),                        // 44: core.v1.MachineUserPassword
+	(*GetHumanSignInSettingsRequest)(nil),              // 45: core.v1.GetHumanSignInSettingsRequest
+	(*GetHumanSignInSettingsResponse)(nil),             // 46: core.v1.GetHumanSignInSettingsResponse
+	(*UpdateHumanSignInSettingsRequest)(nil),           // 47: core.v1.UpdateHumanSignInSettingsRequest
+	(*UpdateHumanSignInSettingsResponse)(nil),          // 48: core.v1.UpdateHumanSignInSettingsResponse
+	(*GetSignInMethodsRequest)(nil),                    // 49: core.v1.GetSignInMethodsRequest
+	(*GetSignInMethodsResponse)(nil),                   // 50: core.v1.GetSignInMethodsResponse
+	(*UpdateSignInMethodsRequest)(nil),                 // 51: core.v1.UpdateSignInMethodsRequest
+	(*UpdateSignInMethodsResponse)(nil),                // 52: core.v1.UpdateSignInMethodsResponse
+	(*SSOConnection)(nil),                              // 53: core.v1.SSOConnection
+	(*OIDCConnectionSettings)(nil),                     // 54: core.v1.OIDCConnectionSettings
+	(*ListSSOConnectionsRequest)(nil),                  // 55: core.v1.ListSSOConnectionsRequest
+	(*ListSSOConnectionsResponse)(nil),                 // 56: core.v1.ListSSOConnectionsResponse
+	(*GetSSOConnectionRequest)(nil),                    // 57: core.v1.GetSSOConnectionRequest
+	(*GetSSOConnectionResponse)(nil),                   // 58: core.v1.GetSSOConnectionResponse
+	(*CreateSSOConnectionRequest)(nil),                 // 59: core.v1.CreateSSOConnectionRequest
+	(*CreateSSOConnectionResponse)(nil),                // 60: core.v1.CreateSSOConnectionResponse
+	(*UpdateSSOConnectionClientSecretRequest)(nil),     // 61: core.v1.UpdateSSOConnectionClientSecretRequest
+	(*UpdateSSOConnectionClientSecretResponse)(nil),    // 62: core.v1.UpdateSSOConnectionClientSecretResponse
+	(*UpdateSSOConnectionEnabledRequest)(nil),          // 63: core.v1.UpdateSSOConnectionEnabledRequest
+	(*UpdateSSOConnectionEnabledResponse)(nil),         // 64: core.v1.UpdateSSOConnectionEnabledResponse
+	(*UpdateSSOConnectionIDJAGSettingsRequest)(nil),    // 65: core.v1.UpdateSSOConnectionIDJAGSettingsRequest
+	(*UpdateSSOConnectionIDJAGSettingsResponse)(nil),   // 66: core.v1.UpdateSSOConnectionIDJAGSettingsResponse
+	(*DeleteSSOConnectionRequest)(nil),                 // 67: core.v1.DeleteSSOConnectionRequest
+	(*DeleteSSOConnectionResponse)(nil),                // 68: core.v1.DeleteSSOConnectionResponse
+	(*timestamppb.Timestamp)(nil),                      // 69: google.protobuf.Timestamp
+	(*User_Human)(nil),                                 // 70: core.v1.User.Human
+	(*User_Machine)(nil),                               // 71: core.v1.User.Machine
+	(*User)(nil),                                       // 72: core.v1.User
+	(*Filter)(nil),                                     // 73: core.v1.Filter
+	(*ListMetadata)(nil),                               // 74: core.v1.ListMetadata
+	(*Group)(nil),                                      // 75: core.v1.Group
 }
 var file_core_v1_user_proto_depIdxs = []int32{
-	65, // 0: core.v1.ExternalId.created_at:type_name -> google.protobuf.Timestamp
-	65, // 1: core.v1.ExternalId.updated_at:type_name -> google.protobuf.Timestamp
-	66, // 2: core.v1.CreateUserRequest.human:type_name -> core.v1.User.Human
-	67, // 3: core.v1.CreateUserRequest.machine:type_name -> core.v1.User.Machine
-	65, // 4: core.v1.CreateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
-	68, // 5: core.v1.CreateUserResponse.user:type_name -> core.v1.User
-	69, // 6: core.v1.ListUsersRequest.filter:type_name -> core.v1.Filter
-	68, // 7: core.v1.ListUsersResponse.users:type_name -> core.v1.User
-	70, // 8: core.v1.ListUsersResponse.list_metadata:type_name -> core.v1.ListMetadata
-	68, // 9: core.v1.GetUserResponse.user:type_name -> core.v1.User
-	68, // 10: core.v1.UpdateUserResponse.user:type_name -> core.v1.User
-	65, // 11: core.v1.UpdateUserExpiryRequest.expire_at:type_name -> google.protobuf.Timestamp
-	68, // 12: core.v1.UpdateUserV2Request.user:type_name -> core.v1.User
-	68, // 13: core.v1.UpdateUserV2Response.user:type_name -> core.v1.User
-	71, // 14: core.v1.CreateHumanUserPasswordResponse.groups:type_name -> core.v1.Group
-	65, // 15: core.v1.CreateHumanUserPasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
-	65, // 16: core.v1.CreateHumanUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
-	65, // 17: core.v1.CreateMachineUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
+	69, // 0: core.v1.ExternalId.created_at:type_name -> google.protobuf.Timestamp
+	69, // 1: core.v1.ExternalId.updated_at:type_name -> google.protobuf.Timestamp
+	70, // 2: core.v1.CreateUserRequest.human:type_name -> core.v1.User.Human
+	71, // 3: core.v1.CreateUserRequest.machine:type_name -> core.v1.User.Machine
+	69, // 4: core.v1.CreateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
+	72, // 5: core.v1.CreateUserResponse.user:type_name -> core.v1.User
+	73, // 6: core.v1.ListUsersRequest.filter:type_name -> core.v1.Filter
+	72, // 7: core.v1.ListUsersResponse.users:type_name -> core.v1.User
+	74, // 8: core.v1.ListUsersResponse.list_metadata:type_name -> core.v1.ListMetadata
+	72, // 9: core.v1.GetUserResponse.user:type_name -> core.v1.User
+	72, // 10: core.v1.UpdateUserResponse.user:type_name -> core.v1.User
+	69, // 11: core.v1.UpdateUserExpiryRequest.expire_at:type_name -> google.protobuf.Timestamp
+	72, // 12: core.v1.UpdateUserV2Request.user:type_name -> core.v1.User
+	72, // 13: core.v1.UpdateUserV2Response.user:type_name -> core.v1.User
+	75, // 14: core.v1.CreateHumanUserPasswordResponse.groups:type_name -> core.v1.Group
+	69, // 15: core.v1.CreateHumanUserPasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
+	69, // 16: core.v1.CreateHumanUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
+	69, // 17: core.v1.CreateMachineUserPasswordResponse.created_at:type_name -> google.protobuf.Timestamp
 	0,  // 18: core.v1.ListUserExternalIdsResponse.external_ids:type_name -> core.v1.ExternalId
-	70, // 19: core.v1.ListUserExternalIdsResponse.list_metadata:type_name -> core.v1.ListMetadata
+	74, // 19: core.v1.ListUserExternalIdsResponse.list_metadata:type_name -> core.v1.ListMetadata
 	0,  // 20: core.v1.CreateUserExternalIdResponse.external_id:type_name -> core.v1.ExternalId
-	65, // 21: core.v1.CreateUserKeyResponse.created_at:type_name -> google.protobuf.Timestamp
-	40, // 22: core.v1.UpdateMachineUserPasswordsResponse.passwords:type_name -> core.v1.MachineUserPassword
+	69, // 21: core.v1.CreateUserKeyResponse.created_at:type_name -> google.protobuf.Timestamp
+	44, // 22: core.v1.UpdateMachineUserPasswordsResponse.passwords:type_name -> core.v1.MachineUserPassword
 	37, // 23: core.v1.GetHumanSignInSettingsResponse.settings:type_name -> core.v1.HumanSignInSettings
 	37, // 24: core.v1.UpdateHumanSignInSettingsResponse.settings:type_name -> core.v1.HumanSignInSettings
-	50, // 25: core.v1.SSOConnection.oidc:type_name -> core.v1.OIDCConnectionSettings
-	65, // 26: core.v1.SSOConnection.created_at:type_name -> google.protobuf.Timestamp
-	65, // 27: core.v1.SSOConnection.updated_at:type_name -> google.protobuf.Timestamp
-	49, // 28: core.v1.ListSSOConnectionsResponse.connections:type_name -> core.v1.SSOConnection
-	49, // 29: core.v1.GetSSOConnectionResponse.connection:type_name -> core.v1.SSOConnection
-	50, // 30: core.v1.CreateSSOConnectionRequest.oidc:type_name -> core.v1.OIDCConnectionSettings
-	49, // 31: core.v1.CreateSSOConnectionResponse.connection:type_name -> core.v1.SSOConnection
-	49, // 32: core.v1.UpdateSSOConnectionClientSecretResponse.connection:type_name -> core.v1.SSOConnection
-	49, // 33: core.v1.UpdateSSOConnectionEnabledResponse.connection:type_name -> core.v1.SSOConnection
-	49, // 34: core.v1.UpdateSSOConnectionIDJAGSettingsResponse.connection:type_name -> core.v1.SSOConnection
+	54, // 25: core.v1.SSOConnection.oidc:type_name -> core.v1.OIDCConnectionSettings
+	69, // 26: core.v1.SSOConnection.created_at:type_name -> google.protobuf.Timestamp
+	69, // 27: core.v1.SSOConnection.updated_at:type_name -> google.protobuf.Timestamp
+	53, // 28: core.v1.ListSSOConnectionsResponse.connections:type_name -> core.v1.SSOConnection
+	53, // 29: core.v1.GetSSOConnectionResponse.connection:type_name -> core.v1.SSOConnection
+	54, // 30: core.v1.CreateSSOConnectionRequest.oidc:type_name -> core.v1.OIDCConnectionSettings
+	53, // 31: core.v1.CreateSSOConnectionResponse.connection:type_name -> core.v1.SSOConnection
+	53, // 32: core.v1.UpdateSSOConnectionClientSecretResponse.connection:type_name -> core.v1.SSOConnection
+	53, // 33: core.v1.UpdateSSOConnectionEnabledResponse.connection:type_name -> core.v1.SSOConnection
+	53, // 34: core.v1.UpdateSSOConnectionIDJAGSettingsResponse.connection:type_name -> core.v1.SSOConnection
 	1,  // 35: core.v1.UserService.CreateUser:input_type -> core.v1.CreateUserRequest
 	7,  // 36: core.v1.UserService.DeleteUser:input_type -> core.v1.DeleteUserRequest
 	9,  // 37: core.v1.UserService.UpdateUser:input_type -> core.v1.UpdateUserRequest
@@ -3873,56 +4057,60 @@ var file_core_v1_user_proto_depIdxs = []int32{
 	31, // 44: core.v1.UserService.GetBlockedUser:input_type -> core.v1.GetBlockedUserRequest
 	35, // 45: core.v1.UserService.DeleteHumanUserSessions:input_type -> core.v1.DeleteHumanUserSessionsRequest
 	38, // 46: core.v1.UserService.UpdateMachineUserPasswords:input_type -> core.v1.UpdateMachineUserPasswordsRequest
-	41, // 47: core.v1.UserService.GetHumanSignInSettings:input_type -> core.v1.GetHumanSignInSettingsRequest
-	43, // 48: core.v1.UserService.UpdateHumanSignInSettings:input_type -> core.v1.UpdateHumanSignInSettingsRequest
-	45, // 49: core.v1.UserService.GetSignInMethods:input_type -> core.v1.GetSignInMethodsRequest
-	47, // 50: core.v1.UserService.UpdateSignInMethods:input_type -> core.v1.UpdateSignInMethodsRequest
-	51, // 51: core.v1.UserService.ListSSOConnections:input_type -> core.v1.ListSSOConnectionsRequest
-	53, // 52: core.v1.UserService.GetSSOConnection:input_type -> core.v1.GetSSOConnectionRequest
-	55, // 53: core.v1.UserService.CreateSSOConnection:input_type -> core.v1.CreateSSOConnectionRequest
-	57, // 54: core.v1.UserService.UpdateSSOConnectionClientSecret:input_type -> core.v1.UpdateSSOConnectionClientSecretRequest
-	59, // 55: core.v1.UserService.UpdateSSOConnectionEnabled:input_type -> core.v1.UpdateSSOConnectionEnabledRequest
-	61, // 56: core.v1.UserService.UpdateSSOConnectionIDJAGSettings:input_type -> core.v1.UpdateSSOConnectionIDJAGSettingsRequest
-	63, // 57: core.v1.UserService.DeleteSSOConnection:input_type -> core.v1.DeleteSSOConnectionRequest
-	15, // 58: core.v1.UserService.GetMachineUserCredentials:input_type -> core.v1.GetMachineUserCredentialsRequest
-	19, // 59: core.v1.UserService.CreateMachineUserPassword:input_type -> core.v1.CreateMachineUserPasswordRequest
-	33, // 60: core.v1.UserService.CreateUserKey:input_type -> core.v1.CreateUserKeyRequest
-	17, // 61: core.v1.UserService.CreateHumanUserPassword:input_type -> core.v1.CreateHumanUserPasswordRequest
-	21, // 62: core.v1.UserService.ListUserExternalIds:input_type -> core.v1.ListUserExternalIdsRequest
-	23, // 63: core.v1.UserService.CreateUserExternalId:input_type -> core.v1.CreateUserExternalIdRequest
-	25, // 64: core.v1.UserService.DeleteUserExternalId:input_type -> core.v1.DeleteUserExternalIdRequest
-	2,  // 65: core.v1.UserService.CreateUser:output_type -> core.v1.CreateUserResponse
-	8,  // 66: core.v1.UserService.DeleteUser:output_type -> core.v1.DeleteUserResponse
-	10, // 67: core.v1.UserService.UpdateUser:output_type -> core.v1.UpdateUserResponse
-	12, // 68: core.v1.UserService.UpdateUserExpiry:output_type -> core.v1.UpdateUserExpiryResponse
-	14, // 69: core.v1.UserService.UpdateUserV2:output_type -> core.v1.UpdateUserV2Response
-	4,  // 70: core.v1.UserService.ListUsers:output_type -> core.v1.ListUsersResponse
-	6,  // 71: core.v1.UserService.GetUser:output_type -> core.v1.GetUserResponse
-	28, // 72: core.v1.UserService.DeleteBlockedUser:output_type -> core.v1.DeleteBlockedUserResponse
-	30, // 73: core.v1.UserService.CreateBlockedUser:output_type -> core.v1.CreateBlockedUserResponse
-	32, // 74: core.v1.UserService.GetBlockedUser:output_type -> core.v1.GetBlockedUserResponse
-	36, // 75: core.v1.UserService.DeleteHumanUserSessions:output_type -> core.v1.DeleteHumanUserSessionsResponse
-	39, // 76: core.v1.UserService.UpdateMachineUserPasswords:output_type -> core.v1.UpdateMachineUserPasswordsResponse
-	42, // 77: core.v1.UserService.GetHumanSignInSettings:output_type -> core.v1.GetHumanSignInSettingsResponse
-	44, // 78: core.v1.UserService.UpdateHumanSignInSettings:output_type -> core.v1.UpdateHumanSignInSettingsResponse
-	46, // 79: core.v1.UserService.GetSignInMethods:output_type -> core.v1.GetSignInMethodsResponse
-	48, // 80: core.v1.UserService.UpdateSignInMethods:output_type -> core.v1.UpdateSignInMethodsResponse
-	52, // 81: core.v1.UserService.ListSSOConnections:output_type -> core.v1.ListSSOConnectionsResponse
-	54, // 82: core.v1.UserService.GetSSOConnection:output_type -> core.v1.GetSSOConnectionResponse
-	56, // 83: core.v1.UserService.CreateSSOConnection:output_type -> core.v1.CreateSSOConnectionResponse
-	58, // 84: core.v1.UserService.UpdateSSOConnectionClientSecret:output_type -> core.v1.UpdateSSOConnectionClientSecretResponse
-	60, // 85: core.v1.UserService.UpdateSSOConnectionEnabled:output_type -> core.v1.UpdateSSOConnectionEnabledResponse
-	62, // 86: core.v1.UserService.UpdateSSOConnectionIDJAGSettings:output_type -> core.v1.UpdateSSOConnectionIDJAGSettingsResponse
-	64, // 87: core.v1.UserService.DeleteSSOConnection:output_type -> core.v1.DeleteSSOConnectionResponse
-	16, // 88: core.v1.UserService.GetMachineUserCredentials:output_type -> core.v1.GetMachineUserCredentialsResponse
-	20, // 89: core.v1.UserService.CreateMachineUserPassword:output_type -> core.v1.CreateMachineUserPasswordResponse
-	34, // 90: core.v1.UserService.CreateUserKey:output_type -> core.v1.CreateUserKeyResponse
-	18, // 91: core.v1.UserService.CreateHumanUserPassword:output_type -> core.v1.CreateHumanUserPasswordResponse
-	22, // 92: core.v1.UserService.ListUserExternalIds:output_type -> core.v1.ListUserExternalIdsResponse
-	24, // 93: core.v1.UserService.CreateUserExternalId:output_type -> core.v1.CreateUserExternalIdResponse
-	26, // 94: core.v1.UserService.DeleteUserExternalId:output_type -> core.v1.DeleteUserExternalIdResponse
-	65, // [65:95] is the sub-list for method output_type
-	35, // [35:65] is the sub-list for method input_type
+	40, // 47: core.v1.UserService.GetMachineUserPasswordRotation:input_type -> core.v1.GetMachineUserPasswordRotationRequest
+	42, // 48: core.v1.UserService.DeletePreviousMachineUserPasswords:input_type -> core.v1.DeletePreviousMachineUserPasswordsRequest
+	45, // 49: core.v1.UserService.GetHumanSignInSettings:input_type -> core.v1.GetHumanSignInSettingsRequest
+	47, // 50: core.v1.UserService.UpdateHumanSignInSettings:input_type -> core.v1.UpdateHumanSignInSettingsRequest
+	49, // 51: core.v1.UserService.GetSignInMethods:input_type -> core.v1.GetSignInMethodsRequest
+	51, // 52: core.v1.UserService.UpdateSignInMethods:input_type -> core.v1.UpdateSignInMethodsRequest
+	55, // 53: core.v1.UserService.ListSSOConnections:input_type -> core.v1.ListSSOConnectionsRequest
+	57, // 54: core.v1.UserService.GetSSOConnection:input_type -> core.v1.GetSSOConnectionRequest
+	59, // 55: core.v1.UserService.CreateSSOConnection:input_type -> core.v1.CreateSSOConnectionRequest
+	61, // 56: core.v1.UserService.UpdateSSOConnectionClientSecret:input_type -> core.v1.UpdateSSOConnectionClientSecretRequest
+	63, // 57: core.v1.UserService.UpdateSSOConnectionEnabled:input_type -> core.v1.UpdateSSOConnectionEnabledRequest
+	65, // 58: core.v1.UserService.UpdateSSOConnectionIDJAGSettings:input_type -> core.v1.UpdateSSOConnectionIDJAGSettingsRequest
+	67, // 59: core.v1.UserService.DeleteSSOConnection:input_type -> core.v1.DeleteSSOConnectionRequest
+	15, // 60: core.v1.UserService.GetMachineUserCredentials:input_type -> core.v1.GetMachineUserCredentialsRequest
+	19, // 61: core.v1.UserService.CreateMachineUserPassword:input_type -> core.v1.CreateMachineUserPasswordRequest
+	33, // 62: core.v1.UserService.CreateUserKey:input_type -> core.v1.CreateUserKeyRequest
+	17, // 63: core.v1.UserService.CreateHumanUserPassword:input_type -> core.v1.CreateHumanUserPasswordRequest
+	21, // 64: core.v1.UserService.ListUserExternalIds:input_type -> core.v1.ListUserExternalIdsRequest
+	23, // 65: core.v1.UserService.CreateUserExternalId:input_type -> core.v1.CreateUserExternalIdRequest
+	25, // 66: core.v1.UserService.DeleteUserExternalId:input_type -> core.v1.DeleteUserExternalIdRequest
+	2,  // 67: core.v1.UserService.CreateUser:output_type -> core.v1.CreateUserResponse
+	8,  // 68: core.v1.UserService.DeleteUser:output_type -> core.v1.DeleteUserResponse
+	10, // 69: core.v1.UserService.UpdateUser:output_type -> core.v1.UpdateUserResponse
+	12, // 70: core.v1.UserService.UpdateUserExpiry:output_type -> core.v1.UpdateUserExpiryResponse
+	14, // 71: core.v1.UserService.UpdateUserV2:output_type -> core.v1.UpdateUserV2Response
+	4,  // 72: core.v1.UserService.ListUsers:output_type -> core.v1.ListUsersResponse
+	6,  // 73: core.v1.UserService.GetUser:output_type -> core.v1.GetUserResponse
+	28, // 74: core.v1.UserService.DeleteBlockedUser:output_type -> core.v1.DeleteBlockedUserResponse
+	30, // 75: core.v1.UserService.CreateBlockedUser:output_type -> core.v1.CreateBlockedUserResponse
+	32, // 76: core.v1.UserService.GetBlockedUser:output_type -> core.v1.GetBlockedUserResponse
+	36, // 77: core.v1.UserService.DeleteHumanUserSessions:output_type -> core.v1.DeleteHumanUserSessionsResponse
+	39, // 78: core.v1.UserService.UpdateMachineUserPasswords:output_type -> core.v1.UpdateMachineUserPasswordsResponse
+	41, // 79: core.v1.UserService.GetMachineUserPasswordRotation:output_type -> core.v1.GetMachineUserPasswordRotationResponse
+	43, // 80: core.v1.UserService.DeletePreviousMachineUserPasswords:output_type -> core.v1.DeletePreviousMachineUserPasswordsResponse
+	46, // 81: core.v1.UserService.GetHumanSignInSettings:output_type -> core.v1.GetHumanSignInSettingsResponse
+	48, // 82: core.v1.UserService.UpdateHumanSignInSettings:output_type -> core.v1.UpdateHumanSignInSettingsResponse
+	50, // 83: core.v1.UserService.GetSignInMethods:output_type -> core.v1.GetSignInMethodsResponse
+	52, // 84: core.v1.UserService.UpdateSignInMethods:output_type -> core.v1.UpdateSignInMethodsResponse
+	56, // 85: core.v1.UserService.ListSSOConnections:output_type -> core.v1.ListSSOConnectionsResponse
+	58, // 86: core.v1.UserService.GetSSOConnection:output_type -> core.v1.GetSSOConnectionResponse
+	60, // 87: core.v1.UserService.CreateSSOConnection:output_type -> core.v1.CreateSSOConnectionResponse
+	62, // 88: core.v1.UserService.UpdateSSOConnectionClientSecret:output_type -> core.v1.UpdateSSOConnectionClientSecretResponse
+	64, // 89: core.v1.UserService.UpdateSSOConnectionEnabled:output_type -> core.v1.UpdateSSOConnectionEnabledResponse
+	66, // 90: core.v1.UserService.UpdateSSOConnectionIDJAGSettings:output_type -> core.v1.UpdateSSOConnectionIDJAGSettingsResponse
+	68, // 91: core.v1.UserService.DeleteSSOConnection:output_type -> core.v1.DeleteSSOConnectionResponse
+	16, // 92: core.v1.UserService.GetMachineUserCredentials:output_type -> core.v1.GetMachineUserCredentialsResponse
+	20, // 93: core.v1.UserService.CreateMachineUserPassword:output_type -> core.v1.CreateMachineUserPasswordResponse
+	34, // 94: core.v1.UserService.CreateUserKey:output_type -> core.v1.CreateUserKeyResponse
+	18, // 95: core.v1.UserService.CreateHumanUserPassword:output_type -> core.v1.CreateHumanUserPasswordResponse
+	22, // 96: core.v1.UserService.ListUserExternalIds:output_type -> core.v1.ListUserExternalIdsResponse
+	24, // 97: core.v1.UserService.CreateUserExternalId:output_type -> core.v1.CreateUserExternalIdResponse
+	26, // 98: core.v1.UserService.DeleteUserExternalId:output_type -> core.v1.DeleteUserExternalIdResponse
+	67, // [67:99] is the sub-list for method output_type
+	35, // [35:67] is the sub-list for method input_type
 	35, // [35:35] is the sub-list for extension type_name
 	35, // [35:35] is the sub-list for extension extendee
 	0,  // [0:35] is the sub-list for field type_name
@@ -3947,10 +4135,10 @@ func file_core_v1_user_proto_init() {
 		(*CreateHumanUserPasswordRequest_Email)(nil),
 		(*CreateHumanUserPasswordRequest_Id)(nil),
 	}
-	file_core_v1_user_proto_msgTypes[49].OneofWrappers = []any{
+	file_core_v1_user_proto_msgTypes[53].OneofWrappers = []any{
 		(*SSOConnection_Oidc)(nil),
 	}
-	file_core_v1_user_proto_msgTypes[55].OneofWrappers = []any{
+	file_core_v1_user_proto_msgTypes[59].OneofWrappers = []any{
 		(*CreateSSOConnectionRequest_Oidc)(nil),
 	}
 	type x struct{}
@@ -3959,7 +4147,7 @@ func file_core_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_v1_user_proto_rawDesc), len(file_core_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   65,
+			NumMessages:   69,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

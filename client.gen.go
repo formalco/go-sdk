@@ -4520,7 +4520,8 @@ func (c *UserServiceClient) CreateHumanUserPassword(ctx context.Context, req *co
 
 // Create machine user password
 //
-// Create a machine user password
+// Create a machine user password. The password it replaces keeps working until
+// DeletePreviousMachineUserPasswords finishes the rotation.
 func (c *UserServiceClient) CreateMachineUserPassword(ctx context.Context, req *corev1.CreateMachineUserPasswordRequest) (*corev1.CreateMachineUserPasswordResponse, error) {
 	res, err := c.inner.CreateMachineUserPassword(ctx, connect.NewRequest(req))
 	if err != nil {
@@ -4599,6 +4600,14 @@ func (c *UserServiceClient) DeleteHumanUserSessions(ctx context.Context, req *co
 	return res.Msg, nil
 }
 
+func (c *UserServiceClient) DeletePreviousMachineUserPasswords(ctx context.Context, req *corev1.DeletePreviousMachineUserPasswordsRequest) (*corev1.DeletePreviousMachineUserPasswordsResponse, error) {
+	res, err := c.inner.DeletePreviousMachineUserPasswords(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
 // Delete SSO connection
 //
 // Delete an SSO connection. Refused if the organization's users couldn't sign in without it: while the
@@ -4661,6 +4670,14 @@ func (c *UserServiceClient) GetHumanSignInSettings(ctx context.Context, req *cor
 // Get a machine user credentials
 func (c *UserServiceClient) GetMachineUserCredentials(ctx context.Context, req *corev1.GetMachineUserCredentialsRequest) (*corev1.GetMachineUserCredentialsResponse, error) {
 	res, err := c.inner.GetMachineUserCredentials(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+func (c *UserServiceClient) GetMachineUserPasswordRotation(ctx context.Context, req *corev1.GetMachineUserPasswordRotationRequest) (*corev1.GetMachineUserPasswordRotationResponse, error) {
+	res, err := c.inner.GetMachineUserPasswordRotation(ctx, connect.NewRequest(req))
 	if err != nil {
 		return nil, err
 	}
@@ -4749,8 +4766,9 @@ func (c *UserServiceClient) UpdateHumanSignInSettings(ctx context.Context, req *
 
 // Rotate every machine user's connector password in the organization
 //
-// All passwords change in one transaction or none do. Each previous password stops working as
-// soon as connectors receive the new one; the new passwords are returned once.
+// All passwords change in one transaction or none do, and the new passwords are returned once.
+// Each previous password keeps working until DeletePreviousMachineUserPasswords finishes the
+// rotation; connectors that predate graceful rotation reject it as soon as they receive the new one.
 func (c *UserServiceClient) UpdateMachineUserPasswords(ctx context.Context, req *corev1.UpdateMachineUserPasswordsRequest) (*corev1.UpdateMachineUserPasswordsResponse, error) {
 	res, err := c.inner.UpdateMachineUserPasswords(ctx, connect.NewRequest(req))
 	if err != nil {

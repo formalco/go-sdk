@@ -64,6 +64,12 @@ const (
 	// UserServiceUpdateMachineUserPasswordsProcedure is the fully-qualified name of the UserService's
 	// UpdateMachineUserPasswords RPC.
 	UserServiceUpdateMachineUserPasswordsProcedure = "/core.v1.UserService/UpdateMachineUserPasswords"
+	// UserServiceGetMachineUserPasswordRotationProcedure is the fully-qualified name of the
+	// UserService's GetMachineUserPasswordRotation RPC.
+	UserServiceGetMachineUserPasswordRotationProcedure = "/core.v1.UserService/GetMachineUserPasswordRotation"
+	// UserServiceDeletePreviousMachineUserPasswordsProcedure is the fully-qualified name of the
+	// UserService's DeletePreviousMachineUserPasswords RPC.
+	UserServiceDeletePreviousMachineUserPasswordsProcedure = "/core.v1.UserService/DeletePreviousMachineUserPasswords"
 	// UserServiceGetHumanSignInSettingsProcedure is the fully-qualified name of the UserService's
 	// GetHumanSignInSettings RPC.
 	UserServiceGetHumanSignInSettingsProcedure = "/core.v1.UserService/GetHumanSignInSettings"
@@ -169,9 +175,12 @@ type UserServiceClient interface {
 	DeleteHumanUserSessions(context.Context, *connect.Request[v1.DeleteHumanUserSessionsRequest]) (*connect.Response[v1.DeleteHumanUserSessionsResponse], error)
 	// Rotate every machine user's connector password in the organization
 	//
-	// All passwords change in one transaction or none do. Each previous password stops working as
-	// soon as connectors receive the new one; the new passwords are returned once.
+	// All passwords change in one transaction or none do, and the new passwords are returned once.
+	// Each previous password keeps working until DeletePreviousMachineUserPasswords finishes the
+	// rotation; connectors that predate graceful rotation reject it as soon as they receive the new one.
 	UpdateMachineUserPasswords(context.Context, *connect.Request[v1.UpdateMachineUserPasswordsRequest]) (*connect.Response[v1.UpdateMachineUserPasswordsResponse], error)
+	GetMachineUserPasswordRotation(context.Context, *connect.Request[v1.GetMachineUserPasswordRotationRequest]) (*connect.Response[v1.GetMachineUserPasswordRotationResponse], error)
+	DeletePreviousMachineUserPasswords(context.Context, *connect.Request[v1.DeletePreviousMachineUserPasswordsRequest]) (*connect.Response[v1.DeletePreviousMachineUserPasswordsResponse], error)
 	// Get human sign-in settings
 	//
 	// Whether new human sign-ins are currently suspended for the organization.
@@ -236,7 +245,8 @@ type UserServiceClient interface {
 	GetMachineUserCredentials(context.Context, *connect.Request[v1.GetMachineUserCredentialsRequest]) (*connect.Response[v1.GetMachineUserCredentialsResponse], error)
 	// Create machine user password
 	//
-	// Create a machine user password
+	// Create a machine user password. The password it replaces keeps working until
+	// DeletePreviousMachineUserPasswords finishes the rotation.
 	CreateMachineUserPassword(context.Context, *connect.Request[v1.CreateMachineUserPasswordRequest]) (*connect.Response[v1.CreateMachineUserPasswordResponse], error)
 	// Create user private key
 	//
@@ -344,6 +354,19 @@ func NewUserServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			httpClient,
 			baseURL+UserServiceUpdateMachineUserPasswordsProcedure,
 			connect.WithSchema(userServiceMethods.ByName("UpdateMachineUserPasswords")),
+			connect.WithClientOptions(opts...),
+		),
+		getMachineUserPasswordRotation: connect.NewClient[v1.GetMachineUserPasswordRotationRequest, v1.GetMachineUserPasswordRotationResponse](
+			httpClient,
+			baseURL+UserServiceGetMachineUserPasswordRotationProcedure,
+			connect.WithSchema(userServiceMethods.ByName("GetMachineUserPasswordRotation")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		deletePreviousMachineUserPasswords: connect.NewClient[v1.DeletePreviousMachineUserPasswordsRequest, v1.DeletePreviousMachineUserPasswordsResponse](
+			httpClient,
+			baseURL+UserServiceDeletePreviousMachineUserPasswordsProcedure,
+			connect.WithSchema(userServiceMethods.ByName("DeletePreviousMachineUserPasswords")),
 			connect.WithClientOptions(opts...),
 		),
 		getHumanSignInSettings: connect.NewClient[v1.GetHumanSignInSettingsRequest, v1.GetHumanSignInSettingsResponse](
@@ -465,36 +488,38 @@ func NewUserServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 
 // userServiceClient implements UserServiceClient.
 type userServiceClient struct {
-	createUser                       *connect.Client[v1.CreateUserRequest, v1.CreateUserResponse]
-	deleteUser                       *connect.Client[v1.DeleteUserRequest, v1.DeleteUserResponse]
-	updateUser                       *connect.Client[v1.UpdateUserRequest, v1.UpdateUserResponse]
-	updateUserExpiry                 *connect.Client[v1.UpdateUserExpiryRequest, v1.UpdateUserExpiryResponse]
-	updateUserV2                     *connect.Client[v1.UpdateUserV2Request, v1.UpdateUserV2Response]
-	listUsers                        *connect.Client[v1.ListUsersRequest, v1.ListUsersResponse]
-	getUser                          *connect.Client[v1.GetUserRequest, v1.GetUserResponse]
-	deleteBlockedUser                *connect.Client[v1.DeleteBlockedUserRequest, v1.DeleteBlockedUserResponse]
-	createBlockedUser                *connect.Client[v1.CreateBlockedUserRequest, v1.CreateBlockedUserResponse]
-	getBlockedUser                   *connect.Client[v1.GetBlockedUserRequest, v1.GetBlockedUserResponse]
-	deleteHumanUserSessions          *connect.Client[v1.DeleteHumanUserSessionsRequest, v1.DeleteHumanUserSessionsResponse]
-	updateMachineUserPasswords       *connect.Client[v1.UpdateMachineUserPasswordsRequest, v1.UpdateMachineUserPasswordsResponse]
-	getHumanSignInSettings           *connect.Client[v1.GetHumanSignInSettingsRequest, v1.GetHumanSignInSettingsResponse]
-	updateHumanSignInSettings        *connect.Client[v1.UpdateHumanSignInSettingsRequest, v1.UpdateHumanSignInSettingsResponse]
-	getSignInMethods                 *connect.Client[v1.GetSignInMethodsRequest, v1.GetSignInMethodsResponse]
-	updateSignInMethods              *connect.Client[v1.UpdateSignInMethodsRequest, v1.UpdateSignInMethodsResponse]
-	listSSOConnections               *connect.Client[v1.ListSSOConnectionsRequest, v1.ListSSOConnectionsResponse]
-	getSSOConnection                 *connect.Client[v1.GetSSOConnectionRequest, v1.GetSSOConnectionResponse]
-	createSSOConnection              *connect.Client[v1.CreateSSOConnectionRequest, v1.CreateSSOConnectionResponse]
-	updateSSOConnectionClientSecret  *connect.Client[v1.UpdateSSOConnectionClientSecretRequest, v1.UpdateSSOConnectionClientSecretResponse]
-	updateSSOConnectionEnabled       *connect.Client[v1.UpdateSSOConnectionEnabledRequest, v1.UpdateSSOConnectionEnabledResponse]
-	updateSSOConnectionIDJAGSettings *connect.Client[v1.UpdateSSOConnectionIDJAGSettingsRequest, v1.UpdateSSOConnectionIDJAGSettingsResponse]
-	deleteSSOConnection              *connect.Client[v1.DeleteSSOConnectionRequest, v1.DeleteSSOConnectionResponse]
-	getMachineUserCredentials        *connect.Client[v1.GetMachineUserCredentialsRequest, v1.GetMachineUserCredentialsResponse]
-	createMachineUserPassword        *connect.Client[v1.CreateMachineUserPasswordRequest, v1.CreateMachineUserPasswordResponse]
-	createUserKey                    *connect.Client[v1.CreateUserKeyRequest, v1.CreateUserKeyResponse]
-	createHumanUserPassword          *connect.Client[v1.CreateHumanUserPasswordRequest, v1.CreateHumanUserPasswordResponse]
-	listUserExternalIds              *connect.Client[v1.ListUserExternalIdsRequest, v1.ListUserExternalIdsResponse]
-	createUserExternalId             *connect.Client[v1.CreateUserExternalIdRequest, v1.CreateUserExternalIdResponse]
-	deleteUserExternalId             *connect.Client[v1.DeleteUserExternalIdRequest, v1.DeleteUserExternalIdResponse]
+	createUser                         *connect.Client[v1.CreateUserRequest, v1.CreateUserResponse]
+	deleteUser                         *connect.Client[v1.DeleteUserRequest, v1.DeleteUserResponse]
+	updateUser                         *connect.Client[v1.UpdateUserRequest, v1.UpdateUserResponse]
+	updateUserExpiry                   *connect.Client[v1.UpdateUserExpiryRequest, v1.UpdateUserExpiryResponse]
+	updateUserV2                       *connect.Client[v1.UpdateUserV2Request, v1.UpdateUserV2Response]
+	listUsers                          *connect.Client[v1.ListUsersRequest, v1.ListUsersResponse]
+	getUser                            *connect.Client[v1.GetUserRequest, v1.GetUserResponse]
+	deleteBlockedUser                  *connect.Client[v1.DeleteBlockedUserRequest, v1.DeleteBlockedUserResponse]
+	createBlockedUser                  *connect.Client[v1.CreateBlockedUserRequest, v1.CreateBlockedUserResponse]
+	getBlockedUser                     *connect.Client[v1.GetBlockedUserRequest, v1.GetBlockedUserResponse]
+	deleteHumanUserSessions            *connect.Client[v1.DeleteHumanUserSessionsRequest, v1.DeleteHumanUserSessionsResponse]
+	updateMachineUserPasswords         *connect.Client[v1.UpdateMachineUserPasswordsRequest, v1.UpdateMachineUserPasswordsResponse]
+	getMachineUserPasswordRotation     *connect.Client[v1.GetMachineUserPasswordRotationRequest, v1.GetMachineUserPasswordRotationResponse]
+	deletePreviousMachineUserPasswords *connect.Client[v1.DeletePreviousMachineUserPasswordsRequest, v1.DeletePreviousMachineUserPasswordsResponse]
+	getHumanSignInSettings             *connect.Client[v1.GetHumanSignInSettingsRequest, v1.GetHumanSignInSettingsResponse]
+	updateHumanSignInSettings          *connect.Client[v1.UpdateHumanSignInSettingsRequest, v1.UpdateHumanSignInSettingsResponse]
+	getSignInMethods                   *connect.Client[v1.GetSignInMethodsRequest, v1.GetSignInMethodsResponse]
+	updateSignInMethods                *connect.Client[v1.UpdateSignInMethodsRequest, v1.UpdateSignInMethodsResponse]
+	listSSOConnections                 *connect.Client[v1.ListSSOConnectionsRequest, v1.ListSSOConnectionsResponse]
+	getSSOConnection                   *connect.Client[v1.GetSSOConnectionRequest, v1.GetSSOConnectionResponse]
+	createSSOConnection                *connect.Client[v1.CreateSSOConnectionRequest, v1.CreateSSOConnectionResponse]
+	updateSSOConnectionClientSecret    *connect.Client[v1.UpdateSSOConnectionClientSecretRequest, v1.UpdateSSOConnectionClientSecretResponse]
+	updateSSOConnectionEnabled         *connect.Client[v1.UpdateSSOConnectionEnabledRequest, v1.UpdateSSOConnectionEnabledResponse]
+	updateSSOConnectionIDJAGSettings   *connect.Client[v1.UpdateSSOConnectionIDJAGSettingsRequest, v1.UpdateSSOConnectionIDJAGSettingsResponse]
+	deleteSSOConnection                *connect.Client[v1.DeleteSSOConnectionRequest, v1.DeleteSSOConnectionResponse]
+	getMachineUserCredentials          *connect.Client[v1.GetMachineUserCredentialsRequest, v1.GetMachineUserCredentialsResponse]
+	createMachineUserPassword          *connect.Client[v1.CreateMachineUserPasswordRequest, v1.CreateMachineUserPasswordResponse]
+	createUserKey                      *connect.Client[v1.CreateUserKeyRequest, v1.CreateUserKeyResponse]
+	createHumanUserPassword            *connect.Client[v1.CreateHumanUserPasswordRequest, v1.CreateHumanUserPasswordResponse]
+	listUserExternalIds                *connect.Client[v1.ListUserExternalIdsRequest, v1.ListUserExternalIdsResponse]
+	createUserExternalId               *connect.Client[v1.CreateUserExternalIdRequest, v1.CreateUserExternalIdResponse]
+	deleteUserExternalId               *connect.Client[v1.DeleteUserExternalIdRequest, v1.DeleteUserExternalIdResponse]
 }
 
 // CreateUser calls core.v1.UserService.CreateUser.
@@ -555,6 +580,16 @@ func (c *userServiceClient) DeleteHumanUserSessions(ctx context.Context, req *co
 // UpdateMachineUserPasswords calls core.v1.UserService.UpdateMachineUserPasswords.
 func (c *userServiceClient) UpdateMachineUserPasswords(ctx context.Context, req *connect.Request[v1.UpdateMachineUserPasswordsRequest]) (*connect.Response[v1.UpdateMachineUserPasswordsResponse], error) {
 	return c.updateMachineUserPasswords.CallUnary(ctx, req)
+}
+
+// GetMachineUserPasswordRotation calls core.v1.UserService.GetMachineUserPasswordRotation.
+func (c *userServiceClient) GetMachineUserPasswordRotation(ctx context.Context, req *connect.Request[v1.GetMachineUserPasswordRotationRequest]) (*connect.Response[v1.GetMachineUserPasswordRotationResponse], error) {
+	return c.getMachineUserPasswordRotation.CallUnary(ctx, req)
+}
+
+// DeletePreviousMachineUserPasswords calls core.v1.UserService.DeletePreviousMachineUserPasswords.
+func (c *userServiceClient) DeletePreviousMachineUserPasswords(ctx context.Context, req *connect.Request[v1.DeletePreviousMachineUserPasswordsRequest]) (*connect.Response[v1.DeletePreviousMachineUserPasswordsResponse], error) {
+	return c.deletePreviousMachineUserPasswords.CallUnary(ctx, req)
 }
 
 // GetHumanSignInSettings calls core.v1.UserService.GetHumanSignInSettings.
@@ -696,9 +731,12 @@ type UserServiceHandler interface {
 	DeleteHumanUserSessions(context.Context, *connect.Request[v1.DeleteHumanUserSessionsRequest]) (*connect.Response[v1.DeleteHumanUserSessionsResponse], error)
 	// Rotate every machine user's connector password in the organization
 	//
-	// All passwords change in one transaction or none do. Each previous password stops working as
-	// soon as connectors receive the new one; the new passwords are returned once.
+	// All passwords change in one transaction or none do, and the new passwords are returned once.
+	// Each previous password keeps working until DeletePreviousMachineUserPasswords finishes the
+	// rotation; connectors that predate graceful rotation reject it as soon as they receive the new one.
 	UpdateMachineUserPasswords(context.Context, *connect.Request[v1.UpdateMachineUserPasswordsRequest]) (*connect.Response[v1.UpdateMachineUserPasswordsResponse], error)
+	GetMachineUserPasswordRotation(context.Context, *connect.Request[v1.GetMachineUserPasswordRotationRequest]) (*connect.Response[v1.GetMachineUserPasswordRotationResponse], error)
+	DeletePreviousMachineUserPasswords(context.Context, *connect.Request[v1.DeletePreviousMachineUserPasswordsRequest]) (*connect.Response[v1.DeletePreviousMachineUserPasswordsResponse], error)
 	// Get human sign-in settings
 	//
 	// Whether new human sign-ins are currently suspended for the organization.
@@ -763,7 +801,8 @@ type UserServiceHandler interface {
 	GetMachineUserCredentials(context.Context, *connect.Request[v1.GetMachineUserCredentialsRequest]) (*connect.Response[v1.GetMachineUserCredentialsResponse], error)
 	// Create machine user password
 	//
-	// Create a machine user password
+	// Create a machine user password. The password it replaces keeps working until
+	// DeletePreviousMachineUserPasswords finishes the rotation.
 	CreateMachineUserPassword(context.Context, *connect.Request[v1.CreateMachineUserPasswordRequest]) (*connect.Response[v1.CreateMachineUserPasswordResponse], error)
 	// Create user private key
 	//
@@ -867,6 +906,19 @@ func NewUserServiceHandler(svc UserServiceHandler, opts ...connect.HandlerOption
 		UserServiceUpdateMachineUserPasswordsProcedure,
 		svc.UpdateMachineUserPasswords,
 		connect.WithSchema(userServiceMethods.ByName("UpdateMachineUserPasswords")),
+		connect.WithHandlerOptions(opts...),
+	)
+	userServiceGetMachineUserPasswordRotationHandler := connect.NewUnaryHandler(
+		UserServiceGetMachineUserPasswordRotationProcedure,
+		svc.GetMachineUserPasswordRotation,
+		connect.WithSchema(userServiceMethods.ByName("GetMachineUserPasswordRotation")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	userServiceDeletePreviousMachineUserPasswordsHandler := connect.NewUnaryHandler(
+		UserServiceDeletePreviousMachineUserPasswordsProcedure,
+		svc.DeletePreviousMachineUserPasswords,
+		connect.WithSchema(userServiceMethods.ByName("DeletePreviousMachineUserPasswords")),
 		connect.WithHandlerOptions(opts...),
 	)
 	userServiceGetHumanSignInSettingsHandler := connect.NewUnaryHandler(
@@ -1009,6 +1061,10 @@ func NewUserServiceHandler(svc UserServiceHandler, opts ...connect.HandlerOption
 			userServiceDeleteHumanUserSessionsHandler.ServeHTTP(w, r)
 		case UserServiceUpdateMachineUserPasswordsProcedure:
 			userServiceUpdateMachineUserPasswordsHandler.ServeHTTP(w, r)
+		case UserServiceGetMachineUserPasswordRotationProcedure:
+			userServiceGetMachineUserPasswordRotationHandler.ServeHTTP(w, r)
+		case UserServiceDeletePreviousMachineUserPasswordsProcedure:
+			userServiceDeletePreviousMachineUserPasswordsHandler.ServeHTTP(w, r)
 		case UserServiceGetHumanSignInSettingsProcedure:
 			userServiceGetHumanSignInSettingsHandler.ServeHTTP(w, r)
 		case UserServiceUpdateHumanSignInSettingsProcedure:
@@ -1100,6 +1156,14 @@ func (UnimplementedUserServiceHandler) DeleteHumanUserSessions(context.Context, 
 
 func (UnimplementedUserServiceHandler) UpdateMachineUserPasswords(context.Context, *connect.Request[v1.UpdateMachineUserPasswordsRequest]) (*connect.Response[v1.UpdateMachineUserPasswordsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.UserService.UpdateMachineUserPasswords is not implemented"))
+}
+
+func (UnimplementedUserServiceHandler) GetMachineUserPasswordRotation(context.Context, *connect.Request[v1.GetMachineUserPasswordRotationRequest]) (*connect.Response[v1.GetMachineUserPasswordRotationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.UserService.GetMachineUserPasswordRotation is not implemented"))
+}
+
+func (UnimplementedUserServiceHandler) DeletePreviousMachineUserPasswords(context.Context, *connect.Request[v1.DeletePreviousMachineUserPasswordsRequest]) (*connect.Response[v1.DeletePreviousMachineUserPasswordsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.UserService.DeletePreviousMachineUserPasswords is not implemented"))
 }
 
 func (UnimplementedUserServiceHandler) GetHumanSignInSettings(context.Context, *connect.Request[v1.GetHumanSignInSettingsRequest]) (*connect.Response[v1.GetHumanSignInSettingsResponse], error) {
