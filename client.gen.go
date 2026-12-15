@@ -632,6 +632,18 @@ func (c *ConnectorServiceClient) GetConnectorHostname(ctx context.Context, req *
 	return res.Msg, nil
 }
 
+// Get the organization's managed connector hostname suffix
+//
+// Append this suffix to a prefix such as `postgres` before calling CreateConnectorHostname.
+// The suffix is empty when this deployment does not provision DNS.
+func (c *ConnectorServiceClient) GetConnectorHostnameSuffix(ctx context.Context, req *corev1.GetConnectorHostnameSuffixRequest) (*corev1.GetConnectorHostnameSuffixResponse, error) {
+	res, err := c.inner.GetConnectorHostnameSuffix(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
 // Get connector listener
 //
 // Get a connector listener

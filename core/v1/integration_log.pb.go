@@ -1581,7 +1581,7 @@ const file_core_v1_integration_log_proto_rawDesc = "" +
 	"\tGcpPubsub\x12\x14\n" +
 	"\x05topic\x18\x01 \x01(\tR\x05topic\x120\n" +
 	"\x14cloud_integration_id\x18\x02 \x01(\tR\x12cloudIntegrationIdB\r\n" +
-	"\vintegration\"\xa8\f\n" +
+	"\vintegration\"\xb8\f\n" +
 	"\x1bCreateIntegrationLogRequest\x12\x1b\n" +
 	"\x04name\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04name\x12E\n" +
 	"\x06splunk\x18\x06 \x01(\v2+.core.v1.CreateIntegrationLogRequest.SplunkH\x00R\x06splunk\x12H\n" +
@@ -1615,10 +1615,10 @@ const file_core_v1_integration_log_proto_rawDesc = "" +
 	"\vbucket_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\n" +
 	"bucketName\x12#\n" +
 	"\rbucket_prefix\x18\x03 \x01(\tR\fbucketPrefix\x12C\n" +
-	"\vcompression\x18\x04 \x01(\x0e2\x17.core.v1.LogCompressionB\b\xbaH\x05\x82\x01\x02\x10\x01R\vcompression\x1a\x8e\x02\n" +
+	"\vcompression\x18\x04 \x01(\x0e2\x17.core.v1.LogCompressionB\b\xbaH\x05\x82\x01\x02\x10\x01R\vcompression\x1a\x9e\x02\n" +
 	"\tAzureBlob\x129\n" +
-	"\x14cloud_integration_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x12cloudIntegrationId\x120\n" +
-	"\x0fstorage_account\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0estorageAccount\x12.\n" +
+	"\x14cloud_integration_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x12cloudIntegrationId\x12@\n" +
+	"\x0fstorage_account\x18\x02 \x01(\tB\x17\xbaH\x14r\x122\x10^[a-z0-9]{3,24}$R\x0estorageAccount\x12.\n" +
 	"\x0econtainer_name\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\rcontainerName\x12\x1f\n" +
 	"\vblob_prefix\x18\x04 \x01(\tR\n" +
 	"blobPrefix\x12C\n" +

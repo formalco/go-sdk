@@ -2780,6 +2780,87 @@ func (x *GetConnectorHostnameResponse) GetConnectorHostname() *ConnectorHostname
 	return nil
 }
 
+type GetConnectorHostnameSuffixRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetConnectorHostnameSuffixRequest) Reset() {
+	*x = GetConnectorHostnameSuffixRequest{}
+	mi := &file_core_v1_connectors_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetConnectorHostnameSuffixRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetConnectorHostnameSuffixRequest) ProtoMessage() {}
+
+func (x *GetConnectorHostnameSuffixRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_connectors_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetConnectorHostnameSuffixRequest.ProtoReflect.Descriptor instead.
+func (*GetConnectorHostnameSuffixRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{52}
+}
+
+type GetConnectorHostnameSuffixResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// DNS suffix without a leading dot, e.g. acme.connectors.eu.example.com.
+	Suffix        string `protobuf:"bytes,1,opt,name=suffix,proto3" json:"suffix,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetConnectorHostnameSuffixResponse) Reset() {
+	*x = GetConnectorHostnameSuffixResponse{}
+	mi := &file_core_v1_connectors_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetConnectorHostnameSuffixResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetConnectorHostnameSuffixResponse) ProtoMessage() {}
+
+func (x *GetConnectorHostnameSuffixResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_connectors_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetConnectorHostnameSuffixResponse.ProtoReflect.Descriptor instead.
+func (*GetConnectorHostnameSuffixResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *GetConnectorHostnameSuffixResponse) GetSuffix() string {
+	if x != nil {
+		return x.Suffix
+	}
+	return ""
+}
+
 type GetConnectorTLSCertificateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// "identifier" (not "id") so the primary-key field can be named id.
@@ -2795,7 +2876,7 @@ type GetConnectorTLSCertificateRequest struct {
 
 func (x *GetConnectorTLSCertificateRequest) Reset() {
 	*x = GetConnectorTLSCertificateRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[52]
+	mi := &file_core_v1_connectors_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2807,7 +2888,7 @@ func (x *GetConnectorTLSCertificateRequest) String() string {
 func (*GetConnectorTLSCertificateRequest) ProtoMessage() {}
 
 func (x *GetConnectorTLSCertificateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[52]
+	mi := &file_core_v1_connectors_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2820,7 +2901,7 @@ func (x *GetConnectorTLSCertificateRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetConnectorTLSCertificateRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorTLSCertificateRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{52}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *GetConnectorTLSCertificateRequest) GetIdentifier() isGetConnectorTLSCertificateRequest_Identifier {
@@ -2875,7 +2956,7 @@ type GetConnectorTLSCertificateResponse struct {
 
 func (x *GetConnectorTLSCertificateResponse) Reset() {
 	*x = GetConnectorTLSCertificateResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[53]
+	mi := &file_core_v1_connectors_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2887,7 +2968,7 @@ func (x *GetConnectorTLSCertificateResponse) String() string {
 func (*GetConnectorTLSCertificateResponse) ProtoMessage() {}
 
 func (x *GetConnectorTLSCertificateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[53]
+	mi := &file_core_v1_connectors_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2900,7 +2981,7 @@ func (x *GetConnectorTLSCertificateResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetConnectorTLSCertificateResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorTLSCertificateResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{53}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetConnectorTLSCertificateResponse) GetFullchain() string {
@@ -2925,7 +3006,7 @@ type UpdateConnectorHostnameRequest struct {
 
 func (x *UpdateConnectorHostnameRequest) Reset() {
 	*x = UpdateConnectorHostnameRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[54]
+	mi := &file_core_v1_connectors_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2937,7 +3018,7 @@ func (x *UpdateConnectorHostnameRequest) String() string {
 func (*UpdateConnectorHostnameRequest) ProtoMessage() {}
 
 func (x *UpdateConnectorHostnameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[54]
+	mi := &file_core_v1_connectors_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2950,7 +3031,7 @@ func (x *UpdateConnectorHostnameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorHostnameRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorHostnameRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{54}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *UpdateConnectorHostnameRequest) GetId() string {
@@ -3011,7 +3092,7 @@ type UpdateConnectorHostnameResponse struct {
 
 func (x *UpdateConnectorHostnameResponse) Reset() {
 	*x = UpdateConnectorHostnameResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[55]
+	mi := &file_core_v1_connectors_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3023,7 +3104,7 @@ func (x *UpdateConnectorHostnameResponse) String() string {
 func (*UpdateConnectorHostnameResponse) ProtoMessage() {}
 
 func (x *UpdateConnectorHostnameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[55]
+	mi := &file_core_v1_connectors_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3036,7 +3117,7 @@ func (x *UpdateConnectorHostnameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorHostnameResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorHostnameResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{55}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *UpdateConnectorHostnameResponse) GetConnectorHostname() *ConnectorHostname {
@@ -3055,7 +3136,7 @@ type DeleteConnectorHostnameRequest struct {
 
 func (x *DeleteConnectorHostnameRequest) Reset() {
 	*x = DeleteConnectorHostnameRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[56]
+	mi := &file_core_v1_connectors_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3067,7 +3148,7 @@ func (x *DeleteConnectorHostnameRequest) String() string {
 func (*DeleteConnectorHostnameRequest) ProtoMessage() {}
 
 func (x *DeleteConnectorHostnameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[56]
+	mi := &file_core_v1_connectors_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3080,7 +3161,7 @@ func (x *DeleteConnectorHostnameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectorHostnameRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorHostnameRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{56}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *DeleteConnectorHostnameRequest) GetId() string {
@@ -3099,7 +3180,7 @@ type DeleteConnectorHostnameResponse struct {
 
 func (x *DeleteConnectorHostnameResponse) Reset() {
 	*x = DeleteConnectorHostnameResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[57]
+	mi := &file_core_v1_connectors_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3111,7 +3192,7 @@ func (x *DeleteConnectorHostnameResponse) String() string {
 func (*DeleteConnectorHostnameResponse) ProtoMessage() {}
 
 func (x *DeleteConnectorHostnameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[57]
+	mi := &file_core_v1_connectors_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3124,7 +3205,7 @@ func (x *DeleteConnectorHostnameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectorHostnameResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorHostnameResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{57}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *DeleteConnectorHostnameResponse) GetId() string {
@@ -3147,7 +3228,7 @@ type CreateConnectorConfigurationRequest struct {
 
 func (x *CreateConnectorConfigurationRequest) Reset() {
 	*x = CreateConnectorConfigurationRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[58]
+	mi := &file_core_v1_connectors_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3159,7 +3240,7 @@ func (x *CreateConnectorConfigurationRequest) String() string {
 func (*CreateConnectorConfigurationRequest) ProtoMessage() {}
 
 func (x *CreateConnectorConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[58]
+	mi := &file_core_v1_connectors_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3172,7 +3253,7 @@ func (x *CreateConnectorConfigurationRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CreateConnectorConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectorConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{58}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CreateConnectorConfigurationRequest) GetConnectorId() string {
@@ -3219,7 +3300,7 @@ type CreateConnectorConfigurationResponse struct {
 
 func (x *CreateConnectorConfigurationResponse) Reset() {
 	*x = CreateConnectorConfigurationResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[59]
+	mi := &file_core_v1_connectors_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3231,7 +3312,7 @@ func (x *CreateConnectorConfigurationResponse) String() string {
 func (*CreateConnectorConfigurationResponse) ProtoMessage() {}
 
 func (x *CreateConnectorConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[59]
+	mi := &file_core_v1_connectors_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3244,7 +3325,7 @@ func (x *CreateConnectorConfigurationResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use CreateConnectorConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectorConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{59}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CreateConnectorConfigurationResponse) GetConnectorConfiguration() *ConnectorConfiguration {
@@ -3263,7 +3344,7 @@ type GetConnectorConfigurationRequest struct {
 
 func (x *GetConnectorConfigurationRequest) Reset() {
 	*x = GetConnectorConfigurationRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[60]
+	mi := &file_core_v1_connectors_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3275,7 +3356,7 @@ func (x *GetConnectorConfigurationRequest) String() string {
 func (*GetConnectorConfigurationRequest) ProtoMessage() {}
 
 func (x *GetConnectorConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[60]
+	mi := &file_core_v1_connectors_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3288,7 +3369,7 @@ func (x *GetConnectorConfigurationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{60}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *GetConnectorConfigurationRequest) GetId() string {
@@ -3307,7 +3388,7 @@ type GetConnectorConfigurationResponse struct {
 
 func (x *GetConnectorConfigurationResponse) Reset() {
 	*x = GetConnectorConfigurationResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[61]
+	mi := &file_core_v1_connectors_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3319,7 +3400,7 @@ func (x *GetConnectorConfigurationResponse) String() string {
 func (*GetConnectorConfigurationResponse) ProtoMessage() {}
 
 func (x *GetConnectorConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[61]
+	mi := &file_core_v1_connectors_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3332,7 +3413,7 @@ func (x *GetConnectorConfigurationResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetConnectorConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{61}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *GetConnectorConfigurationResponse) GetConnectorConfiguration() *ConnectorConfiguration {
@@ -3351,7 +3432,7 @@ type GetConnectorConfigurationByConnectorIdRequest struct {
 
 func (x *GetConnectorConfigurationByConnectorIdRequest) Reset() {
 	*x = GetConnectorConfigurationByConnectorIdRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[62]
+	mi := &file_core_v1_connectors_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3363,7 +3444,7 @@ func (x *GetConnectorConfigurationByConnectorIdRequest) String() string {
 func (*GetConnectorConfigurationByConnectorIdRequest) ProtoMessage() {}
 
 func (x *GetConnectorConfigurationByConnectorIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[62]
+	mi := &file_core_v1_connectors_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3376,7 +3457,7 @@ func (x *GetConnectorConfigurationByConnectorIdRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GetConnectorConfigurationByConnectorIdRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorConfigurationByConnectorIdRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{62}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetConnectorConfigurationByConnectorIdRequest) GetConnectorId() string {
@@ -3395,7 +3476,7 @@ type GetConnectorConfigurationByConnectorIdResponse struct {
 
 func (x *GetConnectorConfigurationByConnectorIdResponse) Reset() {
 	*x = GetConnectorConfigurationByConnectorIdResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[63]
+	mi := &file_core_v1_connectors_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3407,7 +3488,7 @@ func (x *GetConnectorConfigurationByConnectorIdResponse) String() string {
 func (*GetConnectorConfigurationByConnectorIdResponse) ProtoMessage() {}
 
 func (x *GetConnectorConfigurationByConnectorIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[63]
+	mi := &file_core_v1_connectors_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3420,7 +3501,7 @@ func (x *GetConnectorConfigurationByConnectorIdResponse) ProtoReflect() protoref
 
 // Deprecated: Use GetConnectorConfigurationByConnectorIdResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorConfigurationByConnectorIdResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{63}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetConnectorConfigurationByConnectorIdResponse) GetConnectorConfiguration() *ConnectorConfiguration {
@@ -3443,7 +3524,7 @@ type UpdateConnectorConfigurationRequest struct {
 
 func (x *UpdateConnectorConfigurationRequest) Reset() {
 	*x = UpdateConnectorConfigurationRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[64]
+	mi := &file_core_v1_connectors_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3455,7 +3536,7 @@ func (x *UpdateConnectorConfigurationRequest) String() string {
 func (*UpdateConnectorConfigurationRequest) ProtoMessage() {}
 
 func (x *UpdateConnectorConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[64]
+	mi := &file_core_v1_connectors_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3468,7 +3549,7 @@ func (x *UpdateConnectorConfigurationRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdateConnectorConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{64}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UpdateConnectorConfigurationRequest) GetId() string {
@@ -3515,7 +3596,7 @@ type UpdateConnectorConfigurationResponse struct {
 
 func (x *UpdateConnectorConfigurationResponse) Reset() {
 	*x = UpdateConnectorConfigurationResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[65]
+	mi := &file_core_v1_connectors_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3527,7 +3608,7 @@ func (x *UpdateConnectorConfigurationResponse) String() string {
 func (*UpdateConnectorConfigurationResponse) ProtoMessage() {}
 
 func (x *UpdateConnectorConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[65]
+	mi := &file_core_v1_connectors_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3540,7 +3621,7 @@ func (x *UpdateConnectorConfigurationResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpdateConnectorConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{65}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UpdateConnectorConfigurationResponse) GetConnectorConfiguration() *ConnectorConfiguration {
@@ -3559,7 +3640,7 @@ type DeleteConnectorConfigurationRequest struct {
 
 func (x *DeleteConnectorConfigurationRequest) Reset() {
 	*x = DeleteConnectorConfigurationRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[66]
+	mi := &file_core_v1_connectors_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3571,7 +3652,7 @@ func (x *DeleteConnectorConfigurationRequest) String() string {
 func (*DeleteConnectorConfigurationRequest) ProtoMessage() {}
 
 func (x *DeleteConnectorConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[66]
+	mi := &file_core_v1_connectors_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3584,7 +3665,7 @@ func (x *DeleteConnectorConfigurationRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeleteConnectorConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{66}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *DeleteConnectorConfigurationRequest) GetId() string {
@@ -3603,7 +3684,7 @@ type DeleteConnectorConfigurationResponse struct {
 
 func (x *DeleteConnectorConfigurationResponse) Reset() {
 	*x = DeleteConnectorConfigurationResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[67]
+	mi := &file_core_v1_connectors_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3615,7 +3696,7 @@ func (x *DeleteConnectorConfigurationResponse) String() string {
 func (*DeleteConnectorConfigurationResponse) ProtoMessage() {}
 
 func (x *DeleteConnectorConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[67]
+	mi := &file_core_v1_connectors_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3628,7 +3709,7 @@ func (x *DeleteConnectorConfigurationResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DeleteConnectorConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{67}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DeleteConnectorConfigurationResponse) GetId() string {
@@ -3653,7 +3734,7 @@ type ConnectorSatelliteLink struct {
 
 func (x *ConnectorSatelliteLink) Reset() {
 	*x = ConnectorSatelliteLink{}
-	mi := &file_core_v1_connectors_proto_msgTypes[68]
+	mi := &file_core_v1_connectors_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3665,7 +3746,7 @@ func (x *ConnectorSatelliteLink) String() string {
 func (*ConnectorSatelliteLink) ProtoMessage() {}
 
 func (x *ConnectorSatelliteLink) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[68]
+	mi := &file_core_v1_connectors_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3678,7 +3759,7 @@ func (x *ConnectorSatelliteLink) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectorSatelliteLink.ProtoReflect.Descriptor instead.
 func (*ConnectorSatelliteLink) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{68}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ConnectorSatelliteLink) GetId() string {
@@ -3734,7 +3815,7 @@ type CreateConnectorSatelliteLinkRequest struct {
 
 func (x *CreateConnectorSatelliteLinkRequest) Reset() {
 	*x = CreateConnectorSatelliteLinkRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[69]
+	mi := &file_core_v1_connectors_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3746,7 +3827,7 @@ func (x *CreateConnectorSatelliteLinkRequest) String() string {
 func (*CreateConnectorSatelliteLinkRequest) ProtoMessage() {}
 
 func (x *CreateConnectorSatelliteLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[69]
+	mi := &file_core_v1_connectors_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3759,7 +3840,7 @@ func (x *CreateConnectorSatelliteLinkRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CreateConnectorSatelliteLinkRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectorSatelliteLinkRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{69}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CreateConnectorSatelliteLinkRequest) GetConnectorId() string {
@@ -3792,7 +3873,7 @@ type CreateConnectorSatelliteLinkResponse struct {
 
 func (x *CreateConnectorSatelliteLinkResponse) Reset() {
 	*x = CreateConnectorSatelliteLinkResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[70]
+	mi := &file_core_v1_connectors_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3804,7 +3885,7 @@ func (x *CreateConnectorSatelliteLinkResponse) String() string {
 func (*CreateConnectorSatelliteLinkResponse) ProtoMessage() {}
 
 func (x *CreateConnectorSatelliteLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[70]
+	mi := &file_core_v1_connectors_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3817,7 +3898,7 @@ func (x *CreateConnectorSatelliteLinkResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use CreateConnectorSatelliteLinkResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectorSatelliteLinkResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{70}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CreateConnectorSatelliteLinkResponse) GetConnectorSatelliteLink() *ConnectorSatelliteLink {
@@ -3836,7 +3917,7 @@ type GetConnectorSatelliteLinkRequest struct {
 
 func (x *GetConnectorSatelliteLinkRequest) Reset() {
 	*x = GetConnectorSatelliteLinkRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[71]
+	mi := &file_core_v1_connectors_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3848,7 +3929,7 @@ func (x *GetConnectorSatelliteLinkRequest) String() string {
 func (*GetConnectorSatelliteLinkRequest) ProtoMessage() {}
 
 func (x *GetConnectorSatelliteLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[71]
+	mi := &file_core_v1_connectors_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3861,7 +3942,7 @@ func (x *GetConnectorSatelliteLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorSatelliteLinkRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorSatelliteLinkRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{71}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetConnectorSatelliteLinkRequest) GetId() string {
@@ -3880,7 +3961,7 @@ type GetConnectorSatelliteLinkResponse struct {
 
 func (x *GetConnectorSatelliteLinkResponse) Reset() {
 	*x = GetConnectorSatelliteLinkResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[72]
+	mi := &file_core_v1_connectors_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3892,7 +3973,7 @@ func (x *GetConnectorSatelliteLinkResponse) String() string {
 func (*GetConnectorSatelliteLinkResponse) ProtoMessage() {}
 
 func (x *GetConnectorSatelliteLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[72]
+	mi := &file_core_v1_connectors_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3905,7 +3986,7 @@ func (x *GetConnectorSatelliteLinkResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetConnectorSatelliteLinkResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorSatelliteLinkResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{72}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetConnectorSatelliteLinkResponse) GetConnectorSatelliteLink() *ConnectorSatelliteLink {
@@ -3927,7 +4008,7 @@ type ListConnectorSatelliteLinksRequest struct {
 
 func (x *ListConnectorSatelliteLinksRequest) Reset() {
 	*x = ListConnectorSatelliteLinksRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[73]
+	mi := &file_core_v1_connectors_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3939,7 +4020,7 @@ func (x *ListConnectorSatelliteLinksRequest) String() string {
 func (*ListConnectorSatelliteLinksRequest) ProtoMessage() {}
 
 func (x *ListConnectorSatelliteLinksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[73]
+	mi := &file_core_v1_connectors_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3952,7 +4033,7 @@ func (x *ListConnectorSatelliteLinksRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListConnectorSatelliteLinksRequest.ProtoReflect.Descriptor instead.
 func (*ListConnectorSatelliteLinksRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{73}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ListConnectorSatelliteLinksRequest) GetLimit() int32 {
@@ -3993,7 +4074,7 @@ type ListConnectorSatelliteLinksResponse struct {
 
 func (x *ListConnectorSatelliteLinksResponse) Reset() {
 	*x = ListConnectorSatelliteLinksResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[74]
+	mi := &file_core_v1_connectors_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4005,7 +4086,7 @@ func (x *ListConnectorSatelliteLinksResponse) String() string {
 func (*ListConnectorSatelliteLinksResponse) ProtoMessage() {}
 
 func (x *ListConnectorSatelliteLinksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[74]
+	mi := &file_core_v1_connectors_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4018,7 +4099,7 @@ func (x *ListConnectorSatelliteLinksResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListConnectorSatelliteLinksResponse.ProtoReflect.Descriptor instead.
 func (*ListConnectorSatelliteLinksResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{74}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ListConnectorSatelliteLinksResponse) GetConnectorSatelliteLinks() []*ConnectorSatelliteLink {
@@ -4044,7 +4125,7 @@ type DeleteConnectorSatelliteLinkRequest struct {
 
 func (x *DeleteConnectorSatelliteLinkRequest) Reset() {
 	*x = DeleteConnectorSatelliteLinkRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[75]
+	mi := &file_core_v1_connectors_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4056,7 +4137,7 @@ func (x *DeleteConnectorSatelliteLinkRequest) String() string {
 func (*DeleteConnectorSatelliteLinkRequest) ProtoMessage() {}
 
 func (x *DeleteConnectorSatelliteLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[75]
+	mi := &file_core_v1_connectors_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4069,7 +4150,7 @@ func (x *DeleteConnectorSatelliteLinkRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeleteConnectorSatelliteLinkRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorSatelliteLinkRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{75}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *DeleteConnectorSatelliteLinkRequest) GetId() string {
@@ -4088,7 +4169,7 @@ type DeleteConnectorSatelliteLinkResponse struct {
 
 func (x *DeleteConnectorSatelliteLinkResponse) Reset() {
 	*x = DeleteConnectorSatelliteLinkResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[76]
+	mi := &file_core_v1_connectors_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4100,7 +4181,7 @@ func (x *DeleteConnectorSatelliteLinkResponse) String() string {
 func (*DeleteConnectorSatelliteLinkResponse) ProtoMessage() {}
 
 func (x *DeleteConnectorSatelliteLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[76]
+	mi := &file_core_v1_connectors_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4113,7 +4194,7 @@ func (x *DeleteConnectorSatelliteLinkResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DeleteConnectorSatelliteLinkResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorSatelliteLinkResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{76}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *DeleteConnectorSatelliteLinkResponse) GetId() string {
@@ -4132,7 +4213,7 @@ type CreateConnectorCloudformationTemplateRequest struct {
 
 func (x *CreateConnectorCloudformationTemplateRequest) Reset() {
 	*x = CreateConnectorCloudformationTemplateRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[77]
+	mi := &file_core_v1_connectors_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4144,7 +4225,7 @@ func (x *CreateConnectorCloudformationTemplateRequest) String() string {
 func (*CreateConnectorCloudformationTemplateRequest) ProtoMessage() {}
 
 func (x *CreateConnectorCloudformationTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[77]
+	mi := &file_core_v1_connectors_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4157,7 +4238,7 @@ func (x *CreateConnectorCloudformationTemplateRequest) ProtoReflect() protorefle
 
 // Deprecated: Use CreateConnectorCloudformationTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectorCloudformationTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{77}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *CreateConnectorCloudformationTemplateRequest) GetConnectorId() string {
@@ -4176,7 +4257,7 @@ type CreateConnectorCloudformationTemplateResponse struct {
 
 func (x *CreateConnectorCloudformationTemplateResponse) Reset() {
 	*x = CreateConnectorCloudformationTemplateResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[78]
+	mi := &file_core_v1_connectors_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4188,7 +4269,7 @@ func (x *CreateConnectorCloudformationTemplateResponse) String() string {
 func (*CreateConnectorCloudformationTemplateResponse) ProtoMessage() {}
 
 func (x *CreateConnectorCloudformationTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[78]
+	mi := &file_core_v1_connectors_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4201,7 +4282,7 @@ func (x *CreateConnectorCloudformationTemplateResponse) ProtoReflect() protorefl
 
 // Deprecated: Use CreateConnectorCloudformationTemplateResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectorCloudformationTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{78}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *CreateConnectorCloudformationTemplateResponse) GetTemplateUrl() string {
@@ -4221,7 +4302,7 @@ type CreateConnectorHelmValuesRequest struct {
 
 func (x *CreateConnectorHelmValuesRequest) Reset() {
 	*x = CreateConnectorHelmValuesRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[79]
+	mi := &file_core_v1_connectors_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4233,7 +4314,7 @@ func (x *CreateConnectorHelmValuesRequest) String() string {
 func (*CreateConnectorHelmValuesRequest) ProtoMessage() {}
 
 func (x *CreateConnectorHelmValuesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[79]
+	mi := &file_core_v1_connectors_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4246,7 +4327,7 @@ func (x *CreateConnectorHelmValuesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateConnectorHelmValuesRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectorHelmValuesRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{79}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *CreateConnectorHelmValuesRequest) GetConnectorId() string {
@@ -4272,7 +4353,7 @@ type CreateConnectorHelmValuesResponse struct {
 
 func (x *CreateConnectorHelmValuesResponse) Reset() {
 	*x = CreateConnectorHelmValuesResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[80]
+	mi := &file_core_v1_connectors_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4284,7 +4365,7 @@ func (x *CreateConnectorHelmValuesResponse) String() string {
 func (*CreateConnectorHelmValuesResponse) ProtoMessage() {}
 
 func (x *CreateConnectorHelmValuesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[80]
+	mi := &file_core_v1_connectors_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4297,7 +4378,7 @@ func (x *CreateConnectorHelmValuesResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateConnectorHelmValuesResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectorHelmValuesResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{80}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *CreateConnectorHelmValuesResponse) GetValuesUrl() string {
@@ -4316,7 +4397,7 @@ type GetConnectorSSHHostKeyRequest struct {
 
 func (x *GetConnectorSSHHostKeyRequest) Reset() {
 	*x = GetConnectorSSHHostKeyRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[81]
+	mi := &file_core_v1_connectors_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4328,7 +4409,7 @@ func (x *GetConnectorSSHHostKeyRequest) String() string {
 func (*GetConnectorSSHHostKeyRequest) ProtoMessage() {}
 
 func (x *GetConnectorSSHHostKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[81]
+	mi := &file_core_v1_connectors_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4341,7 +4422,7 @@ func (x *GetConnectorSSHHostKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorSSHHostKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorSSHHostKeyRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{81}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GetConnectorSSHHostKeyRequest) GetConnectorId() string {
@@ -4361,7 +4442,7 @@ type GetConnectorSSHHostKeyResponse struct {
 
 func (x *GetConnectorSSHHostKeyResponse) Reset() {
 	*x = GetConnectorSSHHostKeyResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[82]
+	mi := &file_core_v1_connectors_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4373,7 +4454,7 @@ func (x *GetConnectorSSHHostKeyResponse) String() string {
 func (*GetConnectorSSHHostKeyResponse) ProtoMessage() {}
 
 func (x *GetConnectorSSHHostKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[82]
+	mi := &file_core_v1_connectors_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4386,7 +4467,7 @@ func (x *GetConnectorSSHHostKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorSSHHostKeyResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorSSHHostKeyResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{82}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *GetConnectorSSHHostKeyResponse) GetPublicKey() string {
@@ -4413,7 +4494,7 @@ type CreateConnectorAiProviderRequest struct {
 
 func (x *CreateConnectorAiProviderRequest) Reset() {
 	*x = CreateConnectorAiProviderRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[83]
+	mi := &file_core_v1_connectors_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4425,7 +4506,7 @@ func (x *CreateConnectorAiProviderRequest) String() string {
 func (*CreateConnectorAiProviderRequest) ProtoMessage() {}
 
 func (x *CreateConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[83]
+	mi := &file_core_v1_connectors_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4438,7 +4519,7 @@ func (x *CreateConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateConnectorAiProviderRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectorAiProviderRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{83}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *CreateConnectorAiProviderRequest) GetConnectorId() string {
@@ -4464,7 +4545,7 @@ type CreateConnectorAiProviderResponse struct {
 
 func (x *CreateConnectorAiProviderResponse) Reset() {
 	*x = CreateConnectorAiProviderResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[84]
+	mi := &file_core_v1_connectors_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4476,7 +4557,7 @@ func (x *CreateConnectorAiProviderResponse) String() string {
 func (*CreateConnectorAiProviderResponse) ProtoMessage() {}
 
 func (x *CreateConnectorAiProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[84]
+	mi := &file_core_v1_connectors_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4489,7 +4570,7 @@ func (x *CreateConnectorAiProviderResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateConnectorAiProviderResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectorAiProviderResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{84}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *CreateConnectorAiProviderResponse) GetConnectorAiProvider() *ConnectorAiProvider {
@@ -4513,7 +4594,7 @@ type GetConnectorAiProviderRequest struct {
 
 func (x *GetConnectorAiProviderRequest) Reset() {
 	*x = GetConnectorAiProviderRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[85]
+	mi := &file_core_v1_connectors_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4525,7 +4606,7 @@ func (x *GetConnectorAiProviderRequest) String() string {
 func (*GetConnectorAiProviderRequest) ProtoMessage() {}
 
 func (x *GetConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[85]
+	mi := &file_core_v1_connectors_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4538,7 +4619,7 @@ func (x *GetConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorAiProviderRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorAiProviderRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{85}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *GetConnectorAiProviderRequest) GetId() isGetConnectorAiProviderRequest_Id {
@@ -4591,7 +4672,7 @@ type GetConnectorAiProviderResponse struct {
 
 func (x *GetConnectorAiProviderResponse) Reset() {
 	*x = GetConnectorAiProviderResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[86]
+	mi := &file_core_v1_connectors_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4603,7 +4684,7 @@ func (x *GetConnectorAiProviderResponse) String() string {
 func (*GetConnectorAiProviderResponse) ProtoMessage() {}
 
 func (x *GetConnectorAiProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[86]
+	mi := &file_core_v1_connectors_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4616,7 +4697,7 @@ func (x *GetConnectorAiProviderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorAiProviderResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorAiProviderResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{86}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GetConnectorAiProviderResponse) GetConnectorAiProvider() *ConnectorAiProvider {
@@ -4637,7 +4718,7 @@ type UpdateConnectorAiProviderRequest struct {
 
 func (x *UpdateConnectorAiProviderRequest) Reset() {
 	*x = UpdateConnectorAiProviderRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[87]
+	mi := &file_core_v1_connectors_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4649,7 +4730,7 @@ func (x *UpdateConnectorAiProviderRequest) String() string {
 func (*UpdateConnectorAiProviderRequest) ProtoMessage() {}
 
 func (x *UpdateConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[87]
+	mi := &file_core_v1_connectors_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4662,7 +4743,7 @@ func (x *UpdateConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorAiProviderRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorAiProviderRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{87}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *UpdateConnectorAiProviderRequest) GetId() string {
@@ -4688,7 +4769,7 @@ type UpdateConnectorAiProviderResponse struct {
 
 func (x *UpdateConnectorAiProviderResponse) Reset() {
 	*x = UpdateConnectorAiProviderResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[88]
+	mi := &file_core_v1_connectors_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4700,7 +4781,7 @@ func (x *UpdateConnectorAiProviderResponse) String() string {
 func (*UpdateConnectorAiProviderResponse) ProtoMessage() {}
 
 func (x *UpdateConnectorAiProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[88]
+	mi := &file_core_v1_connectors_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4713,7 +4794,7 @@ func (x *UpdateConnectorAiProviderResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateConnectorAiProviderResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorAiProviderResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{88}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *UpdateConnectorAiProviderResponse) GetConnectorAiProvider() *ConnectorAiProvider {
@@ -4733,7 +4814,7 @@ type DeleteConnectorAiProviderRequest struct {
 
 func (x *DeleteConnectorAiProviderRequest) Reset() {
 	*x = DeleteConnectorAiProviderRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[89]
+	mi := &file_core_v1_connectors_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4745,7 +4826,7 @@ func (x *DeleteConnectorAiProviderRequest) String() string {
 func (*DeleteConnectorAiProviderRequest) ProtoMessage() {}
 
 func (x *DeleteConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[89]
+	mi := &file_core_v1_connectors_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4758,7 +4839,7 @@ func (x *DeleteConnectorAiProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectorAiProviderRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorAiProviderRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{89}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *DeleteConnectorAiProviderRequest) GetId() string {
@@ -4776,7 +4857,7 @@ type DeleteConnectorAiProviderResponse struct {
 
 func (x *DeleteConnectorAiProviderResponse) Reset() {
 	*x = DeleteConnectorAiProviderResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[90]
+	mi := &file_core_v1_connectors_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4788,7 +4869,7 @@ func (x *DeleteConnectorAiProviderResponse) String() string {
 func (*DeleteConnectorAiProviderResponse) ProtoMessage() {}
 
 func (x *DeleteConnectorAiProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[90]
+	mi := &file_core_v1_connectors_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4801,7 +4882,7 @@ func (x *DeleteConnectorAiProviderResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DeleteConnectorAiProviderResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorAiProviderResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{90}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{92}
 }
 
 type CreateConnectorTokenEncryptionKeyRequest struct {
@@ -4815,7 +4896,7 @@ type CreateConnectorTokenEncryptionKeyRequest struct {
 
 func (x *CreateConnectorTokenEncryptionKeyRequest) Reset() {
 	*x = CreateConnectorTokenEncryptionKeyRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[91]
+	mi := &file_core_v1_connectors_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4827,7 +4908,7 @@ func (x *CreateConnectorTokenEncryptionKeyRequest) String() string {
 func (*CreateConnectorTokenEncryptionKeyRequest) ProtoMessage() {}
 
 func (x *CreateConnectorTokenEncryptionKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[91]
+	mi := &file_core_v1_connectors_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4840,7 +4921,7 @@ func (x *CreateConnectorTokenEncryptionKeyRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use CreateConnectorTokenEncryptionKeyRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectorTokenEncryptionKeyRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{91}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *CreateConnectorTokenEncryptionKeyRequest) GetConnectorId() string {
@@ -4873,7 +4954,7 @@ type CreateConnectorTokenEncryptionKeyResponse struct {
 
 func (x *CreateConnectorTokenEncryptionKeyResponse) Reset() {
 	*x = CreateConnectorTokenEncryptionKeyResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[92]
+	mi := &file_core_v1_connectors_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4885,7 +4966,7 @@ func (x *CreateConnectorTokenEncryptionKeyResponse) String() string {
 func (*CreateConnectorTokenEncryptionKeyResponse) ProtoMessage() {}
 
 func (x *CreateConnectorTokenEncryptionKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[92]
+	mi := &file_core_v1_connectors_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4898,7 +4979,7 @@ func (x *CreateConnectorTokenEncryptionKeyResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use CreateConnectorTokenEncryptionKeyResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectorTokenEncryptionKeyResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{92}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *CreateConnectorTokenEncryptionKeyResponse) GetConnectorTokenEncryptionKey() *ConnectorTokenEncryptionKey {
@@ -4923,7 +5004,7 @@ type GetConnectorTokenEncryptionKeyRequest struct {
 
 func (x *GetConnectorTokenEncryptionKeyRequest) Reset() {
 	*x = GetConnectorTokenEncryptionKeyRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[93]
+	mi := &file_core_v1_connectors_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4935,7 +5016,7 @@ func (x *GetConnectorTokenEncryptionKeyRequest) String() string {
 func (*GetConnectorTokenEncryptionKeyRequest) ProtoMessage() {}
 
 func (x *GetConnectorTokenEncryptionKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[93]
+	mi := &file_core_v1_connectors_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4948,7 +5029,7 @@ func (x *GetConnectorTokenEncryptionKeyRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetConnectorTokenEncryptionKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorTokenEncryptionKeyRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{93}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *GetConnectorTokenEncryptionKeyRequest) GetIdentifier() isGetConnectorTokenEncryptionKeyRequest_Identifier {
@@ -5003,7 +5084,7 @@ type GetConnectorTokenEncryptionKeyResponse struct {
 
 func (x *GetConnectorTokenEncryptionKeyResponse) Reset() {
 	*x = GetConnectorTokenEncryptionKeyResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[94]
+	mi := &file_core_v1_connectors_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5015,7 +5096,7 @@ func (x *GetConnectorTokenEncryptionKeyResponse) String() string {
 func (*GetConnectorTokenEncryptionKeyResponse) ProtoMessage() {}
 
 func (x *GetConnectorTokenEncryptionKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[94]
+	mi := &file_core_v1_connectors_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5028,7 +5109,7 @@ func (x *GetConnectorTokenEncryptionKeyResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetConnectorTokenEncryptionKeyResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorTokenEncryptionKeyResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{94}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *GetConnectorTokenEncryptionKeyResponse) GetConnectorTokenEncryptionKey() *ConnectorTokenEncryptionKey {
@@ -5047,7 +5128,7 @@ type DeleteConnectorTokenEncryptionKeyRequest struct {
 
 func (x *DeleteConnectorTokenEncryptionKeyRequest) Reset() {
 	*x = DeleteConnectorTokenEncryptionKeyRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[95]
+	mi := &file_core_v1_connectors_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5059,7 +5140,7 @@ func (x *DeleteConnectorTokenEncryptionKeyRequest) String() string {
 func (*DeleteConnectorTokenEncryptionKeyRequest) ProtoMessage() {}
 
 func (x *DeleteConnectorTokenEncryptionKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[95]
+	mi := &file_core_v1_connectors_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5072,7 +5153,7 @@ func (x *DeleteConnectorTokenEncryptionKeyRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use DeleteConnectorTokenEncryptionKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorTokenEncryptionKeyRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{95}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *DeleteConnectorTokenEncryptionKeyRequest) GetId() string {
@@ -5090,7 +5171,7 @@ type DeleteConnectorTokenEncryptionKeyResponse struct {
 
 func (x *DeleteConnectorTokenEncryptionKeyResponse) Reset() {
 	*x = DeleteConnectorTokenEncryptionKeyResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[96]
+	mi := &file_core_v1_connectors_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5102,7 +5183,7 @@ func (x *DeleteConnectorTokenEncryptionKeyResponse) String() string {
 func (*DeleteConnectorTokenEncryptionKeyResponse) ProtoMessage() {}
 
 func (x *DeleteConnectorTokenEncryptionKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[96]
+	mi := &file_core_v1_connectors_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5115,7 +5196,7 @@ func (x *DeleteConnectorTokenEncryptionKeyResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use DeleteConnectorTokenEncryptionKeyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConnectorTokenEncryptionKeyResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{96}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{98}
 }
 
 type CreateFederationTokenRequest struct {
@@ -5126,7 +5207,7 @@ type CreateFederationTokenRequest struct {
 
 func (x *CreateFederationTokenRequest) Reset() {
 	*x = CreateFederationTokenRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[97]
+	mi := &file_core_v1_connectors_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5138,7 +5219,7 @@ func (x *CreateFederationTokenRequest) String() string {
 func (*CreateFederationTokenRequest) ProtoMessage() {}
 
 func (x *CreateFederationTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[97]
+	mi := &file_core_v1_connectors_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5151,7 +5232,7 @@ func (x *CreateFederationTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFederationTokenRequest.ProtoReflect.Descriptor instead.
 func (*CreateFederationTokenRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{97}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{99}
 }
 
 type CreateFederationTokenResponse struct {
@@ -5167,7 +5248,7 @@ type CreateFederationTokenResponse struct {
 
 func (x *CreateFederationTokenResponse) Reset() {
 	*x = CreateFederationTokenResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[98]
+	mi := &file_core_v1_connectors_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5179,7 +5260,7 @@ func (x *CreateFederationTokenResponse) String() string {
 func (*CreateFederationTokenResponse) ProtoMessage() {}
 
 func (x *CreateFederationTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[98]
+	mi := &file_core_v1_connectors_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5192,7 +5273,7 @@ func (x *CreateFederationTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFederationTokenResponse.ProtoReflect.Descriptor instead.
 func (*CreateFederationTokenResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{98}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *CreateFederationTokenResponse) GetToken() string {
@@ -5239,7 +5320,7 @@ type GetConnectorVpnRequest struct {
 
 func (x *GetConnectorVpnRequest) Reset() {
 	*x = GetConnectorVpnRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[99]
+	mi := &file_core_v1_connectors_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5251,7 +5332,7 @@ func (x *GetConnectorVpnRequest) String() string {
 func (*GetConnectorVpnRequest) ProtoMessage() {}
 
 func (x *GetConnectorVpnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[99]
+	mi := &file_core_v1_connectors_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5264,7 +5345,7 @@ func (x *GetConnectorVpnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorVpnRequest.ProtoReflect.Descriptor instead.
 func (*GetConnectorVpnRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{99}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *GetConnectorVpnRequest) GetConnectorId() string {
@@ -5283,7 +5364,7 @@ type GetConnectorVpnResponse struct {
 
 func (x *GetConnectorVpnResponse) Reset() {
 	*x = GetConnectorVpnResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[100]
+	mi := &file_core_v1_connectors_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5295,7 +5376,7 @@ func (x *GetConnectorVpnResponse) String() string {
 func (*GetConnectorVpnResponse) ProtoMessage() {}
 
 func (x *GetConnectorVpnResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[100]
+	mi := &file_core_v1_connectors_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5308,7 +5389,7 @@ func (x *GetConnectorVpnResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConnectorVpnResponse.ProtoReflect.Descriptor instead.
 func (*GetConnectorVpnResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{100}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *GetConnectorVpnResponse) GetConnectorVpn() *ConnectorVpn {
@@ -5335,7 +5416,7 @@ type UpdateConnectorVpnRequest struct {
 
 func (x *UpdateConnectorVpnRequest) Reset() {
 	*x = UpdateConnectorVpnRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[101]
+	mi := &file_core_v1_connectors_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5347,7 +5428,7 @@ func (x *UpdateConnectorVpnRequest) String() string {
 func (*UpdateConnectorVpnRequest) ProtoMessage() {}
 
 func (x *UpdateConnectorVpnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[101]
+	mi := &file_core_v1_connectors_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5360,7 +5441,7 @@ func (x *UpdateConnectorVpnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorVpnRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorVpnRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{101}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *UpdateConnectorVpnRequest) GetConnectorId() string {
@@ -5407,7 +5488,7 @@ type UpdateConnectorVpnResponse struct {
 
 func (x *UpdateConnectorVpnResponse) Reset() {
 	*x = UpdateConnectorVpnResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[102]
+	mi := &file_core_v1_connectors_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5419,7 +5500,7 @@ func (x *UpdateConnectorVpnResponse) String() string {
 func (*UpdateConnectorVpnResponse) ProtoMessage() {}
 
 func (x *UpdateConnectorVpnResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[102]
+	mi := &file_core_v1_connectors_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5432,7 +5513,7 @@ func (x *UpdateConnectorVpnResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorVpnResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorVpnResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{102}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *UpdateConnectorVpnResponse) GetConnectorVpn() *ConnectorVpn {
@@ -5454,7 +5535,7 @@ type ListConnectorVpnRegionsRequest struct {
 
 func (x *ListConnectorVpnRegionsRequest) Reset() {
 	*x = ListConnectorVpnRegionsRequest{}
-	mi := &file_core_v1_connectors_proto_msgTypes[103]
+	mi := &file_core_v1_connectors_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5466,7 +5547,7 @@ func (x *ListConnectorVpnRegionsRequest) String() string {
 func (*ListConnectorVpnRegionsRequest) ProtoMessage() {}
 
 func (x *ListConnectorVpnRegionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[103]
+	mi := &file_core_v1_connectors_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5479,7 +5560,7 @@ func (x *ListConnectorVpnRegionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConnectorVpnRegionsRequest.ProtoReflect.Descriptor instead.
 func (*ListConnectorVpnRegionsRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{103}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ListConnectorVpnRegionsRequest) GetCloudProvider() string {
@@ -5505,7 +5586,7 @@ type ListConnectorVpnRegionsResponse struct {
 
 func (x *ListConnectorVpnRegionsResponse) Reset() {
 	*x = ListConnectorVpnRegionsResponse{}
-	mi := &file_core_v1_connectors_proto_msgTypes[104]
+	mi := &file_core_v1_connectors_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5517,7 +5598,7 @@ func (x *ListConnectorVpnRegionsResponse) String() string {
 func (*ListConnectorVpnRegionsResponse) ProtoMessage() {}
 
 func (x *ListConnectorVpnRegionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[104]
+	mi := &file_core_v1_connectors_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5530,7 +5611,7 @@ func (x *ListConnectorVpnRegionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConnectorVpnRegionsResponse.ProtoReflect.Descriptor instead.
 func (*ListConnectorVpnRegionsResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{104}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ListConnectorVpnRegionsResponse) GetRegions() []*ConnectorVpnRegion {
@@ -5550,7 +5631,7 @@ type UpdateConnectorListenerV2Request struct {
 
 func (x *UpdateConnectorListenerV2Request) Reset() {
 	*x = UpdateConnectorListenerV2Request{}
-	mi := &file_core_v1_connectors_proto_msgTypes[105]
+	mi := &file_core_v1_connectors_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5562,7 +5643,7 @@ func (x *UpdateConnectorListenerV2Request) String() string {
 func (*UpdateConnectorListenerV2Request) ProtoMessage() {}
 
 func (x *UpdateConnectorListenerV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[105]
+	mi := &file_core_v1_connectors_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5575,7 +5656,7 @@ func (x *UpdateConnectorListenerV2Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorListenerV2Request.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorListenerV2Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{105}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *UpdateConnectorListenerV2Request) GetConnectorListener() *ConnectorListener {
@@ -5594,7 +5675,7 @@ type UpdateConnectorListenerV2Response struct {
 
 func (x *UpdateConnectorListenerV2Response) Reset() {
 	*x = UpdateConnectorListenerV2Response{}
-	mi := &file_core_v1_connectors_proto_msgTypes[106]
+	mi := &file_core_v1_connectors_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5606,7 +5687,7 @@ func (x *UpdateConnectorListenerV2Response) String() string {
 func (*UpdateConnectorListenerV2Response) ProtoMessage() {}
 
 func (x *UpdateConnectorListenerV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[106]
+	mi := &file_core_v1_connectors_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5619,7 +5700,7 @@ func (x *UpdateConnectorListenerV2Response) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateConnectorListenerV2Response.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorListenerV2Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{106}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *UpdateConnectorListenerV2Response) GetConnectorListener() *ConnectorListener {
@@ -5638,7 +5719,7 @@ type UpdateConnectorListenerRuleV2Request struct {
 
 func (x *UpdateConnectorListenerRuleV2Request) Reset() {
 	*x = UpdateConnectorListenerRuleV2Request{}
-	mi := &file_core_v1_connectors_proto_msgTypes[107]
+	mi := &file_core_v1_connectors_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5650,7 +5731,7 @@ func (x *UpdateConnectorListenerRuleV2Request) String() string {
 func (*UpdateConnectorListenerRuleV2Request) ProtoMessage() {}
 
 func (x *UpdateConnectorListenerRuleV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[107]
+	mi := &file_core_v1_connectors_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5663,7 +5744,7 @@ func (x *UpdateConnectorListenerRuleV2Request) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpdateConnectorListenerRuleV2Request.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorListenerRuleV2Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{107}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *UpdateConnectorListenerRuleV2Request) GetConnectorListenerRule() *ConnectorListenerRule {
@@ -5682,7 +5763,7 @@ type UpdateConnectorListenerRuleV2Response struct {
 
 func (x *UpdateConnectorListenerRuleV2Response) Reset() {
 	*x = UpdateConnectorListenerRuleV2Response{}
-	mi := &file_core_v1_connectors_proto_msgTypes[108]
+	mi := &file_core_v1_connectors_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5694,7 +5775,7 @@ func (x *UpdateConnectorListenerRuleV2Response) String() string {
 func (*UpdateConnectorListenerRuleV2Response) ProtoMessage() {}
 
 func (x *UpdateConnectorListenerRuleV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[108]
+	mi := &file_core_v1_connectors_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5707,7 +5788,7 @@ func (x *UpdateConnectorListenerRuleV2Response) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateConnectorListenerRuleV2Response.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorListenerRuleV2Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{108}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *UpdateConnectorListenerRuleV2Response) GetConnectorListenerRule() *ConnectorListenerRule {
@@ -5726,7 +5807,7 @@ type UpdateConnectorListenerLinkV2Request struct {
 
 func (x *UpdateConnectorListenerLinkV2Request) Reset() {
 	*x = UpdateConnectorListenerLinkV2Request{}
-	mi := &file_core_v1_connectors_proto_msgTypes[109]
+	mi := &file_core_v1_connectors_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5738,7 +5819,7 @@ func (x *UpdateConnectorListenerLinkV2Request) String() string {
 func (*UpdateConnectorListenerLinkV2Request) ProtoMessage() {}
 
 func (x *UpdateConnectorListenerLinkV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[109]
+	mi := &file_core_v1_connectors_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5751,7 +5832,7 @@ func (x *UpdateConnectorListenerLinkV2Request) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpdateConnectorListenerLinkV2Request.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorListenerLinkV2Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{109}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *UpdateConnectorListenerLinkV2Request) GetConnectorListenerLink() *ConnectorListenerLink {
@@ -5770,7 +5851,7 @@ type UpdateConnectorListenerLinkV2Response struct {
 
 func (x *UpdateConnectorListenerLinkV2Response) Reset() {
 	*x = UpdateConnectorListenerLinkV2Response{}
-	mi := &file_core_v1_connectors_proto_msgTypes[110]
+	mi := &file_core_v1_connectors_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5782,7 +5863,7 @@ func (x *UpdateConnectorListenerLinkV2Response) String() string {
 func (*UpdateConnectorListenerLinkV2Response) ProtoMessage() {}
 
 func (x *UpdateConnectorListenerLinkV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[110]
+	mi := &file_core_v1_connectors_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5795,7 +5876,7 @@ func (x *UpdateConnectorListenerLinkV2Response) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateConnectorListenerLinkV2Response.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorListenerLinkV2Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{110}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *UpdateConnectorListenerLinkV2Response) GetConnectorListenerLink() *ConnectorListenerLink {
@@ -5816,7 +5897,7 @@ type UpdateConnectorHostnameV2Request struct {
 
 func (x *UpdateConnectorHostnameV2Request) Reset() {
 	*x = UpdateConnectorHostnameV2Request{}
-	mi := &file_core_v1_connectors_proto_msgTypes[111]
+	mi := &file_core_v1_connectors_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5828,7 +5909,7 @@ func (x *UpdateConnectorHostnameV2Request) String() string {
 func (*UpdateConnectorHostnameV2Request) ProtoMessage() {}
 
 func (x *UpdateConnectorHostnameV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[111]
+	mi := &file_core_v1_connectors_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5841,7 +5922,7 @@ func (x *UpdateConnectorHostnameV2Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectorHostnameV2Request.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorHostnameV2Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{111}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *UpdateConnectorHostnameV2Request) GetConnectorHostname() *ConnectorHostname {
@@ -5874,7 +5955,7 @@ type UpdateConnectorHostnameV2Response struct {
 
 func (x *UpdateConnectorHostnameV2Response) Reset() {
 	*x = UpdateConnectorHostnameV2Response{}
-	mi := &file_core_v1_connectors_proto_msgTypes[112]
+	mi := &file_core_v1_connectors_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5886,7 +5967,7 @@ func (x *UpdateConnectorHostnameV2Response) String() string {
 func (*UpdateConnectorHostnameV2Response) ProtoMessage() {}
 
 func (x *UpdateConnectorHostnameV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[112]
+	mi := &file_core_v1_connectors_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5899,7 +5980,7 @@ func (x *UpdateConnectorHostnameV2Response) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateConnectorHostnameV2Response.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorHostnameV2Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{112}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *UpdateConnectorHostnameV2Response) GetConnectorHostname() *ConnectorHostname {
@@ -5918,7 +5999,7 @@ type UpdateConnectorConfigurationV2Request struct {
 
 func (x *UpdateConnectorConfigurationV2Request) Reset() {
 	*x = UpdateConnectorConfigurationV2Request{}
-	mi := &file_core_v1_connectors_proto_msgTypes[113]
+	mi := &file_core_v1_connectors_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5930,7 +6011,7 @@ func (x *UpdateConnectorConfigurationV2Request) String() string {
 func (*UpdateConnectorConfigurationV2Request) ProtoMessage() {}
 
 func (x *UpdateConnectorConfigurationV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[113]
+	mi := &file_core_v1_connectors_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5943,7 +6024,7 @@ func (x *UpdateConnectorConfigurationV2Request) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateConnectorConfigurationV2Request.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorConfigurationV2Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{113}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *UpdateConnectorConfigurationV2Request) GetConnectorConfiguration() *ConnectorConfiguration {
@@ -5962,7 +6043,7 @@ type UpdateConnectorConfigurationV2Response struct {
 
 func (x *UpdateConnectorConfigurationV2Response) Reset() {
 	*x = UpdateConnectorConfigurationV2Response{}
-	mi := &file_core_v1_connectors_proto_msgTypes[114]
+	mi := &file_core_v1_connectors_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5974,7 +6055,7 @@ func (x *UpdateConnectorConfigurationV2Response) String() string {
 func (*UpdateConnectorConfigurationV2Response) ProtoMessage() {}
 
 func (x *UpdateConnectorConfigurationV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[114]
+	mi := &file_core_v1_connectors_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5987,7 +6068,7 @@ func (x *UpdateConnectorConfigurationV2Response) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateConnectorConfigurationV2Response.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorConfigurationV2Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{114}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *UpdateConnectorConfigurationV2Response) GetConnectorConfiguration() *ConnectorConfiguration {
@@ -6006,7 +6087,7 @@ type UpdateConnectorAiProviderV2Request struct {
 
 func (x *UpdateConnectorAiProviderV2Request) Reset() {
 	*x = UpdateConnectorAiProviderV2Request{}
-	mi := &file_core_v1_connectors_proto_msgTypes[115]
+	mi := &file_core_v1_connectors_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6018,7 +6099,7 @@ func (x *UpdateConnectorAiProviderV2Request) String() string {
 func (*UpdateConnectorAiProviderV2Request) ProtoMessage() {}
 
 func (x *UpdateConnectorAiProviderV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[115]
+	mi := &file_core_v1_connectors_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6031,7 +6112,7 @@ func (x *UpdateConnectorAiProviderV2Request) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateConnectorAiProviderV2Request.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorAiProviderV2Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{115}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *UpdateConnectorAiProviderV2Request) GetConnectorAiProvider() *ConnectorAiProvider {
@@ -6050,7 +6131,7 @@ type UpdateConnectorAiProviderV2Response struct {
 
 func (x *UpdateConnectorAiProviderV2Response) Reset() {
 	*x = UpdateConnectorAiProviderV2Response{}
-	mi := &file_core_v1_connectors_proto_msgTypes[116]
+	mi := &file_core_v1_connectors_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6062,7 +6143,7 @@ func (x *UpdateConnectorAiProviderV2Response) String() string {
 func (*UpdateConnectorAiProviderV2Response) ProtoMessage() {}
 
 func (x *UpdateConnectorAiProviderV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_connectors_proto_msgTypes[116]
+	mi := &file_core_v1_connectors_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6075,7 +6156,7 @@ func (x *UpdateConnectorAiProviderV2Response) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdateConnectorAiProviderV2Response.ProtoReflect.Descriptor instead.
 func (*UpdateConnectorAiProviderV2Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_connectors_proto_rawDescGZIP(), []int{116}
+	return file_core_v1_connectors_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *UpdateConnectorAiProviderV2Response) GetConnectorAiProvider() *ConnectorAiProvider {
@@ -6278,7 +6359,10 @@ const file_core_v1_connectors_proto_rawDesc = "" +
 	"hostnameIdB\x04\n" +
 	"\x02id\"i\n" +
 	"\x1cGetConnectorHostnameResponse\x12I\n" +
-	"\x12connector_hostname\x18\x01 \x01(\v2\x1a.core.v1.ConnectorHostnameR\x11connectorHostname\"\x82\x01\n" +
+	"\x12connector_hostname\x18\x01 \x01(\v2\x1a.core.v1.ConnectorHostnameR\x11connectorHostname\"#\n" +
+	"!GetConnectorHostnameSuffixRequest\"<\n" +
+	"\"GetConnectorHostnameSuffixResponse\x12\x16\n" +
+	"\x06suffix\x18\x01 \x01(\tR\x06suffix\"\x82\x01\n" +
 	"!GetConnectorTLSCertificateRequest\x12\x1d\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x18H\x00R\x02id\x120\n" +
 	"\fconnector_id\x18\x02 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x0fH\x00R\vconnectorIdB\f\n" +
@@ -6488,7 +6572,7 @@ const file_core_v1_connectors_proto_rawDesc = "" +
 	"\"UpdateConnectorAiProviderV2Request\x12X\n" +
 	"\x15connector_ai_provider\x18\x01 \x01(\v2\x1c.core.v1.ConnectorAiProviderB\x06\xbaH\x03\xc8\x01\x01R\x13connectorAiProvider\"w\n" +
 	"#UpdateConnectorAiProviderV2Response\x12P\n" +
-	"\x15connector_ai_provider\x18\x01 \x01(\v2\x1c.core.v1.ConnectorAiProviderR\x13connectorAiProvider2\xf25\n" +
+	"\x15connector_ai_provider\x18\x01 \x01(\v2\x1c.core.v1.ConnectorAiProviderR\x13connectorAiProvider2\xf26\n" +
 	"\x10ConnectorService\x12V\n" +
 	"\x0eListConnectors\x12\x1e.core.v1.ListConnectorsRequest\x1a\x1f.core.v1.ListConnectorsResponse\"\x03\x90\x02\x01\x12P\n" +
 	"\fGetConnector\x12\x1c.core.v1.GetConnectorRequest\x1a\x1d.core.v1.GetConnectorResponse\"\x03\x90\x02\x01\x12b\n" +
@@ -6515,7 +6599,8 @@ const file_core_v1_connectors_proto_rawDesc = "" +
 	"\x1bUpdateConnectorListenerLink\x12+.core.v1.UpdateConnectorListenerLinkRequest\x1a,.core.v1.UpdateConnectorListenerLinkResponse\"\x03\x88\x02\x01\x12}\n" +
 	"\x1bDeleteConnectorListenerLink\x12+.core.v1.DeleteConnectorListenerLinkRequest\x1a,.core.v1.DeleteConnectorListenerLinkResponse\"\x03\x88\x02\x01\x12n\n" +
 	"\x17CreateConnectorHostname\x12'.core.v1.CreateConnectorHostnameRequest\x1a(.core.v1.CreateConnectorHostnameResponse\"\x00\x12h\n" +
-	"\x14GetConnectorHostname\x12$.core.v1.GetConnectorHostnameRequest\x1a%.core.v1.GetConnectorHostnameResponse\"\x03\x90\x02\x01\x12z\n" +
+	"\x14GetConnectorHostname\x12$.core.v1.GetConnectorHostnameRequest\x1a%.core.v1.GetConnectorHostnameResponse\"\x03\x90\x02\x01\x12~\n" +
+	"\x1aGetConnectorHostnameSuffix\x12*.core.v1.GetConnectorHostnameSuffixRequest\x1a+.core.v1.GetConnectorHostnameSuffixResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12z\n" +
 	"\x1aGetConnectorTLSCertificate\x12*.core.v1.GetConnectorTLSCertificateRequest\x1a+.core.v1.GetConnectorTLSCertificateResponse\"\x03\x90\x02\x01\x12n\n" +
 	"\x17UpdateConnectorHostname\x12'.core.v1.UpdateConnectorHostnameRequest\x1a(.core.v1.UpdateConnectorHostnameResponse\"\x00\x12n\n" +
 	"\x17DeleteConnectorHostname\x12'.core.v1.DeleteConnectorHostnameRequest\x1a(.core.v1.DeleteConnectorHostnameResponse\"\x00\x12}\n" +
@@ -6562,7 +6647,7 @@ func file_core_v1_connectors_proto_rawDescGZIP() []byte {
 	return file_core_v1_connectors_proto_rawDescData
 }
 
-var file_core_v1_connectors_proto_msgTypes = make([]protoimpl.MessageInfo, 117)
+var file_core_v1_connectors_proto_msgTypes = make([]protoimpl.MessageInfo, 119)
 var file_core_v1_connectors_proto_goTypes = []any{
 	(*ListConnectorsRequest)(nil),                          // 0: core.v1.ListConnectorsRequest
 	(*ListConnectorsResponse)(nil),                         // 1: core.v1.ListConnectorsResponse
@@ -6616,157 +6701,159 @@ var file_core_v1_connectors_proto_goTypes = []any{
 	(*CreateConnectorHostnameResponse)(nil),                // 49: core.v1.CreateConnectorHostnameResponse
 	(*GetConnectorHostnameRequest)(nil),                    // 50: core.v1.GetConnectorHostnameRequest
 	(*GetConnectorHostnameResponse)(nil),                   // 51: core.v1.GetConnectorHostnameResponse
-	(*GetConnectorTLSCertificateRequest)(nil),              // 52: core.v1.GetConnectorTLSCertificateRequest
-	(*GetConnectorTLSCertificateResponse)(nil),             // 53: core.v1.GetConnectorTLSCertificateResponse
-	(*UpdateConnectorHostnameRequest)(nil),                 // 54: core.v1.UpdateConnectorHostnameRequest
-	(*UpdateConnectorHostnameResponse)(nil),                // 55: core.v1.UpdateConnectorHostnameResponse
-	(*DeleteConnectorHostnameRequest)(nil),                 // 56: core.v1.DeleteConnectorHostnameRequest
-	(*DeleteConnectorHostnameResponse)(nil),                // 57: core.v1.DeleteConnectorHostnameResponse
-	(*CreateConnectorConfigurationRequest)(nil),            // 58: core.v1.CreateConnectorConfigurationRequest
-	(*CreateConnectorConfigurationResponse)(nil),           // 59: core.v1.CreateConnectorConfigurationResponse
-	(*GetConnectorConfigurationRequest)(nil),               // 60: core.v1.GetConnectorConfigurationRequest
-	(*GetConnectorConfigurationResponse)(nil),              // 61: core.v1.GetConnectorConfigurationResponse
-	(*GetConnectorConfigurationByConnectorIdRequest)(nil),  // 62: core.v1.GetConnectorConfigurationByConnectorIdRequest
-	(*GetConnectorConfigurationByConnectorIdResponse)(nil), // 63: core.v1.GetConnectorConfigurationByConnectorIdResponse
-	(*UpdateConnectorConfigurationRequest)(nil),            // 64: core.v1.UpdateConnectorConfigurationRequest
-	(*UpdateConnectorConfigurationResponse)(nil),           // 65: core.v1.UpdateConnectorConfigurationResponse
-	(*DeleteConnectorConfigurationRequest)(nil),            // 66: core.v1.DeleteConnectorConfigurationRequest
-	(*DeleteConnectorConfigurationResponse)(nil),           // 67: core.v1.DeleteConnectorConfigurationResponse
-	(*ConnectorSatelliteLink)(nil),                         // 68: core.v1.ConnectorSatelliteLink
-	(*CreateConnectorSatelliteLinkRequest)(nil),            // 69: core.v1.CreateConnectorSatelliteLinkRequest
-	(*CreateConnectorSatelliteLinkResponse)(nil),           // 70: core.v1.CreateConnectorSatelliteLinkResponse
-	(*GetConnectorSatelliteLinkRequest)(nil),               // 71: core.v1.GetConnectorSatelliteLinkRequest
-	(*GetConnectorSatelliteLinkResponse)(nil),              // 72: core.v1.GetConnectorSatelliteLinkResponse
-	(*ListConnectorSatelliteLinksRequest)(nil),             // 73: core.v1.ListConnectorSatelliteLinksRequest
-	(*ListConnectorSatelliteLinksResponse)(nil),            // 74: core.v1.ListConnectorSatelliteLinksResponse
-	(*DeleteConnectorSatelliteLinkRequest)(nil),            // 75: core.v1.DeleteConnectorSatelliteLinkRequest
-	(*DeleteConnectorSatelliteLinkResponse)(nil),           // 76: core.v1.DeleteConnectorSatelliteLinkResponse
-	(*CreateConnectorCloudformationTemplateRequest)(nil),   // 77: core.v1.CreateConnectorCloudformationTemplateRequest
-	(*CreateConnectorCloudformationTemplateResponse)(nil),  // 78: core.v1.CreateConnectorCloudformationTemplateResponse
-	(*CreateConnectorHelmValuesRequest)(nil),               // 79: core.v1.CreateConnectorHelmValuesRequest
-	(*CreateConnectorHelmValuesResponse)(nil),              // 80: core.v1.CreateConnectorHelmValuesResponse
-	(*GetConnectorSSHHostKeyRequest)(nil),                  // 81: core.v1.GetConnectorSSHHostKeyRequest
-	(*GetConnectorSSHHostKeyResponse)(nil),                 // 82: core.v1.GetConnectorSSHHostKeyResponse
-	(*CreateConnectorAiProviderRequest)(nil),               // 83: core.v1.CreateConnectorAiProviderRequest
-	(*CreateConnectorAiProviderResponse)(nil),              // 84: core.v1.CreateConnectorAiProviderResponse
-	(*GetConnectorAiProviderRequest)(nil),                  // 85: core.v1.GetConnectorAiProviderRequest
-	(*GetConnectorAiProviderResponse)(nil),                 // 86: core.v1.GetConnectorAiProviderResponse
-	(*UpdateConnectorAiProviderRequest)(nil),               // 87: core.v1.UpdateConnectorAiProviderRequest
-	(*UpdateConnectorAiProviderResponse)(nil),              // 88: core.v1.UpdateConnectorAiProviderResponse
-	(*DeleteConnectorAiProviderRequest)(nil),               // 89: core.v1.DeleteConnectorAiProviderRequest
-	(*DeleteConnectorAiProviderResponse)(nil),              // 90: core.v1.DeleteConnectorAiProviderResponse
-	(*CreateConnectorTokenEncryptionKeyRequest)(nil),       // 91: core.v1.CreateConnectorTokenEncryptionKeyRequest
-	(*CreateConnectorTokenEncryptionKeyResponse)(nil),      // 92: core.v1.CreateConnectorTokenEncryptionKeyResponse
-	(*GetConnectorTokenEncryptionKeyRequest)(nil),          // 93: core.v1.GetConnectorTokenEncryptionKeyRequest
-	(*GetConnectorTokenEncryptionKeyResponse)(nil),         // 94: core.v1.GetConnectorTokenEncryptionKeyResponse
-	(*DeleteConnectorTokenEncryptionKeyRequest)(nil),       // 95: core.v1.DeleteConnectorTokenEncryptionKeyRequest
-	(*DeleteConnectorTokenEncryptionKeyResponse)(nil),      // 96: core.v1.DeleteConnectorTokenEncryptionKeyResponse
-	(*CreateFederationTokenRequest)(nil),                   // 97: core.v1.CreateFederationTokenRequest
-	(*CreateFederationTokenResponse)(nil),                  // 98: core.v1.CreateFederationTokenResponse
-	(*GetConnectorVpnRequest)(nil),                         // 99: core.v1.GetConnectorVpnRequest
-	(*GetConnectorVpnResponse)(nil),                        // 100: core.v1.GetConnectorVpnResponse
-	(*UpdateConnectorVpnRequest)(nil),                      // 101: core.v1.UpdateConnectorVpnRequest
-	(*UpdateConnectorVpnResponse)(nil),                     // 102: core.v1.UpdateConnectorVpnResponse
-	(*ListConnectorVpnRegionsRequest)(nil),                 // 103: core.v1.ListConnectorVpnRegionsRequest
-	(*ListConnectorVpnRegionsResponse)(nil),                // 104: core.v1.ListConnectorVpnRegionsResponse
-	(*UpdateConnectorListenerV2Request)(nil),               // 105: core.v1.UpdateConnectorListenerV2Request
-	(*UpdateConnectorListenerV2Response)(nil),              // 106: core.v1.UpdateConnectorListenerV2Response
-	(*UpdateConnectorListenerRuleV2Request)(nil),           // 107: core.v1.UpdateConnectorListenerRuleV2Request
-	(*UpdateConnectorListenerRuleV2Response)(nil),          // 108: core.v1.UpdateConnectorListenerRuleV2Response
-	(*UpdateConnectorListenerLinkV2Request)(nil),           // 109: core.v1.UpdateConnectorListenerLinkV2Request
-	(*UpdateConnectorListenerLinkV2Response)(nil),          // 110: core.v1.UpdateConnectorListenerLinkV2Response
-	(*UpdateConnectorHostnameV2Request)(nil),               // 111: core.v1.UpdateConnectorHostnameV2Request
-	(*UpdateConnectorHostnameV2Response)(nil),              // 112: core.v1.UpdateConnectorHostnameV2Response
-	(*UpdateConnectorConfigurationV2Request)(nil),          // 113: core.v1.UpdateConnectorConfigurationV2Request
-	(*UpdateConnectorConfigurationV2Response)(nil),         // 114: core.v1.UpdateConnectorConfigurationV2Response
-	(*UpdateConnectorAiProviderV2Request)(nil),             // 115: core.v1.UpdateConnectorAiProviderV2Request
-	(*UpdateConnectorAiProviderV2Response)(nil),            // 116: core.v1.UpdateConnectorAiProviderV2Response
-	(*Filter)(nil),                      // 117: core.v1.Filter
-	(*Connector)(nil),                   // 118: core.v1.Connector
-	(*ListMetadata)(nil),                // 119: core.v1.ListMetadata
-	(*ConnectorListenerLink)(nil),       // 120: core.v1.ConnectorListenerLink
-	(*Instance)(nil),                    // 121: core.v1.Instance
-	(*InstanceRemoteShutdown)(nil),      // 122: core.v1.InstanceRemoteShutdown
-	(*ConnectorListener)(nil),           // 123: core.v1.ConnectorListener
-	(*ConnectorListenerRule)(nil),       // 124: core.v1.ConnectorListenerRule
-	(*ConnectorHostname)(nil),           // 125: core.v1.ConnectorHostname
-	(*durationpb.Duration)(nil),         // 126: google.protobuf.Duration
-	(*ConnectorConfiguration)(nil),      // 127: core.v1.ConnectorConfiguration
-	(*timestamppb.Timestamp)(nil),       // 128: google.protobuf.Timestamp
-	(*ConnectorAiProviderConfig)(nil),   // 129: core.v1.ConnectorAiProviderConfig
-	(*ConnectorAiProvider)(nil),         // 130: core.v1.ConnectorAiProvider
-	(*ConnectorTokenEncryptionKey)(nil), // 131: core.v1.ConnectorTokenEncryptionKey
-	(*ConnectorVpn)(nil),                // 132: core.v1.ConnectorVpn
-	(ConnectorVpnAllowedRegions)(0),     // 133: core.v1.ConnectorVpnAllowedRegions
-	(*ConnectorVpnRegion)(nil),          // 134: core.v1.ConnectorVpnRegion
+	(*GetConnectorHostnameSuffixRequest)(nil),              // 52: core.v1.GetConnectorHostnameSuffixRequest
+	(*GetConnectorHostnameSuffixResponse)(nil),             // 53: core.v1.GetConnectorHostnameSuffixResponse
+	(*GetConnectorTLSCertificateRequest)(nil),              // 54: core.v1.GetConnectorTLSCertificateRequest
+	(*GetConnectorTLSCertificateResponse)(nil),             // 55: core.v1.GetConnectorTLSCertificateResponse
+	(*UpdateConnectorHostnameRequest)(nil),                 // 56: core.v1.UpdateConnectorHostnameRequest
+	(*UpdateConnectorHostnameResponse)(nil),                // 57: core.v1.UpdateConnectorHostnameResponse
+	(*DeleteConnectorHostnameRequest)(nil),                 // 58: core.v1.DeleteConnectorHostnameRequest
+	(*DeleteConnectorHostnameResponse)(nil),                // 59: core.v1.DeleteConnectorHostnameResponse
+	(*CreateConnectorConfigurationRequest)(nil),            // 60: core.v1.CreateConnectorConfigurationRequest
+	(*CreateConnectorConfigurationResponse)(nil),           // 61: core.v1.CreateConnectorConfigurationResponse
+	(*GetConnectorConfigurationRequest)(nil),               // 62: core.v1.GetConnectorConfigurationRequest
+	(*GetConnectorConfigurationResponse)(nil),              // 63: core.v1.GetConnectorConfigurationResponse
+	(*GetConnectorConfigurationByConnectorIdRequest)(nil),  // 64: core.v1.GetConnectorConfigurationByConnectorIdRequest
+	(*GetConnectorConfigurationByConnectorIdResponse)(nil), // 65: core.v1.GetConnectorConfigurationByConnectorIdResponse
+	(*UpdateConnectorConfigurationRequest)(nil),            // 66: core.v1.UpdateConnectorConfigurationRequest
+	(*UpdateConnectorConfigurationResponse)(nil),           // 67: core.v1.UpdateConnectorConfigurationResponse
+	(*DeleteConnectorConfigurationRequest)(nil),            // 68: core.v1.DeleteConnectorConfigurationRequest
+	(*DeleteConnectorConfigurationResponse)(nil),           // 69: core.v1.DeleteConnectorConfigurationResponse
+	(*ConnectorSatelliteLink)(nil),                         // 70: core.v1.ConnectorSatelliteLink
+	(*CreateConnectorSatelliteLinkRequest)(nil),            // 71: core.v1.CreateConnectorSatelliteLinkRequest
+	(*CreateConnectorSatelliteLinkResponse)(nil),           // 72: core.v1.CreateConnectorSatelliteLinkResponse
+	(*GetConnectorSatelliteLinkRequest)(nil),               // 73: core.v1.GetConnectorSatelliteLinkRequest
+	(*GetConnectorSatelliteLinkResponse)(nil),              // 74: core.v1.GetConnectorSatelliteLinkResponse
+	(*ListConnectorSatelliteLinksRequest)(nil),             // 75: core.v1.ListConnectorSatelliteLinksRequest
+	(*ListConnectorSatelliteLinksResponse)(nil),            // 76: core.v1.ListConnectorSatelliteLinksResponse
+	(*DeleteConnectorSatelliteLinkRequest)(nil),            // 77: core.v1.DeleteConnectorSatelliteLinkRequest
+	(*DeleteConnectorSatelliteLinkResponse)(nil),           // 78: core.v1.DeleteConnectorSatelliteLinkResponse
+	(*CreateConnectorCloudformationTemplateRequest)(nil),   // 79: core.v1.CreateConnectorCloudformationTemplateRequest
+	(*CreateConnectorCloudformationTemplateResponse)(nil),  // 80: core.v1.CreateConnectorCloudformationTemplateResponse
+	(*CreateConnectorHelmValuesRequest)(nil),               // 81: core.v1.CreateConnectorHelmValuesRequest
+	(*CreateConnectorHelmValuesResponse)(nil),              // 82: core.v1.CreateConnectorHelmValuesResponse
+	(*GetConnectorSSHHostKeyRequest)(nil),                  // 83: core.v1.GetConnectorSSHHostKeyRequest
+	(*GetConnectorSSHHostKeyResponse)(nil),                 // 84: core.v1.GetConnectorSSHHostKeyResponse
+	(*CreateConnectorAiProviderRequest)(nil),               // 85: core.v1.CreateConnectorAiProviderRequest
+	(*CreateConnectorAiProviderResponse)(nil),              // 86: core.v1.CreateConnectorAiProviderResponse
+	(*GetConnectorAiProviderRequest)(nil),                  // 87: core.v1.GetConnectorAiProviderRequest
+	(*GetConnectorAiProviderResponse)(nil),                 // 88: core.v1.GetConnectorAiProviderResponse
+	(*UpdateConnectorAiProviderRequest)(nil),               // 89: core.v1.UpdateConnectorAiProviderRequest
+	(*UpdateConnectorAiProviderResponse)(nil),              // 90: core.v1.UpdateConnectorAiProviderResponse
+	(*DeleteConnectorAiProviderRequest)(nil),               // 91: core.v1.DeleteConnectorAiProviderRequest
+	(*DeleteConnectorAiProviderResponse)(nil),              // 92: core.v1.DeleteConnectorAiProviderResponse
+	(*CreateConnectorTokenEncryptionKeyRequest)(nil),       // 93: core.v1.CreateConnectorTokenEncryptionKeyRequest
+	(*CreateConnectorTokenEncryptionKeyResponse)(nil),      // 94: core.v1.CreateConnectorTokenEncryptionKeyResponse
+	(*GetConnectorTokenEncryptionKeyRequest)(nil),          // 95: core.v1.GetConnectorTokenEncryptionKeyRequest
+	(*GetConnectorTokenEncryptionKeyResponse)(nil),         // 96: core.v1.GetConnectorTokenEncryptionKeyResponse
+	(*DeleteConnectorTokenEncryptionKeyRequest)(nil),       // 97: core.v1.DeleteConnectorTokenEncryptionKeyRequest
+	(*DeleteConnectorTokenEncryptionKeyResponse)(nil),      // 98: core.v1.DeleteConnectorTokenEncryptionKeyResponse
+	(*CreateFederationTokenRequest)(nil),                   // 99: core.v1.CreateFederationTokenRequest
+	(*CreateFederationTokenResponse)(nil),                  // 100: core.v1.CreateFederationTokenResponse
+	(*GetConnectorVpnRequest)(nil),                         // 101: core.v1.GetConnectorVpnRequest
+	(*GetConnectorVpnResponse)(nil),                        // 102: core.v1.GetConnectorVpnResponse
+	(*UpdateConnectorVpnRequest)(nil),                      // 103: core.v1.UpdateConnectorVpnRequest
+	(*UpdateConnectorVpnResponse)(nil),                     // 104: core.v1.UpdateConnectorVpnResponse
+	(*ListConnectorVpnRegionsRequest)(nil),                 // 105: core.v1.ListConnectorVpnRegionsRequest
+	(*ListConnectorVpnRegionsResponse)(nil),                // 106: core.v1.ListConnectorVpnRegionsResponse
+	(*UpdateConnectorListenerV2Request)(nil),               // 107: core.v1.UpdateConnectorListenerV2Request
+	(*UpdateConnectorListenerV2Response)(nil),              // 108: core.v1.UpdateConnectorListenerV2Response
+	(*UpdateConnectorListenerRuleV2Request)(nil),           // 109: core.v1.UpdateConnectorListenerRuleV2Request
+	(*UpdateConnectorListenerRuleV2Response)(nil),          // 110: core.v1.UpdateConnectorListenerRuleV2Response
+	(*UpdateConnectorListenerLinkV2Request)(nil),           // 111: core.v1.UpdateConnectorListenerLinkV2Request
+	(*UpdateConnectorListenerLinkV2Response)(nil),          // 112: core.v1.UpdateConnectorListenerLinkV2Response
+	(*UpdateConnectorHostnameV2Request)(nil),               // 113: core.v1.UpdateConnectorHostnameV2Request
+	(*UpdateConnectorHostnameV2Response)(nil),              // 114: core.v1.UpdateConnectorHostnameV2Response
+	(*UpdateConnectorConfigurationV2Request)(nil),          // 115: core.v1.UpdateConnectorConfigurationV2Request
+	(*UpdateConnectorConfigurationV2Response)(nil),         // 116: core.v1.UpdateConnectorConfigurationV2Response
+	(*UpdateConnectorAiProviderV2Request)(nil),             // 117: core.v1.UpdateConnectorAiProviderV2Request
+	(*UpdateConnectorAiProviderV2Response)(nil),            // 118: core.v1.UpdateConnectorAiProviderV2Response
+	(*Filter)(nil),                      // 119: core.v1.Filter
+	(*Connector)(nil),                   // 120: core.v1.Connector
+	(*ListMetadata)(nil),                // 121: core.v1.ListMetadata
+	(*ConnectorListenerLink)(nil),       // 122: core.v1.ConnectorListenerLink
+	(*Instance)(nil),                    // 123: core.v1.Instance
+	(*InstanceRemoteShutdown)(nil),      // 124: core.v1.InstanceRemoteShutdown
+	(*ConnectorListener)(nil),           // 125: core.v1.ConnectorListener
+	(*ConnectorListenerRule)(nil),       // 126: core.v1.ConnectorListenerRule
+	(*ConnectorHostname)(nil),           // 127: core.v1.ConnectorHostname
+	(*durationpb.Duration)(nil),         // 128: google.protobuf.Duration
+	(*ConnectorConfiguration)(nil),      // 129: core.v1.ConnectorConfiguration
+	(*timestamppb.Timestamp)(nil),       // 130: google.protobuf.Timestamp
+	(*ConnectorAiProviderConfig)(nil),   // 131: core.v1.ConnectorAiProviderConfig
+	(*ConnectorAiProvider)(nil),         // 132: core.v1.ConnectorAiProvider
+	(*ConnectorTokenEncryptionKey)(nil), // 133: core.v1.ConnectorTokenEncryptionKey
+	(*ConnectorVpn)(nil),                // 134: core.v1.ConnectorVpn
+	(ConnectorVpnAllowedRegions)(0),     // 135: core.v1.ConnectorVpnAllowedRegions
+	(*ConnectorVpnRegion)(nil),          // 136: core.v1.ConnectorVpnRegion
 }
 var file_core_v1_connectors_proto_depIdxs = []int32{
-	117, // 0: core.v1.ListConnectorsRequest.filter:type_name -> core.v1.Filter
-	118, // 1: core.v1.ListConnectorsResponse.connectors:type_name -> core.v1.Connector
-	119, // 2: core.v1.ListConnectorsResponse.list_metadata:type_name -> core.v1.ListMetadata
-	120, // 3: core.v1.ListConnectorListenerLinksResponse.links:type_name -> core.v1.ConnectorListenerLink
-	119, // 4: core.v1.ListConnectorListenerLinksResponse.list_metadata:type_name -> core.v1.ListMetadata
-	118, // 5: core.v1.CreateConnectorResponse.connector:type_name -> core.v1.Connector
-	118, // 6: core.v1.UpdateConnectorResponse.connector:type_name -> core.v1.Connector
-	118, // 7: core.v1.UpdateConnectorV2Request.connector:type_name -> core.v1.Connector
-	118, // 8: core.v1.UpdateConnectorV2Response.connector:type_name -> core.v1.Connector
-	118, // 9: core.v1.GetConnectorResponse.Connector:type_name -> core.v1.Connector
-	121, // 10: core.v1.ListConnectorInstancesResponse.instances:type_name -> core.v1.Instance
-	119, // 11: core.v1.ListConnectorInstancesResponse.list_metadata:type_name -> core.v1.ListMetadata
-	122, // 12: core.v1.CreateConnectorInstanceShutdownRequestResponse.instance_remote_shutdown:type_name -> core.v1.InstanceRemoteShutdown
-	123, // 13: core.v1.CreateConnectorListenerResponse.connector_listener:type_name -> core.v1.ConnectorListener
-	123, // 14: core.v1.GetConnectorListenerResponse.connector_listener:type_name -> core.v1.ConnectorListener
-	117, // 15: core.v1.ListConnectorListenersRequest.filter:type_name -> core.v1.Filter
-	123, // 16: core.v1.ListConnectorListenersResponse.connector_listeners:type_name -> core.v1.ConnectorListener
-	119, // 17: core.v1.ListConnectorListenersResponse.list_metadata:type_name -> core.v1.ListMetadata
-	124, // 18: core.v1.ListConnectorListenerRulesResponse.rules:type_name -> core.v1.ConnectorListenerRule
-	119, // 19: core.v1.ListConnectorListenerRulesResponse.list_metadata:type_name -> core.v1.ListMetadata
-	123, // 20: core.v1.UpdateConnectorListenerResponse.connector_listener:type_name -> core.v1.ConnectorListener
-	124, // 21: core.v1.CreateConnectorListenerRuleResponse.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
-	124, // 22: core.v1.GetConnectorListenerRuleResponse.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
-	124, // 23: core.v1.UpdateConnectorListenerRuleResponse.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
-	120, // 24: core.v1.CreateConnectorListenerLinkResponse.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
-	120, // 25: core.v1.GetConnectorListenerLinkResponse.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
-	120, // 26: core.v1.UpdateConnectorListenerLinkResponse.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
-	125, // 27: core.v1.CreateConnectorHostnameResponse.connector_hostname:type_name -> core.v1.ConnectorHostname
-	125, // 28: core.v1.GetConnectorHostnameResponse.connector_hostname:type_name -> core.v1.ConnectorHostname
-	125, // 29: core.v1.UpdateConnectorHostnameResponse.connector_hostname:type_name -> core.v1.ConnectorHostname
-	126, // 30: core.v1.CreateConnectorConfigurationRequest.resources_health_checks_frequency:type_name -> google.protobuf.Duration
-	127, // 31: core.v1.CreateConnectorConfigurationResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
-	127, // 32: core.v1.GetConnectorConfigurationResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
-	127, // 33: core.v1.GetConnectorConfigurationByConnectorIdResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
-	126, // 34: core.v1.UpdateConnectorConfigurationRequest.resources_health_checks_frequency:type_name -> google.protobuf.Duration
-	127, // 35: core.v1.UpdateConnectorConfigurationResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
-	128, // 36: core.v1.ConnectorSatelliteLink.created_at:type_name -> google.protobuf.Timestamp
-	128, // 37: core.v1.ConnectorSatelliteLink.updated_at:type_name -> google.protobuf.Timestamp
-	68,  // 38: core.v1.CreateConnectorSatelliteLinkResponse.connector_satellite_link:type_name -> core.v1.ConnectorSatelliteLink
-	68,  // 39: core.v1.GetConnectorSatelliteLinkResponse.connector_satellite_link:type_name -> core.v1.ConnectorSatelliteLink
-	68,  // 40: core.v1.ListConnectorSatelliteLinksResponse.connector_satellite_links:type_name -> core.v1.ConnectorSatelliteLink
-	119, // 41: core.v1.ListConnectorSatelliteLinksResponse.list_metadata:type_name -> core.v1.ListMetadata
-	129, // 42: core.v1.CreateConnectorAiProviderRequest.config:type_name -> core.v1.ConnectorAiProviderConfig
-	130, // 43: core.v1.CreateConnectorAiProviderResponse.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
-	130, // 44: core.v1.GetConnectorAiProviderResponse.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
-	129, // 45: core.v1.UpdateConnectorAiProviderRequest.config:type_name -> core.v1.ConnectorAiProviderConfig
-	130, // 46: core.v1.UpdateConnectorAiProviderResponse.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
-	131, // 47: core.v1.CreateConnectorTokenEncryptionKeyResponse.connector_token_encryption_key:type_name -> core.v1.ConnectorTokenEncryptionKey
-	131, // 48: core.v1.GetConnectorTokenEncryptionKeyResponse.connector_token_encryption_key:type_name -> core.v1.ConnectorTokenEncryptionKey
-	128, // 49: core.v1.CreateFederationTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 50: core.v1.GetConnectorVpnResponse.connector_vpn:type_name -> core.v1.ConnectorVpn
-	133, // 51: core.v1.UpdateConnectorVpnRequest.allowed_regions:type_name -> core.v1.ConnectorVpnAllowedRegions
-	132, // 52: core.v1.UpdateConnectorVpnResponse.connector_vpn:type_name -> core.v1.ConnectorVpn
-	134, // 53: core.v1.ListConnectorVpnRegionsResponse.regions:type_name -> core.v1.ConnectorVpnRegion
-	123, // 54: core.v1.UpdateConnectorListenerV2Request.connector_listener:type_name -> core.v1.ConnectorListener
-	123, // 55: core.v1.UpdateConnectorListenerV2Response.connector_listener:type_name -> core.v1.ConnectorListener
-	124, // 56: core.v1.UpdateConnectorListenerRuleV2Request.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
-	124, // 57: core.v1.UpdateConnectorListenerRuleV2Response.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
-	120, // 58: core.v1.UpdateConnectorListenerLinkV2Request.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
-	120, // 59: core.v1.UpdateConnectorListenerLinkV2Response.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
-	125, // 60: core.v1.UpdateConnectorHostnameV2Request.connector_hostname:type_name -> core.v1.ConnectorHostname
-	125, // 61: core.v1.UpdateConnectorHostnameV2Response.connector_hostname:type_name -> core.v1.ConnectorHostname
-	127, // 62: core.v1.UpdateConnectorConfigurationV2Request.connector_configuration:type_name -> core.v1.ConnectorConfiguration
-	127, // 63: core.v1.UpdateConnectorConfigurationV2Response.connector_configuration:type_name -> core.v1.ConnectorConfiguration
-	130, // 64: core.v1.UpdateConnectorAiProviderV2Request.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
-	130, // 65: core.v1.UpdateConnectorAiProviderV2Response.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
+	119, // 0: core.v1.ListConnectorsRequest.filter:type_name -> core.v1.Filter
+	120, // 1: core.v1.ListConnectorsResponse.connectors:type_name -> core.v1.Connector
+	121, // 2: core.v1.ListConnectorsResponse.list_metadata:type_name -> core.v1.ListMetadata
+	122, // 3: core.v1.ListConnectorListenerLinksResponse.links:type_name -> core.v1.ConnectorListenerLink
+	121, // 4: core.v1.ListConnectorListenerLinksResponse.list_metadata:type_name -> core.v1.ListMetadata
+	120, // 5: core.v1.CreateConnectorResponse.connector:type_name -> core.v1.Connector
+	120, // 6: core.v1.UpdateConnectorResponse.connector:type_name -> core.v1.Connector
+	120, // 7: core.v1.UpdateConnectorV2Request.connector:type_name -> core.v1.Connector
+	120, // 8: core.v1.UpdateConnectorV2Response.connector:type_name -> core.v1.Connector
+	120, // 9: core.v1.GetConnectorResponse.Connector:type_name -> core.v1.Connector
+	123, // 10: core.v1.ListConnectorInstancesResponse.instances:type_name -> core.v1.Instance
+	121, // 11: core.v1.ListConnectorInstancesResponse.list_metadata:type_name -> core.v1.ListMetadata
+	124, // 12: core.v1.CreateConnectorInstanceShutdownRequestResponse.instance_remote_shutdown:type_name -> core.v1.InstanceRemoteShutdown
+	125, // 13: core.v1.CreateConnectorListenerResponse.connector_listener:type_name -> core.v1.ConnectorListener
+	125, // 14: core.v1.GetConnectorListenerResponse.connector_listener:type_name -> core.v1.ConnectorListener
+	119, // 15: core.v1.ListConnectorListenersRequest.filter:type_name -> core.v1.Filter
+	125, // 16: core.v1.ListConnectorListenersResponse.connector_listeners:type_name -> core.v1.ConnectorListener
+	121, // 17: core.v1.ListConnectorListenersResponse.list_metadata:type_name -> core.v1.ListMetadata
+	126, // 18: core.v1.ListConnectorListenerRulesResponse.rules:type_name -> core.v1.ConnectorListenerRule
+	121, // 19: core.v1.ListConnectorListenerRulesResponse.list_metadata:type_name -> core.v1.ListMetadata
+	125, // 20: core.v1.UpdateConnectorListenerResponse.connector_listener:type_name -> core.v1.ConnectorListener
+	126, // 21: core.v1.CreateConnectorListenerRuleResponse.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
+	126, // 22: core.v1.GetConnectorListenerRuleResponse.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
+	126, // 23: core.v1.UpdateConnectorListenerRuleResponse.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
+	122, // 24: core.v1.CreateConnectorListenerLinkResponse.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
+	122, // 25: core.v1.GetConnectorListenerLinkResponse.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
+	122, // 26: core.v1.UpdateConnectorListenerLinkResponse.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
+	127, // 27: core.v1.CreateConnectorHostnameResponse.connector_hostname:type_name -> core.v1.ConnectorHostname
+	127, // 28: core.v1.GetConnectorHostnameResponse.connector_hostname:type_name -> core.v1.ConnectorHostname
+	127, // 29: core.v1.UpdateConnectorHostnameResponse.connector_hostname:type_name -> core.v1.ConnectorHostname
+	128, // 30: core.v1.CreateConnectorConfigurationRequest.resources_health_checks_frequency:type_name -> google.protobuf.Duration
+	129, // 31: core.v1.CreateConnectorConfigurationResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
+	129, // 32: core.v1.GetConnectorConfigurationResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
+	129, // 33: core.v1.GetConnectorConfigurationByConnectorIdResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
+	128, // 34: core.v1.UpdateConnectorConfigurationRequest.resources_health_checks_frequency:type_name -> google.protobuf.Duration
+	129, // 35: core.v1.UpdateConnectorConfigurationResponse.connector_configuration:type_name -> core.v1.ConnectorConfiguration
+	130, // 36: core.v1.ConnectorSatelliteLink.created_at:type_name -> google.protobuf.Timestamp
+	130, // 37: core.v1.ConnectorSatelliteLink.updated_at:type_name -> google.protobuf.Timestamp
+	70,  // 38: core.v1.CreateConnectorSatelliteLinkResponse.connector_satellite_link:type_name -> core.v1.ConnectorSatelliteLink
+	70,  // 39: core.v1.GetConnectorSatelliteLinkResponse.connector_satellite_link:type_name -> core.v1.ConnectorSatelliteLink
+	70,  // 40: core.v1.ListConnectorSatelliteLinksResponse.connector_satellite_links:type_name -> core.v1.ConnectorSatelliteLink
+	121, // 41: core.v1.ListConnectorSatelliteLinksResponse.list_metadata:type_name -> core.v1.ListMetadata
+	131, // 42: core.v1.CreateConnectorAiProviderRequest.config:type_name -> core.v1.ConnectorAiProviderConfig
+	132, // 43: core.v1.CreateConnectorAiProviderResponse.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
+	132, // 44: core.v1.GetConnectorAiProviderResponse.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
+	131, // 45: core.v1.UpdateConnectorAiProviderRequest.config:type_name -> core.v1.ConnectorAiProviderConfig
+	132, // 46: core.v1.UpdateConnectorAiProviderResponse.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
+	133, // 47: core.v1.CreateConnectorTokenEncryptionKeyResponse.connector_token_encryption_key:type_name -> core.v1.ConnectorTokenEncryptionKey
+	133, // 48: core.v1.GetConnectorTokenEncryptionKeyResponse.connector_token_encryption_key:type_name -> core.v1.ConnectorTokenEncryptionKey
+	130, // 49: core.v1.CreateFederationTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	134, // 50: core.v1.GetConnectorVpnResponse.connector_vpn:type_name -> core.v1.ConnectorVpn
+	135, // 51: core.v1.UpdateConnectorVpnRequest.allowed_regions:type_name -> core.v1.ConnectorVpnAllowedRegions
+	134, // 52: core.v1.UpdateConnectorVpnResponse.connector_vpn:type_name -> core.v1.ConnectorVpn
+	136, // 53: core.v1.ListConnectorVpnRegionsResponse.regions:type_name -> core.v1.ConnectorVpnRegion
+	125, // 54: core.v1.UpdateConnectorListenerV2Request.connector_listener:type_name -> core.v1.ConnectorListener
+	125, // 55: core.v1.UpdateConnectorListenerV2Response.connector_listener:type_name -> core.v1.ConnectorListener
+	126, // 56: core.v1.UpdateConnectorListenerRuleV2Request.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
+	126, // 57: core.v1.UpdateConnectorListenerRuleV2Response.connector_listener_rule:type_name -> core.v1.ConnectorListenerRule
+	122, // 58: core.v1.UpdateConnectorListenerLinkV2Request.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
+	122, // 59: core.v1.UpdateConnectorListenerLinkV2Response.connector_listener_link:type_name -> core.v1.ConnectorListenerLink
+	127, // 60: core.v1.UpdateConnectorHostnameV2Request.connector_hostname:type_name -> core.v1.ConnectorHostname
+	127, // 61: core.v1.UpdateConnectorHostnameV2Response.connector_hostname:type_name -> core.v1.ConnectorHostname
+	129, // 62: core.v1.UpdateConnectorConfigurationV2Request.connector_configuration:type_name -> core.v1.ConnectorConfiguration
+	129, // 63: core.v1.UpdateConnectorConfigurationV2Response.connector_configuration:type_name -> core.v1.ConnectorConfiguration
+	132, // 64: core.v1.UpdateConnectorAiProviderV2Request.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
+	132, // 65: core.v1.UpdateConnectorAiProviderV2Response.connector_ai_provider:type_name -> core.v1.ConnectorAiProvider
 	0,   // 66: core.v1.ConnectorService.ListConnectors:input_type -> core.v1.ListConnectorsRequest
 	10,  // 67: core.v1.ConnectorService.GetConnector:input_type -> core.v1.GetConnectorRequest
 	12,  // 68: core.v1.ConnectorService.GetConnectorApiKey:input_type -> core.v1.GetConnectorApiKeyRequest
@@ -6793,98 +6880,100 @@ var file_core_v1_connectors_proto_depIdxs = []int32{
 	46,  // 89: core.v1.ConnectorService.DeleteConnectorListenerLink:input_type -> core.v1.DeleteConnectorListenerLinkRequest
 	48,  // 90: core.v1.ConnectorService.CreateConnectorHostname:input_type -> core.v1.CreateConnectorHostnameRequest
 	50,  // 91: core.v1.ConnectorService.GetConnectorHostname:input_type -> core.v1.GetConnectorHostnameRequest
-	52,  // 92: core.v1.ConnectorService.GetConnectorTLSCertificate:input_type -> core.v1.GetConnectorTLSCertificateRequest
-	54,  // 93: core.v1.ConnectorService.UpdateConnectorHostname:input_type -> core.v1.UpdateConnectorHostnameRequest
-	56,  // 94: core.v1.ConnectorService.DeleteConnectorHostname:input_type -> core.v1.DeleteConnectorHostnameRequest
-	58,  // 95: core.v1.ConnectorService.CreateConnectorConfiguration:input_type -> core.v1.CreateConnectorConfigurationRequest
-	60,  // 96: core.v1.ConnectorService.GetConnectorConfiguration:input_type -> core.v1.GetConnectorConfigurationRequest
-	62,  // 97: core.v1.ConnectorService.GetConnectorConfigurationByConnectorId:input_type -> core.v1.GetConnectorConfigurationByConnectorIdRequest
-	64,  // 98: core.v1.ConnectorService.UpdateConnectorConfiguration:input_type -> core.v1.UpdateConnectorConfigurationRequest
-	66,  // 99: core.v1.ConnectorService.DeleteConnectorConfiguration:input_type -> core.v1.DeleteConnectorConfigurationRequest
-	69,  // 100: core.v1.ConnectorService.CreateConnectorSatelliteLink:input_type -> core.v1.CreateConnectorSatelliteLinkRequest
-	77,  // 101: core.v1.ConnectorService.CreateConnectorCloudformationTemplate:input_type -> core.v1.CreateConnectorCloudformationTemplateRequest
-	79,  // 102: core.v1.ConnectorService.CreateConnectorHelmValues:input_type -> core.v1.CreateConnectorHelmValuesRequest
-	71,  // 103: core.v1.ConnectorService.GetConnectorSatelliteLink:input_type -> core.v1.GetConnectorSatelliteLinkRequest
-	73,  // 104: core.v1.ConnectorService.ListConnectorSatelliteLinks:input_type -> core.v1.ListConnectorSatelliteLinksRequest
-	75,  // 105: core.v1.ConnectorService.DeleteConnectorSatelliteLink:input_type -> core.v1.DeleteConnectorSatelliteLinkRequest
-	81,  // 106: core.v1.ConnectorService.GetConnectorSSHHostKey:input_type -> core.v1.GetConnectorSSHHostKeyRequest
-	83,  // 107: core.v1.ConnectorService.CreateConnectorAiProvider:input_type -> core.v1.CreateConnectorAiProviderRequest
-	85,  // 108: core.v1.ConnectorService.GetConnectorAiProvider:input_type -> core.v1.GetConnectorAiProviderRequest
-	87,  // 109: core.v1.ConnectorService.UpdateConnectorAiProvider:input_type -> core.v1.UpdateConnectorAiProviderRequest
-	89,  // 110: core.v1.ConnectorService.DeleteConnectorAiProvider:input_type -> core.v1.DeleteConnectorAiProviderRequest
-	91,  // 111: core.v1.ConnectorService.CreateConnectorTokenEncryptionKey:input_type -> core.v1.CreateConnectorTokenEncryptionKeyRequest
-	93,  // 112: core.v1.ConnectorService.GetConnectorTokenEncryptionKey:input_type -> core.v1.GetConnectorTokenEncryptionKeyRequest
-	95,  // 113: core.v1.ConnectorService.DeleteConnectorTokenEncryptionKey:input_type -> core.v1.DeleteConnectorTokenEncryptionKeyRequest
-	99,  // 114: core.v1.ConnectorService.GetConnectorVpn:input_type -> core.v1.GetConnectorVpnRequest
-	101, // 115: core.v1.ConnectorService.UpdateConnectorVpn:input_type -> core.v1.UpdateConnectorVpnRequest
-	103, // 116: core.v1.ConnectorService.ListConnectorVpnRegions:input_type -> core.v1.ListConnectorVpnRegionsRequest
-	97,  // 117: core.v1.ConnectorService.CreateFederationToken:input_type -> core.v1.CreateFederationTokenRequest
-	105, // 118: core.v1.ConnectorService.UpdateConnectorListenerV2:input_type -> core.v1.UpdateConnectorListenerV2Request
-	107, // 119: core.v1.ConnectorService.UpdateConnectorListenerRuleV2:input_type -> core.v1.UpdateConnectorListenerRuleV2Request
-	109, // 120: core.v1.ConnectorService.UpdateConnectorListenerLinkV2:input_type -> core.v1.UpdateConnectorListenerLinkV2Request
-	111, // 121: core.v1.ConnectorService.UpdateConnectorHostnameV2:input_type -> core.v1.UpdateConnectorHostnameV2Request
-	113, // 122: core.v1.ConnectorService.UpdateConnectorConfigurationV2:input_type -> core.v1.UpdateConnectorConfigurationV2Request
-	115, // 123: core.v1.ConnectorService.UpdateConnectorAiProviderV2:input_type -> core.v1.UpdateConnectorAiProviderV2Request
-	1,   // 124: core.v1.ConnectorService.ListConnectors:output_type -> core.v1.ListConnectorsResponse
-	11,  // 125: core.v1.ConnectorService.GetConnector:output_type -> core.v1.GetConnectorResponse
-	13,  // 126: core.v1.ConnectorService.GetConnectorApiKey:output_type -> core.v1.GetConnectorApiKeyResponse
-	15,  // 127: core.v1.ConnectorService.ListConnectorInstances:output_type -> core.v1.ListConnectorInstancesResponse
-	17,  // 128: core.v1.ConnectorService.CreateConnectorInstanceShutdownRequest:output_type -> core.v1.CreateConnectorInstanceShutdownRequestResponse
-	5,   // 129: core.v1.ConnectorService.CreateConnector:output_type -> core.v1.CreateConnectorResponse
-	7,   // 130: core.v1.ConnectorService.UpdateConnector:output_type -> core.v1.UpdateConnectorResponse
-	9,   // 131: core.v1.ConnectorService.UpdateConnectorV2:output_type -> core.v1.UpdateConnectorV2Response
-	19,  // 132: core.v1.ConnectorService.DeleteConnector:output_type -> core.v1.DeleteConnectorResponse
-	21,  // 133: core.v1.ConnectorService.CreateConnectorListener:output_type -> core.v1.CreateConnectorListenerResponse
-	23,  // 134: core.v1.ConnectorService.GetConnectorListener:output_type -> core.v1.GetConnectorListenerResponse
-	25,  // 135: core.v1.ConnectorService.ListConnectorListeners:output_type -> core.v1.ListConnectorListenersResponse
-	29,  // 136: core.v1.ConnectorService.UpdateConnectorListener:output_type -> core.v1.UpdateConnectorListenerResponse
-	31,  // 137: core.v1.ConnectorService.DeleteConnectorListener:output_type -> core.v1.DeleteConnectorListenerResponse
-	33,  // 138: core.v1.ConnectorService.CreateConnectorListenerRule:output_type -> core.v1.CreateConnectorListenerRuleResponse
-	35,  // 139: core.v1.ConnectorService.GetConnectorListenerRule:output_type -> core.v1.GetConnectorListenerRuleResponse
-	27,  // 140: core.v1.ConnectorService.ListConnectorListenerRules:output_type -> core.v1.ListConnectorListenerRulesResponse
-	37,  // 141: core.v1.ConnectorService.UpdateConnectorListenerRule:output_type -> core.v1.UpdateConnectorListenerRuleResponse
-	39,  // 142: core.v1.ConnectorService.DeleteConnectorListenerRule:output_type -> core.v1.DeleteConnectorListenerRuleResponse
-	41,  // 143: core.v1.ConnectorService.CreateConnectorListenerLink:output_type -> core.v1.CreateConnectorListenerLinkResponse
-	43,  // 144: core.v1.ConnectorService.GetConnectorListenerLink:output_type -> core.v1.GetConnectorListenerLinkResponse
-	3,   // 145: core.v1.ConnectorService.ListConnectorListenerLinks:output_type -> core.v1.ListConnectorListenerLinksResponse
-	45,  // 146: core.v1.ConnectorService.UpdateConnectorListenerLink:output_type -> core.v1.UpdateConnectorListenerLinkResponse
-	47,  // 147: core.v1.ConnectorService.DeleteConnectorListenerLink:output_type -> core.v1.DeleteConnectorListenerLinkResponse
-	49,  // 148: core.v1.ConnectorService.CreateConnectorHostname:output_type -> core.v1.CreateConnectorHostnameResponse
-	51,  // 149: core.v1.ConnectorService.GetConnectorHostname:output_type -> core.v1.GetConnectorHostnameResponse
-	53,  // 150: core.v1.ConnectorService.GetConnectorTLSCertificate:output_type -> core.v1.GetConnectorTLSCertificateResponse
-	55,  // 151: core.v1.ConnectorService.UpdateConnectorHostname:output_type -> core.v1.UpdateConnectorHostnameResponse
-	57,  // 152: core.v1.ConnectorService.DeleteConnectorHostname:output_type -> core.v1.DeleteConnectorHostnameResponse
-	59,  // 153: core.v1.ConnectorService.CreateConnectorConfiguration:output_type -> core.v1.CreateConnectorConfigurationResponse
-	61,  // 154: core.v1.ConnectorService.GetConnectorConfiguration:output_type -> core.v1.GetConnectorConfigurationResponse
-	63,  // 155: core.v1.ConnectorService.GetConnectorConfigurationByConnectorId:output_type -> core.v1.GetConnectorConfigurationByConnectorIdResponse
-	65,  // 156: core.v1.ConnectorService.UpdateConnectorConfiguration:output_type -> core.v1.UpdateConnectorConfigurationResponse
-	67,  // 157: core.v1.ConnectorService.DeleteConnectorConfiguration:output_type -> core.v1.DeleteConnectorConfigurationResponse
-	70,  // 158: core.v1.ConnectorService.CreateConnectorSatelliteLink:output_type -> core.v1.CreateConnectorSatelliteLinkResponse
-	78,  // 159: core.v1.ConnectorService.CreateConnectorCloudformationTemplate:output_type -> core.v1.CreateConnectorCloudformationTemplateResponse
-	80,  // 160: core.v1.ConnectorService.CreateConnectorHelmValues:output_type -> core.v1.CreateConnectorHelmValuesResponse
-	72,  // 161: core.v1.ConnectorService.GetConnectorSatelliteLink:output_type -> core.v1.GetConnectorSatelliteLinkResponse
-	74,  // 162: core.v1.ConnectorService.ListConnectorSatelliteLinks:output_type -> core.v1.ListConnectorSatelliteLinksResponse
-	76,  // 163: core.v1.ConnectorService.DeleteConnectorSatelliteLink:output_type -> core.v1.DeleteConnectorSatelliteLinkResponse
-	82,  // 164: core.v1.ConnectorService.GetConnectorSSHHostKey:output_type -> core.v1.GetConnectorSSHHostKeyResponse
-	84,  // 165: core.v1.ConnectorService.CreateConnectorAiProvider:output_type -> core.v1.CreateConnectorAiProviderResponse
-	86,  // 166: core.v1.ConnectorService.GetConnectorAiProvider:output_type -> core.v1.GetConnectorAiProviderResponse
-	88,  // 167: core.v1.ConnectorService.UpdateConnectorAiProvider:output_type -> core.v1.UpdateConnectorAiProviderResponse
-	90,  // 168: core.v1.ConnectorService.DeleteConnectorAiProvider:output_type -> core.v1.DeleteConnectorAiProviderResponse
-	92,  // 169: core.v1.ConnectorService.CreateConnectorTokenEncryptionKey:output_type -> core.v1.CreateConnectorTokenEncryptionKeyResponse
-	94,  // 170: core.v1.ConnectorService.GetConnectorTokenEncryptionKey:output_type -> core.v1.GetConnectorTokenEncryptionKeyResponse
-	96,  // 171: core.v1.ConnectorService.DeleteConnectorTokenEncryptionKey:output_type -> core.v1.DeleteConnectorTokenEncryptionKeyResponse
-	100, // 172: core.v1.ConnectorService.GetConnectorVpn:output_type -> core.v1.GetConnectorVpnResponse
-	102, // 173: core.v1.ConnectorService.UpdateConnectorVpn:output_type -> core.v1.UpdateConnectorVpnResponse
-	104, // 174: core.v1.ConnectorService.ListConnectorVpnRegions:output_type -> core.v1.ListConnectorVpnRegionsResponse
-	98,  // 175: core.v1.ConnectorService.CreateFederationToken:output_type -> core.v1.CreateFederationTokenResponse
-	106, // 176: core.v1.ConnectorService.UpdateConnectorListenerV2:output_type -> core.v1.UpdateConnectorListenerV2Response
-	108, // 177: core.v1.ConnectorService.UpdateConnectorListenerRuleV2:output_type -> core.v1.UpdateConnectorListenerRuleV2Response
-	110, // 178: core.v1.ConnectorService.UpdateConnectorListenerLinkV2:output_type -> core.v1.UpdateConnectorListenerLinkV2Response
-	112, // 179: core.v1.ConnectorService.UpdateConnectorHostnameV2:output_type -> core.v1.UpdateConnectorHostnameV2Response
-	114, // 180: core.v1.ConnectorService.UpdateConnectorConfigurationV2:output_type -> core.v1.UpdateConnectorConfigurationV2Response
-	116, // 181: core.v1.ConnectorService.UpdateConnectorAiProviderV2:output_type -> core.v1.UpdateConnectorAiProviderV2Response
-	124, // [124:182] is the sub-list for method output_type
-	66,  // [66:124] is the sub-list for method input_type
+	52,  // 92: core.v1.ConnectorService.GetConnectorHostnameSuffix:input_type -> core.v1.GetConnectorHostnameSuffixRequest
+	54,  // 93: core.v1.ConnectorService.GetConnectorTLSCertificate:input_type -> core.v1.GetConnectorTLSCertificateRequest
+	56,  // 94: core.v1.ConnectorService.UpdateConnectorHostname:input_type -> core.v1.UpdateConnectorHostnameRequest
+	58,  // 95: core.v1.ConnectorService.DeleteConnectorHostname:input_type -> core.v1.DeleteConnectorHostnameRequest
+	60,  // 96: core.v1.ConnectorService.CreateConnectorConfiguration:input_type -> core.v1.CreateConnectorConfigurationRequest
+	62,  // 97: core.v1.ConnectorService.GetConnectorConfiguration:input_type -> core.v1.GetConnectorConfigurationRequest
+	64,  // 98: core.v1.ConnectorService.GetConnectorConfigurationByConnectorId:input_type -> core.v1.GetConnectorConfigurationByConnectorIdRequest
+	66,  // 99: core.v1.ConnectorService.UpdateConnectorConfiguration:input_type -> core.v1.UpdateConnectorConfigurationRequest
+	68,  // 100: core.v1.ConnectorService.DeleteConnectorConfiguration:input_type -> core.v1.DeleteConnectorConfigurationRequest
+	71,  // 101: core.v1.ConnectorService.CreateConnectorSatelliteLink:input_type -> core.v1.CreateConnectorSatelliteLinkRequest
+	79,  // 102: core.v1.ConnectorService.CreateConnectorCloudformationTemplate:input_type -> core.v1.CreateConnectorCloudformationTemplateRequest
+	81,  // 103: core.v1.ConnectorService.CreateConnectorHelmValues:input_type -> core.v1.CreateConnectorHelmValuesRequest
+	73,  // 104: core.v1.ConnectorService.GetConnectorSatelliteLink:input_type -> core.v1.GetConnectorSatelliteLinkRequest
+	75,  // 105: core.v1.ConnectorService.ListConnectorSatelliteLinks:input_type -> core.v1.ListConnectorSatelliteLinksRequest
+	77,  // 106: core.v1.ConnectorService.DeleteConnectorSatelliteLink:input_type -> core.v1.DeleteConnectorSatelliteLinkRequest
+	83,  // 107: core.v1.ConnectorService.GetConnectorSSHHostKey:input_type -> core.v1.GetConnectorSSHHostKeyRequest
+	85,  // 108: core.v1.ConnectorService.CreateConnectorAiProvider:input_type -> core.v1.CreateConnectorAiProviderRequest
+	87,  // 109: core.v1.ConnectorService.GetConnectorAiProvider:input_type -> core.v1.GetConnectorAiProviderRequest
+	89,  // 110: core.v1.ConnectorService.UpdateConnectorAiProvider:input_type -> core.v1.UpdateConnectorAiProviderRequest
+	91,  // 111: core.v1.ConnectorService.DeleteConnectorAiProvider:input_type -> core.v1.DeleteConnectorAiProviderRequest
+	93,  // 112: core.v1.ConnectorService.CreateConnectorTokenEncryptionKey:input_type -> core.v1.CreateConnectorTokenEncryptionKeyRequest
+	95,  // 113: core.v1.ConnectorService.GetConnectorTokenEncryptionKey:input_type -> core.v1.GetConnectorTokenEncryptionKeyRequest
+	97,  // 114: core.v1.ConnectorService.DeleteConnectorTokenEncryptionKey:input_type -> core.v1.DeleteConnectorTokenEncryptionKeyRequest
+	101, // 115: core.v1.ConnectorService.GetConnectorVpn:input_type -> core.v1.GetConnectorVpnRequest
+	103, // 116: core.v1.ConnectorService.UpdateConnectorVpn:input_type -> core.v1.UpdateConnectorVpnRequest
+	105, // 117: core.v1.ConnectorService.ListConnectorVpnRegions:input_type -> core.v1.ListConnectorVpnRegionsRequest
+	99,  // 118: core.v1.ConnectorService.CreateFederationToken:input_type -> core.v1.CreateFederationTokenRequest
+	107, // 119: core.v1.ConnectorService.UpdateConnectorListenerV2:input_type -> core.v1.UpdateConnectorListenerV2Request
+	109, // 120: core.v1.ConnectorService.UpdateConnectorListenerRuleV2:input_type -> core.v1.UpdateConnectorListenerRuleV2Request
+	111, // 121: core.v1.ConnectorService.UpdateConnectorListenerLinkV2:input_type -> core.v1.UpdateConnectorListenerLinkV2Request
+	113, // 122: core.v1.ConnectorService.UpdateConnectorHostnameV2:input_type -> core.v1.UpdateConnectorHostnameV2Request
+	115, // 123: core.v1.ConnectorService.UpdateConnectorConfigurationV2:input_type -> core.v1.UpdateConnectorConfigurationV2Request
+	117, // 124: core.v1.ConnectorService.UpdateConnectorAiProviderV2:input_type -> core.v1.UpdateConnectorAiProviderV2Request
+	1,   // 125: core.v1.ConnectorService.ListConnectors:output_type -> core.v1.ListConnectorsResponse
+	11,  // 126: core.v1.ConnectorService.GetConnector:output_type -> core.v1.GetConnectorResponse
+	13,  // 127: core.v1.ConnectorService.GetConnectorApiKey:output_type -> core.v1.GetConnectorApiKeyResponse
+	15,  // 128: core.v1.ConnectorService.ListConnectorInstances:output_type -> core.v1.ListConnectorInstancesResponse
+	17,  // 129: core.v1.ConnectorService.CreateConnectorInstanceShutdownRequest:output_type -> core.v1.CreateConnectorInstanceShutdownRequestResponse
+	5,   // 130: core.v1.ConnectorService.CreateConnector:output_type -> core.v1.CreateConnectorResponse
+	7,   // 131: core.v1.ConnectorService.UpdateConnector:output_type -> core.v1.UpdateConnectorResponse
+	9,   // 132: core.v1.ConnectorService.UpdateConnectorV2:output_type -> core.v1.UpdateConnectorV2Response
+	19,  // 133: core.v1.ConnectorService.DeleteConnector:output_type -> core.v1.DeleteConnectorResponse
+	21,  // 134: core.v1.ConnectorService.CreateConnectorListener:output_type -> core.v1.CreateConnectorListenerResponse
+	23,  // 135: core.v1.ConnectorService.GetConnectorListener:output_type -> core.v1.GetConnectorListenerResponse
+	25,  // 136: core.v1.ConnectorService.ListConnectorListeners:output_type -> core.v1.ListConnectorListenersResponse
+	29,  // 137: core.v1.ConnectorService.UpdateConnectorListener:output_type -> core.v1.UpdateConnectorListenerResponse
+	31,  // 138: core.v1.ConnectorService.DeleteConnectorListener:output_type -> core.v1.DeleteConnectorListenerResponse
+	33,  // 139: core.v1.ConnectorService.CreateConnectorListenerRule:output_type -> core.v1.CreateConnectorListenerRuleResponse
+	35,  // 140: core.v1.ConnectorService.GetConnectorListenerRule:output_type -> core.v1.GetConnectorListenerRuleResponse
+	27,  // 141: core.v1.ConnectorService.ListConnectorListenerRules:output_type -> core.v1.ListConnectorListenerRulesResponse
+	37,  // 142: core.v1.ConnectorService.UpdateConnectorListenerRule:output_type -> core.v1.UpdateConnectorListenerRuleResponse
+	39,  // 143: core.v1.ConnectorService.DeleteConnectorListenerRule:output_type -> core.v1.DeleteConnectorListenerRuleResponse
+	41,  // 144: core.v1.ConnectorService.CreateConnectorListenerLink:output_type -> core.v1.CreateConnectorListenerLinkResponse
+	43,  // 145: core.v1.ConnectorService.GetConnectorListenerLink:output_type -> core.v1.GetConnectorListenerLinkResponse
+	3,   // 146: core.v1.ConnectorService.ListConnectorListenerLinks:output_type -> core.v1.ListConnectorListenerLinksResponse
+	45,  // 147: core.v1.ConnectorService.UpdateConnectorListenerLink:output_type -> core.v1.UpdateConnectorListenerLinkResponse
+	47,  // 148: core.v1.ConnectorService.DeleteConnectorListenerLink:output_type -> core.v1.DeleteConnectorListenerLinkResponse
+	49,  // 149: core.v1.ConnectorService.CreateConnectorHostname:output_type -> core.v1.CreateConnectorHostnameResponse
+	51,  // 150: core.v1.ConnectorService.GetConnectorHostname:output_type -> core.v1.GetConnectorHostnameResponse
+	53,  // 151: core.v1.ConnectorService.GetConnectorHostnameSuffix:output_type -> core.v1.GetConnectorHostnameSuffixResponse
+	55,  // 152: core.v1.ConnectorService.GetConnectorTLSCertificate:output_type -> core.v1.GetConnectorTLSCertificateResponse
+	57,  // 153: core.v1.ConnectorService.UpdateConnectorHostname:output_type -> core.v1.UpdateConnectorHostnameResponse
+	59,  // 154: core.v1.ConnectorService.DeleteConnectorHostname:output_type -> core.v1.DeleteConnectorHostnameResponse
+	61,  // 155: core.v1.ConnectorService.CreateConnectorConfiguration:output_type -> core.v1.CreateConnectorConfigurationResponse
+	63,  // 156: core.v1.ConnectorService.GetConnectorConfiguration:output_type -> core.v1.GetConnectorConfigurationResponse
+	65,  // 157: core.v1.ConnectorService.GetConnectorConfigurationByConnectorId:output_type -> core.v1.GetConnectorConfigurationByConnectorIdResponse
+	67,  // 158: core.v1.ConnectorService.UpdateConnectorConfiguration:output_type -> core.v1.UpdateConnectorConfigurationResponse
+	69,  // 159: core.v1.ConnectorService.DeleteConnectorConfiguration:output_type -> core.v1.DeleteConnectorConfigurationResponse
+	72,  // 160: core.v1.ConnectorService.CreateConnectorSatelliteLink:output_type -> core.v1.CreateConnectorSatelliteLinkResponse
+	80,  // 161: core.v1.ConnectorService.CreateConnectorCloudformationTemplate:output_type -> core.v1.CreateConnectorCloudformationTemplateResponse
+	82,  // 162: core.v1.ConnectorService.CreateConnectorHelmValues:output_type -> core.v1.CreateConnectorHelmValuesResponse
+	74,  // 163: core.v1.ConnectorService.GetConnectorSatelliteLink:output_type -> core.v1.GetConnectorSatelliteLinkResponse
+	76,  // 164: core.v1.ConnectorService.ListConnectorSatelliteLinks:output_type -> core.v1.ListConnectorSatelliteLinksResponse
+	78,  // 165: core.v1.ConnectorService.DeleteConnectorSatelliteLink:output_type -> core.v1.DeleteConnectorSatelliteLinkResponse
+	84,  // 166: core.v1.ConnectorService.GetConnectorSSHHostKey:output_type -> core.v1.GetConnectorSSHHostKeyResponse
+	86,  // 167: core.v1.ConnectorService.CreateConnectorAiProvider:output_type -> core.v1.CreateConnectorAiProviderResponse
+	88,  // 168: core.v1.ConnectorService.GetConnectorAiProvider:output_type -> core.v1.GetConnectorAiProviderResponse
+	90,  // 169: core.v1.ConnectorService.UpdateConnectorAiProvider:output_type -> core.v1.UpdateConnectorAiProviderResponse
+	92,  // 170: core.v1.ConnectorService.DeleteConnectorAiProvider:output_type -> core.v1.DeleteConnectorAiProviderResponse
+	94,  // 171: core.v1.ConnectorService.CreateConnectorTokenEncryptionKey:output_type -> core.v1.CreateConnectorTokenEncryptionKeyResponse
+	96,  // 172: core.v1.ConnectorService.GetConnectorTokenEncryptionKey:output_type -> core.v1.GetConnectorTokenEncryptionKeyResponse
+	98,  // 173: core.v1.ConnectorService.DeleteConnectorTokenEncryptionKey:output_type -> core.v1.DeleteConnectorTokenEncryptionKeyResponse
+	102, // 174: core.v1.ConnectorService.GetConnectorVpn:output_type -> core.v1.GetConnectorVpnResponse
+	104, // 175: core.v1.ConnectorService.UpdateConnectorVpn:output_type -> core.v1.UpdateConnectorVpnResponse
+	106, // 176: core.v1.ConnectorService.ListConnectorVpnRegions:output_type -> core.v1.ListConnectorVpnRegionsResponse
+	100, // 177: core.v1.ConnectorService.CreateFederationToken:output_type -> core.v1.CreateFederationTokenResponse
+	108, // 178: core.v1.ConnectorService.UpdateConnectorListenerV2:output_type -> core.v1.UpdateConnectorListenerV2Response
+	110, // 179: core.v1.ConnectorService.UpdateConnectorListenerRuleV2:output_type -> core.v1.UpdateConnectorListenerRuleV2Response
+	112, // 180: core.v1.ConnectorService.UpdateConnectorListenerLinkV2:output_type -> core.v1.UpdateConnectorListenerLinkV2Response
+	114, // 181: core.v1.ConnectorService.UpdateConnectorHostnameV2:output_type -> core.v1.UpdateConnectorHostnameV2Response
+	116, // 182: core.v1.ConnectorService.UpdateConnectorConfigurationV2:output_type -> core.v1.UpdateConnectorConfigurationV2Response
+	118, // 183: core.v1.ConnectorService.UpdateConnectorAiProviderV2:output_type -> core.v1.UpdateConnectorAiProviderV2Response
+	125, // [125:184] is the sub-list for method output_type
+	66,  // [66:125] is the sub-list for method input_type
 	66,  // [66:66] is the sub-list for extension type_name
 	66,  // [66:66] is the sub-list for extension extendee
 	0,   // [0:66] is the sub-list for field type_name
@@ -6916,32 +7005,32 @@ func file_core_v1_connectors_proto_init() {
 		(*GetConnectorHostnameRequest_ConnectorId)(nil),
 		(*GetConnectorHostnameRequest_HostnameId)(nil),
 	}
-	file_core_v1_connectors_proto_msgTypes[52].OneofWrappers = []any{
+	file_core_v1_connectors_proto_msgTypes[54].OneofWrappers = []any{
 		(*GetConnectorTLSCertificateRequest_Id)(nil),
 		(*GetConnectorTLSCertificateRequest_ConnectorId)(nil),
 	}
-	file_core_v1_connectors_proto_msgTypes[54].OneofWrappers = []any{}
-	file_core_v1_connectors_proto_msgTypes[58].OneofWrappers = []any{}
-	file_core_v1_connectors_proto_msgTypes[64].OneofWrappers = []any{}
-	file_core_v1_connectors_proto_msgTypes[73].OneofWrappers = []any{}
-	file_core_v1_connectors_proto_msgTypes[85].OneofWrappers = []any{
+	file_core_v1_connectors_proto_msgTypes[56].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[60].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[66].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[75].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[87].OneofWrappers = []any{
 		(*GetConnectorAiProviderRequest_ProviderId)(nil),
 		(*GetConnectorAiProviderRequest_ConnectorId)(nil),
 	}
-	file_core_v1_connectors_proto_msgTypes[93].OneofWrappers = []any{
+	file_core_v1_connectors_proto_msgTypes[95].OneofWrappers = []any{
 		(*GetConnectorTokenEncryptionKeyRequest_ConnectorId)(nil),
 		(*GetConnectorTokenEncryptionKeyRequest_Id)(nil),
 	}
-	file_core_v1_connectors_proto_msgTypes[98].OneofWrappers = []any{}
-	file_core_v1_connectors_proto_msgTypes[101].OneofWrappers = []any{}
-	file_core_v1_connectors_proto_msgTypes[111].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[100].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[103].OneofWrappers = []any{}
+	file_core_v1_connectors_proto_msgTypes[113].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_v1_connectors_proto_rawDesc), len(file_core_v1_connectors_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   117,
+			NumMessages:   119,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -23,7 +23,7 @@ const (
 )
 
 // PermissionTargetType is the kind of object a request field names: a Space,
-// resource or connector, or an object under one. Permissions see it as input.targets[].type, in lower snake case
+// resource or connector, an object under one, or a policy. Permissions see it as input.targets[].type, in lower snake case
 // without the prefix, e.g. "connector_listener".
 type PermissionTargetType int32
 
@@ -54,6 +54,7 @@ const (
 	PermissionTargetType_PERMISSION_TARGET_TYPE_CONNECTOR_TOKEN_ENCRYPTION_KEY    PermissionTargetType = 23
 	PermissionTargetType_PERMISSION_TARGET_TYPE_CONNECTOR_TLS_CERTIFICATE         PermissionTargetType = 24
 	PermissionTargetType_PERMISSION_TARGET_TYPE_SATELLITE                         PermissionTargetType = 25
+	PermissionTargetType_PERMISSION_TARGET_TYPE_POLICY                            PermissionTargetType = 26
 )
 
 // Enum value maps for PermissionTargetType.
@@ -85,6 +86,7 @@ var (
 		23: "PERMISSION_TARGET_TYPE_CONNECTOR_TOKEN_ENCRYPTION_KEY",
 		24: "PERMISSION_TARGET_TYPE_CONNECTOR_TLS_CERTIFICATE",
 		25: "PERMISSION_TARGET_TYPE_SATELLITE",
+		26: "PERMISSION_TARGET_TYPE_POLICY",
 	}
 	PermissionTargetType_value = map[string]int32{
 		"PERMISSION_TARGET_TYPE_UNSPECIFIED":                       0,
@@ -113,6 +115,7 @@ var (
 		"PERMISSION_TARGET_TYPE_CONNECTOR_TOKEN_ENCRYPTION_KEY":    23,
 		"PERMISSION_TARGET_TYPE_CONNECTOR_TLS_CERTIFICATE":         24,
 		"PERMISSION_TARGET_TYPE_SATELLITE":                         25,
+		"PERMISSION_TARGET_TYPE_POLICY":                            26,
 	}
 )
 
@@ -278,7 +281,8 @@ const file_core_v1_permission_target_proto_rawDesc = "" +
 	"\x14PermissionTargetWhen\x12\x14\n" +
 	"\x05field\x18\x01 \x01(\tR\x05field\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value\x121\n" +
-	"\x04type\x18\x03 \x01(\x0e2\x1d.core.v1.PermissionTargetTypeR\x04type*\xf8\t\n" +
+	"\x04type\x18\x03 \x01(\x0e2\x1d.core.v1.PermissionTargetTypeR\x04type*\x9b\n" +
+	"\n" +
 	"\x14PermissionTargetType\x12&\n" +
 	"\"PERMISSION_TARGET_TYPE_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cPERMISSION_TARGET_TYPE_SPACE\x10\x01\x12#\n" +
@@ -306,7 +310,8 @@ const file_core_v1_permission_target_proto_rawDesc = "" +
 	",PERMISSION_TARGET_TYPE_CONNECTOR_AI_PROVIDER\x10\x16\x129\n" +
 	"5PERMISSION_TARGET_TYPE_CONNECTOR_TOKEN_ENCRYPTION_KEY\x10\x17\x124\n" +
 	"0PERMISSION_TARGET_TYPE_CONNECTOR_TLS_CERTIFICATE\x10\x18\x12$\n" +
-	" PERMISSION_TARGET_TYPE_SATELLITE\x10\x19:k\n" +
+	" PERMISSION_TARGET_TYPE_SATELLITE\x10\x19\x12!\n" +
+	"\x1dPERMISSION_TARGET_TYPE_POLICY\x10\x1a:k\n" +
 	"\x11permission_target\x12\x1d.google.protobuf.FieldOptions\x18\x9c\x8f\x03 \x01(\x0e2\x1d.core.v1.PermissionTargetTypeR\x10permissionTarget:S\n" +
 	"\x15not_permission_target\x12\x1d.google.protobuf.FieldOptions\x18\x9d\x8f\x03 \x01(\bR\x13notPermissionTarget:t\n" +
 	"\x16permission_target_when\x12\x1d.google.protobuf.FieldOptions\x18\x9f\x8f\x03 \x03(\v2\x1d.core.v1.PermissionTargetWhenR\x14permissionTargetWhen:R\n" +

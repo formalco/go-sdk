@@ -111,6 +111,9 @@ const (
 	// ConnectorServiceGetConnectorHostnameProcedure is the fully-qualified name of the
 	// ConnectorService's GetConnectorHostname RPC.
 	ConnectorServiceGetConnectorHostnameProcedure = "/core.v1.ConnectorService/GetConnectorHostname"
+	// ConnectorServiceGetConnectorHostnameSuffixProcedure is the fully-qualified name of the
+	// ConnectorService's GetConnectorHostnameSuffix RPC.
+	ConnectorServiceGetConnectorHostnameSuffixProcedure = "/core.v1.ConnectorService/GetConnectorHostnameSuffix"
 	// ConnectorServiceGetConnectorTLSCertificateProcedure is the fully-qualified name of the
 	// ConnectorService's GetConnectorTLSCertificate RPC.
 	ConnectorServiceGetConnectorTLSCertificateProcedure = "/core.v1.ConnectorService/GetConnectorTLSCertificate"
@@ -325,6 +328,11 @@ type ConnectorServiceClient interface {
 	//
 	// Get a connector hostname
 	GetConnectorHostname(context.Context, *connect.Request[v1.GetConnectorHostnameRequest]) (*connect.Response[v1.GetConnectorHostnameResponse], error)
+	// Get the organization's managed connector hostname suffix
+	//
+	// Append this suffix to a prefix such as `postgres` before calling CreateConnectorHostname.
+	// The suffix is empty when this deployment does not provision DNS.
+	GetConnectorHostnameSuffix(context.Context, *connect.Request[v1.GetConnectorHostnameSuffixRequest]) (*connect.Response[v1.GetConnectorHostnameSuffixResponse], error)
 	// Get connector TLS certificate
 	//
 	// Get the PEM-encoded TLS certificate full chain for a connector hostname
@@ -635,6 +643,13 @@ func NewConnectorServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
+		getConnectorHostnameSuffix: connect.NewClient[v1.GetConnectorHostnameSuffixRequest, v1.GetConnectorHostnameSuffixResponse](
+			httpClient,
+			baseURL+ConnectorServiceGetConnectorHostnameSuffixProcedure,
+			connect.WithSchema(connectorServiceMethods.ByName("GetConnectorHostnameSuffix")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 		getConnectorTLSCertificate: connect.NewClient[v1.GetConnectorTLSCertificateRequest, v1.GetConnectorTLSCertificateResponse](
 			httpClient,
 			baseURL+ConnectorServiceGetConnectorTLSCertificateProcedure,
@@ -868,6 +883,7 @@ type connectorServiceClient struct {
 	deleteConnectorListenerLink            *connect.Client[v1.DeleteConnectorListenerLinkRequest, v1.DeleteConnectorListenerLinkResponse]
 	createConnectorHostname                *connect.Client[v1.CreateConnectorHostnameRequest, v1.CreateConnectorHostnameResponse]
 	getConnectorHostname                   *connect.Client[v1.GetConnectorHostnameRequest, v1.GetConnectorHostnameResponse]
+	getConnectorHostnameSuffix             *connect.Client[v1.GetConnectorHostnameSuffixRequest, v1.GetConnectorHostnameSuffixResponse]
 	getConnectorTLSCertificate             *connect.Client[v1.GetConnectorTLSCertificateRequest, v1.GetConnectorTLSCertificateResponse]
 	updateConnectorHostname                *connect.Client[v1.UpdateConnectorHostnameRequest, v1.UpdateConnectorHostnameResponse]
 	deleteConnectorHostname                *connect.Client[v1.DeleteConnectorHostnameRequest, v1.DeleteConnectorHostnameResponse]
@@ -1041,6 +1057,11 @@ func (c *connectorServiceClient) CreateConnectorHostname(ctx context.Context, re
 // GetConnectorHostname calls core.v1.ConnectorService.GetConnectorHostname.
 func (c *connectorServiceClient) GetConnectorHostname(ctx context.Context, req *connect.Request[v1.GetConnectorHostnameRequest]) (*connect.Response[v1.GetConnectorHostnameResponse], error) {
 	return c.getConnectorHostname.CallUnary(ctx, req)
+}
+
+// GetConnectorHostnameSuffix calls core.v1.ConnectorService.GetConnectorHostnameSuffix.
+func (c *connectorServiceClient) GetConnectorHostnameSuffix(ctx context.Context, req *connect.Request[v1.GetConnectorHostnameSuffixRequest]) (*connect.Response[v1.GetConnectorHostnameSuffixResponse], error) {
+	return c.getConnectorHostnameSuffix.CallUnary(ctx, req)
 }
 
 // GetConnectorTLSCertificate calls core.v1.ConnectorService.GetConnectorTLSCertificate.
@@ -1325,6 +1346,11 @@ type ConnectorServiceHandler interface {
 	//
 	// Get a connector hostname
 	GetConnectorHostname(context.Context, *connect.Request[v1.GetConnectorHostnameRequest]) (*connect.Response[v1.GetConnectorHostnameResponse], error)
+	// Get the organization's managed connector hostname suffix
+	//
+	// Append this suffix to a prefix such as `postgres` before calling CreateConnectorHostname.
+	// The suffix is empty when this deployment does not provision DNS.
+	GetConnectorHostnameSuffix(context.Context, *connect.Request[v1.GetConnectorHostnameSuffixRequest]) (*connect.Response[v1.GetConnectorHostnameSuffixResponse], error)
 	// Get connector TLS certificate
 	//
 	// Get the PEM-encoded TLS certificate full chain for a connector hostname
@@ -1631,6 +1657,13 @@ func NewConnectorServiceHandler(svc ConnectorServiceHandler, opts ...connect.Han
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	connectorServiceGetConnectorHostnameSuffixHandler := connect.NewUnaryHandler(
+		ConnectorServiceGetConnectorHostnameSuffixProcedure,
+		svc.GetConnectorHostnameSuffix,
+		connect.WithSchema(connectorServiceMethods.ByName("GetConnectorHostnameSuffix")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	connectorServiceGetConnectorTLSCertificateHandler := connect.NewUnaryHandler(
 		ConnectorServiceGetConnectorTLSCertificateProcedure,
 		svc.GetConnectorTLSCertificate,
@@ -1887,6 +1920,8 @@ func NewConnectorServiceHandler(svc ConnectorServiceHandler, opts ...connect.Han
 			connectorServiceCreateConnectorHostnameHandler.ServeHTTP(w, r)
 		case ConnectorServiceGetConnectorHostnameProcedure:
 			connectorServiceGetConnectorHostnameHandler.ServeHTTP(w, r)
+		case ConnectorServiceGetConnectorHostnameSuffixProcedure:
+			connectorServiceGetConnectorHostnameSuffixHandler.ServeHTTP(w, r)
 		case ConnectorServiceGetConnectorTLSCertificateProcedure:
 			connectorServiceGetConnectorTLSCertificateHandler.ServeHTTP(w, r)
 		case ConnectorServiceUpdateConnectorHostnameProcedure:
@@ -2062,6 +2097,10 @@ func (UnimplementedConnectorServiceHandler) CreateConnectorHostname(context.Cont
 
 func (UnimplementedConnectorServiceHandler) GetConnectorHostname(context.Context, *connect.Request[v1.GetConnectorHostnameRequest]) (*connect.Response[v1.GetConnectorHostnameResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.ConnectorService.GetConnectorHostname is not implemented"))
+}
+
+func (UnimplementedConnectorServiceHandler) GetConnectorHostnameSuffix(context.Context, *connect.Request[v1.GetConnectorHostnameSuffixRequest]) (*connect.Response[v1.GetConnectorHostnameSuffixResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.ConnectorService.GetConnectorHostnameSuffix is not implemented"))
 }
 
 func (UnimplementedConnectorServiceHandler) GetConnectorTLSCertificate(context.Context, *connect.Request[v1.GetConnectorTLSCertificateRequest]) (*connect.Response[v1.GetConnectorTLSCertificateResponse], error) {

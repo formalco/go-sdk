@@ -3441,9 +3441,9 @@ var File_core_v1_policies_proto protoreflect.FileDescriptor
 
 const file_core_v1_policies_proto_rawDesc = "" +
 	"\n" +
-	"\x16core/v1/policies.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x13core/v1/graph.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x13core/v1/types.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa7\x05\n" +
-	"\x06Policy\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\x1b\n" +
+	"\x16core/v1/policies.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x13core/v1/graph.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fcore/v1/permission_target.proto\x1a\x13core/v1/types.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xab\x05\n" +
+	"\x06Policy\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04name\x12)\n" +
 	"\vdescription\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdescription\x12\x12\n" +
 	"\x04code\x18\x04 \x01(\tR\x04code\x12F\n" +
@@ -3500,9 +3500,9 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\x05ownerB\x0f\n" +
 	"\r_notification\"?\n" +
 	"\x14CreatePolicyResponse\x12'\n" +
-	"\x06policy\x18\x01 \x01(\v2\x0f.core.v1.PolicyR\x06policy\"\xca\x03\n" +
-	"\x13UpdatePolicyRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\x1b\n" +
+	"\x06policy\x18\x01 \x01(\v2\x0f.core.v1.PolicyR\x06policy\"\xce\x03\n" +
+	"\x13UpdatePolicyRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\x02id\x12\x1b\n" +
 	"\x04name\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04name\x12)\n" +
 	"\vdescription\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vdescription\x12\x12\n" +
 	"\x04code\x18\x05 \x01(\tR\x04code\x12K\n" +
@@ -3522,13 +3522,13 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\x15UpdatePolicyV2Request\x12/\n" +
 	"\x06policy\x18\x01 \x01(\v2\x0f.core.v1.PolicyB\x06\xbaH\x03\xc8\x01\x01R\x06policy\"A\n" +
 	"\x16UpdatePolicyV2Response\x12'\n" +
-	"\x06policy\x18\x01 \x01(\v2\x0f.core.v1.PolicyR\x06policy\".\n" +
-	"\x13DeletePolicyRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x06policy\x18\x01 \x01(\v2\x0f.core.v1.PolicyR\x06policy\"2\n" +
+	"\x13DeletePolicyRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\x02id\"/\n" +
 	"\x14DeletePolicyResponse\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"+\n" +
-	"\x10GetPolicyRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x10GetPolicyRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\x02id\"<\n" +
 	"\x11GetPolicyResponse\x12'\n" +
 	"\x06policy\x18\x01 \x01(\v2\x0f.core.v1.PolicyR\x06policy\"\x8e\x03\n" +
 	"\x13ListPoliciesRequest\x12 \n" +
@@ -3546,12 +3546,12 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\a_filter\"\x7f\n" +
 	"\x14ListPoliciesResponse\x12+\n" +
 	"\bpolicies\x18\x01 \x03(\v2\x0f.core.v1.PolicyR\bpolicies\x12:\n" +
-	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xf7\x01\n" +
+	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xfd\x01\n" +
 	"\x19CreatePolicyReportRequest\x12(\n" +
 	"\vpolicy_code\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\n" +
 	"policyCode\x12P\n" +
-	"\x11evaluation_window\x18\x02 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02*\x00R\x10evaluationWindow\x12 \n" +
-	"\tpolicy_id\x18\x03 \x01(\tH\x00R\bpolicyId\x88\x01\x01\x12 \n" +
+	"\x11evaluation_window\x18\x02 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02*\x00R\x10evaluationWindow\x12&\n" +
+	"\tpolicy_id\x18\x03 \x01(\tB\x04\xe0\xf9\x18\x1aH\x00R\bpolicyId\x88\x01\x01\x12 \n" +
 	"\tlog_query\x18\x04 \x01(\tH\x01R\blogQuery\x88\x01\x01B\f\n" +
 	"\n" +
 	"_policy_idB\f\n" +
@@ -3572,19 +3572,19 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"created_by\x18\a \x01(\tR\tcreatedBy\x12\x16\n" +
 	"\x06status\x18\b \x01(\tR\x06statusB\f\n" +
 	"\n" +
-	"_log_query\"1\n" +
-	"\x16GetPolicyReportRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"H\n" +
+	"_log_query\"5\n" +
+	"\x16GetPolicyReportRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\"H\n" +
 	"\x17GetPolicyReportResponse\x12-\n" +
-	"\x06report\x18\x01 \x01(\v2\x15.core.v1.PolicyReportR\x06report\"n\n" +
-	"!GetPolicyImpactReportGraphRequest\x12$\n" +
-	"\treport_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\breportId\x12\x19\n" +
+	"\x06report\x18\x01 \x01(\v2\x15.core.v1.PolicyReportR\x06report\"r\n" +
+	"!GetPolicyImpactReportGraphRequest\x12(\n" +
+	"\treport_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\breportId\x12\x19\n" +
 	"\x05query\x18\x02 \x01(\tH\x00R\x05query\x88\x01\x01B\b\n" +
 	"\x06_query\"J\n" +
 	"\"GetPolicyImpactReportGraphResponse\x12$\n" +
-	"\x05graph\x18\x01 \x01(\v2\x0e.core.v1.GraphR\x05graph\"\xa8\x01\n" +
-	"!ListPolicyImpactReportLogsRequest\x12$\n" +
-	"\treport_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\breportId\x12 \n" +
+	"\x05graph\x18\x01 \x01(\v2\x0e.core.v1.GraphR\x05graph\"\xac\x01\n" +
+	"!ListPolicyImpactReportLogsRequest\x12(\n" +
+	"\treport_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\breportId\x12 \n" +
 	"\x05limit\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a \x00R\x05limit\x12\x16\n" +
 	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x19\n" +
@@ -3597,13 +3597,13 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\x04type\x18\x04 \x01(\tR\x04type\"\x8d\x01\n" +
 	"\"ListPolicyImpactReportLogsResponse\x12+\n" +
 	"\x04logs\x18\x01 \x03(\v2\x17.google.protobuf.StructR\x04logs\x12:\n" +
-	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\x98\x04\n" +
-	"\x18PolicyStageConfiguration\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\x1e\n" +
-	"\x06org_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x05orgId\x12!\n" +
-	"\vresource_id\x18\x03 \x01(\tH\x00R\n" +
-	"resourceId\x12#\n" +
-	"\fconnector_id\x18\x04 \x01(\tH\x00R\vconnectorId\x12I\n" +
+	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xac\x04\n" +
+	"\x18PolicyStageConfiguration\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\x12\"\n" +
+	"\x06org_id\x18\x02 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x05orgId\x12'\n" +
+	"\vresource_id\x18\x03 \x01(\tB\x04\xe8\xf9\x18\x01H\x00R\n" +
+	"resourceId\x12)\n" +
+	"\fconnector_id\x18\x04 \x01(\tB\x04\xe8\xf9\x18\x01H\x00R\vconnectorId\x12I\n" +
 	"!disable_session_policy_evaluation\x18\x06 \x01(\bR\x1edisableSessionPolicyEvaluation\x12I\n" +
 	"!disable_request_policy_evaluation\x18\a \x01(\bR\x1edisableRequestPolicyEvaluation\x12K\n" +
 	"\"disable_response_policy_evaluation\x18\b \x01(\bR\x1fdisableResponsePolicyEvaluation\x12C\n" +
@@ -3612,19 +3612,19 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAtB\x0e\n" +
-	"\x05scope\x12\x05\xbaH\x02\b\x01\"\xe2\x02\n" +
-	"%CreatePolicyStageConfigurationRequest\x12!\n" +
-	"\vresource_id\x18\x02 \x01(\tH\x00R\n" +
-	"resourceId\x12#\n" +
-	"\fconnector_id\x18\x03 \x01(\tH\x00R\vconnectorId\x12I\n" +
+	"\x05scope\x12\x05\xbaH\x02\b\x01\"\xee\x02\n" +
+	"%CreatePolicyStageConfigurationRequest\x12'\n" +
+	"\vresource_id\x18\x02 \x01(\tB\x04\xe0\xf9\x18\x02H\x00R\n" +
+	"resourceId\x12)\n" +
+	"\fconnector_id\x18\x03 \x01(\tB\x04\xe0\xf9\x18\x0fH\x00R\vconnectorId\x12I\n" +
 	"!disable_session_policy_evaluation\x18\x05 \x01(\bR\x1edisableSessionPolicyEvaluation\x12I\n" +
 	"!disable_request_policy_evaluation\x18\x06 \x01(\bR\x1edisableRequestPolicyEvaluation\x12K\n" +
 	"\"disable_response_policy_evaluation\x18\a \x01(\bR\x1fdisableResponsePolicyEvaluationB\x0e\n" +
 	"\x05scope\x12\x05\xbaH\x02\b\x01\"\x89\x01\n" +
 	"&CreatePolicyStageConfigurationResponse\x12_\n" +
-	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration\"=\n" +
-	"\"GetPolicyStageConfigurationRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x86\x01\n" +
+	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration\"A\n" +
+	"\"GetPolicyStageConfigurationRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\"\x86\x01\n" +
 	"#GetPolicyStageConfigurationResponse\x12_\n" +
 	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration\"v\n" +
 	"$ListPolicyStageConfigurationsRequest\x12 \n" +
@@ -3634,9 +3634,9 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\x05order\x18\x03 \x01(\tR\x05order\"\xc6\x01\n" +
 	"%ListPolicyStageConfigurationsResponse\x12a\n" +
 	"\x1bpolicy_stage_configurations\x18\x01 \x03(\v2!.core.v1.PolicyStageConfigurationR\x19policyStageConfigurations\x12:\n" +
-	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xa5\x03\n" +
-	"%UpdatePolicyStageConfigurationRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12N\n" +
+	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"\xa9\x03\n" +
+	"%UpdatePolicyStageConfigurationRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\x12N\n" +
 	"!disable_session_policy_evaluation\x18\x02 \x01(\bH\x00R\x1edisableSessionPolicyEvaluation\x88\x01\x01\x12N\n" +
 	"!disable_request_policy_evaluation\x18\x03 \x01(\bH\x01R\x1edisableRequestPolicyEvaluation\x88\x01\x01\x12P\n" +
 	"\"disable_response_policy_evaluation\x18\x04 \x01(\bH\x02R\x1fdisableResponsePolicyEvaluation\x88\x01\x01B$\n" +
@@ -3644,9 +3644,9 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\"_disable_request_policy_evaluationB%\n" +
 	"#_disable_response_policy_evaluation\"\x89\x01\n" +
 	"&UpdatePolicyStageConfigurationResponse\x12_\n" +
-	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration\"@\n" +
-	"%DeletePolicyStageConfigurationRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"A\n" +
+	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration\"D\n" +
+	"%DeletePolicyStageConfigurationRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\"A\n" +
 	"&DeletePolicyStageConfigurationResponse\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x8f\x02\n" +
 	"\rPolicyVersion\x12\x17\n" +
@@ -3657,14 +3657,14 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tcreatedAt\x12C\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAt\"b\n" +
-	"\x17GetPolicyVersionRequest\x12$\n" +
-	"\tpolicy_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bpolicyId\x12!\n" +
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAt\"f\n" +
+	"\x17GetPolicyVersionRequest\x12(\n" +
+	"\tpolicy_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\bpolicyId\x12!\n" +
 	"\aversion\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\aversion\"Y\n" +
 	"\x18GetPolicyVersionResponse\x12=\n" +
-	"\x0epolicy_version\x18\x01 \x01(\v2\x16.core.v1.PolicyVersionR\rpolicyVersion\"\x91\x01\n" +
-	"\x19ListPolicyVersionsRequest\x12$\n" +
-	"\tpolicy_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bpolicyId\x12 \n" +
+	"\x0epolicy_version\x18\x01 \x01(\v2\x16.core.v1.PolicyVersionR\rpolicyVersion\"\x95\x01\n" +
+	"\x19ListPolicyVersionsRequest\x12(\n" +
+	"\tpolicy_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\bpolicyId\x12 \n" +
 	"\x05limit\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xf4\x03 \x00R\x05limit\x12\x16\n" +
 	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x14\n" +
@@ -3691,11 +3691,11 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	" \x01(\tB\a\xbaH\x04r\x02\x10\x01R\trequestId\x12'\n" +
 	"\x0fsuspension_type\x18\v \x01(\tR\x0esuspensionType\x12'\n" +
 	"\x0finput_condition\x18\f \x01(\tR\x0einputCondition\x12\x16\n" +
-	"\x06reason\x18\r \x01(\tR\x06reason\"\x98\x03\n" +
-	"\x1dCreatePolicySuspensionRequest\x12$\n" +
-	"\tpolicy_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bpolicyId\x127\n" +
-	"\ridentity_type\x18\x02 \x01(\tB\x12\xbaH\x0fr\rR\x04userR\x05groupR\fidentityType\x12(\n" +
-	"\videntity_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\n" +
+	"\x06reason\x18\r \x01(\tR\x06reason\"\xa0\x03\n" +
+	"\x1dCreatePolicySuspensionRequest\x12(\n" +
+	"\tpolicy_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x1aR\bpolicyId\x127\n" +
+	"\ridentity_type\x18\x02 \x01(\tB\x12\xbaH\x0fr\rR\x04userR\x05groupR\fidentityType\x12,\n" +
+	"\videntity_id\x18\x03 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\n" +
 	"identityId\x12;\n" +
 	"\x12expiration_minutes\x18\x04 \x01(\x04B\a\xbaH\x042\x02 \x00H\x00R\x11expirationMinutes\x88\x01\x01\x12,\n" +
 	"\x0finput_condition\x18\x05 \x01(\tH\x01R\x0einputCondition\x88\x01\x01\x12\x1b\n" +
@@ -3706,9 +3706,9 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\a_oneoffB\t\n" +
 	"\a_reason\"h\n" +
 	"\x1eCreatePolicySuspensionResponse\x12F\n" +
-	"\x11policy_suspension\x18\x01 \x01(\v2\x19.core.v1.PolicySuspensionR\x10policySuspension\"5\n" +
-	"\x1aGetPolicySuspensionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"e\n" +
+	"\x11policy_suspension\x18\x01 \x01(\v2\x19.core.v1.PolicySuspensionR\x10policySuspension\"9\n" +
+	"\x1aGetPolicySuspensionRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\"e\n" +
 	"\x1bGetPolicySuspensionResponse\x12F\n" +
 	"\x11policy_suspension\x18\x01 \x01(\v2\x19.core.v1.PolicySuspensionR\x10policySuspension\"n\n" +
 	"\x1cListPolicySuspensionsRequest\x12 \n" +
@@ -3718,39 +3718,39 @@ const file_core_v1_policies_proto_rawDesc = "" +
 	"\x05order\x18\x03 \x01(\tR\x05order\"\xa5\x01\n" +
 	"\x1dListPolicySuspensionsResponse\x12H\n" +
 	"\x12policy_suspensions\x18\x01 \x03(\v2\x19.core.v1.PolicySuspensionR\x11policySuspensions\x12:\n" +
-	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"8\n" +
-	"\x1dDeletePolicySuspensionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"<\n" +
+	"\x1dDeletePolicySuspensionRequest\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe8\xf9\x18\x01R\x02id\"9\n" +
 	"\x1eDeletePolicySuspensionResponse\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x92\x01\n" +
 	"'UpdatePolicyStageConfigurationV2Request\x12g\n" +
 	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationB\x06\xbaH\x03\xc8\x01\x01R\x18policyStageConfiguration\"\x8b\x01\n" +
 	"(UpdatePolicyStageConfigurationV2Response\x12_\n" +
-	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration2\xa2\x13\n" +
-	"\x0fPoliciesService\x12P\n" +
-	"\fListPolicies\x12\x1c.core.v1.ListPoliciesRequest\x1a\x1d.core.v1.ListPoliciesResponse\"\x03\x90\x02\x01\x12G\n" +
-	"\tGetPolicy\x12\x19.core.v1.GetPolicyRequest\x1a\x1a.core.v1.GetPolicyResponse\"\x03\x90\x02\x01\x12k\n" +
-	"\x15GetPolicyCodeValidity\x12%.core.v1.GetPolicyCodeValidityRequest\x1a&.core.v1.GetPolicyCodeValidityResponse\"\x03\x90\x02\x01\x12M\n" +
-	"\fCreatePolicy\x12\x1c.core.v1.CreatePolicyRequest\x1a\x1d.core.v1.CreatePolicyResponse\"\x00\x12M\n" +
+	"\x1apolicy_stage_configuration\x18\x01 \x01(\v2!.core.v1.PolicyStageConfigurationR\x18policyStageConfiguration2\xdb\x13\n" +
+	"\x0fPoliciesService\x12T\n" +
+	"\fListPolicies\x12\x1c.core.v1.ListPoliciesRequest\x1a\x1d.core.v1.ListPoliciesResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12G\n" +
+	"\tGetPolicy\x12\x19.core.v1.GetPolicyRequest\x1a\x1a.core.v1.GetPolicyResponse\"\x03\x90\x02\x01\x12o\n" +
+	"\x15GetPolicyCodeValidity\x12%.core.v1.GetPolicyCodeValidityRequest\x1a&.core.v1.GetPolicyCodeValidityResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12Q\n" +
+	"\fCreatePolicy\x12\x1c.core.v1.CreatePolicyRequest\x1a\x1d.core.v1.CreatePolicyResponse\"\x04\xf0\xf9\x18\x01\x12M\n" +
 	"\fUpdatePolicy\x12\x1c.core.v1.UpdatePolicyRequest\x1a\x1d.core.v1.UpdatePolicyResponse\"\x00\x12S\n" +
 	"\x0eUpdatePolicyV2\x12\x1e.core.v1.UpdatePolicyV2Request\x1a\x1f.core.v1.UpdatePolicyV2Response\"\x00\x12M\n" +
 	"\fDeletePolicy\x12\x1c.core.v1.DeletePolicyRequest\x1a\x1d.core.v1.DeletePolicyResponse\"\x00\x12_\n" +
-	"\x12CreatePolicyReport\x12\".core.v1.CreatePolicyReportRequest\x1a#.core.v1.CreatePolicyReportResponse\"\x00\x12Y\n" +
-	"\x0fGetPolicyReport\x12\x1f.core.v1.GetPolicyReportRequest\x1a .core.v1.GetPolicyReportResponse\"\x03\x90\x02\x01\x12z\n" +
-	"\x1aGetPolicyImpactReportGraph\x12*.core.v1.GetPolicyImpactReportGraphRequest\x1a+.core.v1.GetPolicyImpactReportGraphResponse\"\x03\x90\x02\x01\x12z\n" +
-	"\x1aListPolicyImpactReportLogs\x12*.core.v1.ListPolicyImpactReportLogsRequest\x1a+.core.v1.ListPolicyImpactReportLogsResponse\"\x03\x90\x02\x01\x12\x83\x01\n" +
-	"\x1eCreatePolicyStageConfiguration\x12..core.v1.CreatePolicyStageConfigurationRequest\x1a/.core.v1.CreatePolicyStageConfigurationResponse\"\x00\x12}\n" +
-	"\x1bGetPolicyStageConfiguration\x12+.core.v1.GetPolicyStageConfigurationRequest\x1a,.core.v1.GetPolicyStageConfigurationResponse\"\x03\x90\x02\x01\x12\x83\x01\n" +
-	"\x1dListPolicyStageConfigurations\x12-.core.v1.ListPolicyStageConfigurationsRequest\x1a..core.v1.ListPolicyStageConfigurationsResponse\"\x03\x90\x02\x01\x12\x83\x01\n" +
-	"\x1eUpdatePolicyStageConfiguration\x12..core.v1.UpdatePolicyStageConfigurationRequest\x1a/.core.v1.UpdatePolicyStageConfigurationResponse\"\x00\x12\x89\x01\n" +
-	" UpdatePolicyStageConfigurationV2\x120.core.v1.UpdatePolicyStageConfigurationV2Request\x1a1.core.v1.UpdatePolicyStageConfigurationV2Response\"\x00\x12\x83\x01\n" +
-	"\x1eDeletePolicyStageConfiguration\x12..core.v1.DeletePolicyStageConfigurationRequest\x1a/.core.v1.DeletePolicyStageConfigurationResponse\"\x00\x12\\\n" +
+	"\x12CreatePolicyReport\x12\".core.v1.CreatePolicyReportRequest\x1a#.core.v1.CreatePolicyReportResponse\"\x00\x12]\n" +
+	"\x0fGetPolicyReport\x12\x1f.core.v1.GetPolicyReportRequest\x1a .core.v1.GetPolicyReportResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12~\n" +
+	"\x1aGetPolicyImpactReportGraph\x12*.core.v1.GetPolicyImpactReportGraphRequest\x1a+.core.v1.GetPolicyImpactReportGraphResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12~\n" +
+	"\x1aListPolicyImpactReportLogs\x12*.core.v1.ListPolicyImpactReportLogsRequest\x1a+.core.v1.ListPolicyImpactReportLogsResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12\x83\x01\n" +
+	"\x1eCreatePolicyStageConfiguration\x12..core.v1.CreatePolicyStageConfigurationRequest\x1a/.core.v1.CreatePolicyStageConfigurationResponse\"\x00\x12\x81\x01\n" +
+	"\x1bGetPolicyStageConfiguration\x12+.core.v1.GetPolicyStageConfigurationRequest\x1a,.core.v1.GetPolicyStageConfigurationResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12\x87\x01\n" +
+	"\x1dListPolicyStageConfigurations\x12-.core.v1.ListPolicyStageConfigurationsRequest\x1a..core.v1.ListPolicyStageConfigurationsResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12\x87\x01\n" +
+	"\x1eUpdatePolicyStageConfiguration\x12..core.v1.UpdatePolicyStageConfigurationRequest\x1a/.core.v1.UpdatePolicyStageConfigurationResponse\"\x04\xf0\xf9\x18\x01\x12\x8d\x01\n" +
+	" UpdatePolicyStageConfigurationV2\x120.core.v1.UpdatePolicyStageConfigurationV2Request\x1a1.core.v1.UpdatePolicyStageConfigurationV2Response\"\x04\xf0\xf9\x18\x01\x12\x87\x01\n" +
+	"\x1eDeletePolicyStageConfiguration\x12..core.v1.DeletePolicyStageConfigurationRequest\x1a/.core.v1.DeletePolicyStageConfigurationResponse\"\x04\xf0\xf9\x18\x01\x12\\\n" +
 	"\x10GetPolicyVersion\x12 .core.v1.GetPolicyVersionRequest\x1a!.core.v1.GetPolicyVersionResponse\"\x03\x90\x02\x01\x12b\n" +
 	"\x12ListPolicyVersions\x12\".core.v1.ListPolicyVersionsRequest\x1a#.core.v1.ListPolicyVersionsResponse\"\x03\x90\x02\x01\x12k\n" +
-	"\x16CreatePolicySuspension\x12&.core.v1.CreatePolicySuspensionRequest\x1a'.core.v1.CreatePolicySuspensionResponse\"\x00\x12e\n" +
-	"\x13GetPolicySuspension\x12#.core.v1.GetPolicySuspensionRequest\x1a$.core.v1.GetPolicySuspensionResponse\"\x03\x90\x02\x01\x12k\n" +
-	"\x15ListPolicySuspensions\x12%.core.v1.ListPolicySuspensionsRequest\x1a&.core.v1.ListPolicySuspensionsResponse\"\x03\x90\x02\x01\x12k\n" +
-	"\x16DeletePolicySuspension\x12&.core.v1.DeletePolicySuspensionRequest\x1a'.core.v1.DeletePolicySuspensionResponse\"\x00B\x87\x01\n" +
+	"\x16CreatePolicySuspension\x12&.core.v1.CreatePolicySuspensionRequest\x1a'.core.v1.CreatePolicySuspensionResponse\"\x00\x12i\n" +
+	"\x13GetPolicySuspension\x12#.core.v1.GetPolicySuspensionRequest\x1a$.core.v1.GetPolicySuspensionResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12o\n" +
+	"\x15ListPolicySuspensions\x12%.core.v1.ListPolicySuspensionsRequest\x1a&.core.v1.ListPolicySuspensionsResponse\"\a\xf0\xf9\x18\x01\x90\x02\x01\x12o\n" +
+	"\x16DeletePolicySuspension\x12&.core.v1.DeletePolicySuspensionRequest\x1a'.core.v1.DeletePolicySuspensionResponse\"\x04\xf0\xf9\x18\x01B\x87\x01\n" +
 	"\vcom.core.v1B\rPoliciesProtoP\x01Z,github.com/formalco/go-sdk/v3/core/v1;corev1\xa2\x02\x03CXX\xaa\x02\aCore.V1\xca\x02\aCore\\V1\xe2\x02\x13Core\\V1\\GPBMetadata\xea\x02\bCore::V1b\x06proto3"
 
 var (
@@ -3941,6 +3941,7 @@ func file_core_v1_policies_proto_init() {
 	file_core_v1_filter_proto_init()
 	file_core_v1_graph_proto_init()
 	file_core_v1_list_metadata_proto_init()
+	file_core_v1_permission_target_proto_init()
 	file_core_v1_types_proto_init()
 	file_core_v1_policies_proto_msgTypes[5].OneofWrappers = []any{
 		(*CreatePolicyRequest_UserEmail)(nil),
