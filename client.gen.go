@@ -973,7 +973,7 @@ func (c *ConnectorServiceClient) UpdateConnectorV2(ctx context.Context, req *cor
 
 // Update connector VPN
 //
-// Replace the Formal VPN settings of a connector.
+// Update the Formal VPN settings of a connector.
 func (c *ConnectorServiceClient) UpdateConnectorVpn(ctx context.Context, req *corev1.UpdateConnectorVpnRequest) (*corev1.UpdateConnectorVpnResponse, error) {
 	res, err := c.inner.UpdateConnectorVpn(ctx, connect.NewRequest(req))
 	if err != nil {

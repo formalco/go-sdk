@@ -427,7 +427,7 @@ type ConnectorServiceClient interface {
 	GetConnectorVpn(context.Context, *connect.Request[v1.GetConnectorVpnRequest]) (*connect.Response[v1.GetConnectorVpnResponse], error)
 	// Update connector VPN
 	//
-	// Replace the Formal VPN settings of a connector.
+	// Update the Formal VPN settings of a connector.
 	UpdateConnectorVpn(context.Context, *connect.Request[v1.UpdateConnectorVpnRequest]) (*connect.Response[v1.UpdateConnectorVpnResponse], error)
 	// List connector VPN regions
 	//
@@ -1445,7 +1445,7 @@ type ConnectorServiceHandler interface {
 	GetConnectorVpn(context.Context, *connect.Request[v1.GetConnectorVpnRequest]) (*connect.Response[v1.GetConnectorVpnResponse], error)
 	// Update connector VPN
 	//
-	// Replace the Formal VPN settings of a connector.
+	// Update the Formal VPN settings of a connector.
 	UpdateConnectorVpn(context.Context, *connect.Request[v1.UpdateConnectorVpnRequest]) (*connect.Response[v1.UpdateConnectorVpnResponse], error)
 	// List connector VPN regions
 	//

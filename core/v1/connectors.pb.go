@@ -5403,10 +5403,15 @@ type UpdateConnectorVpnRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	ConnectorId string                 `protobuf:"bytes,1,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
 	Enabled     bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	// Cloud provider hosting the connector, as returned by ListConnectorVpnRegions. Required when enabled.
-	CloudProvider string `protobuf:"bytes,3,opt,name=cloud_provider,json=cloudProvider,proto3" json:"cloud_provider,omitempty"`
-	// Region hosting the connector, as returned by ListConnectorVpnRegions. Required when enabled.
-	Region string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
+	// Cloud provider hosting the connector, as returned by ListConnectorVpnRegions. Set it together
+	// with region. Leave both unset to keep the connector's current location, or set both to an empty
+	// string to clear it. While the VPN is enabled, a connector without a location is placed in the
+	// nearest AWS region when it connects. That doesn't work for a connector that reaches Formal over
+	// a private network, such as AWS PrivateLink, so set its location here.
+	CloudProvider *string `protobuf:"bytes,3,opt,name=cloud_provider,json=cloudProvider,proto3,oneof" json:"cloud_provider,omitempty"`
+	// Region hosting the connector, as returned by ListConnectorVpnRegions. Set it together with
+	// cloud_provider.
+	Region *string `protobuf:"bytes,4,opt,name=region,proto3,oneof" json:"region,omitempty"`
 	// Where the Formal infrastructure carrying the connector's VPN traffic may be hosted. Left unset,
 	// the connector keeps its current limit.
 	AllowedRegions *ConnectorVpnAllowedRegions `protobuf:"varint,5,opt,name=allowed_regions,json=allowedRegions,proto3,enum=core.v1.ConnectorVpnAllowedRegions,oneof" json:"allowed_regions,omitempty"`
@@ -5459,15 +5464,15 @@ func (x *UpdateConnectorVpnRequest) GetEnabled() bool {
 }
 
 func (x *UpdateConnectorVpnRequest) GetCloudProvider() string {
-	if x != nil {
-		return x.CloudProvider
+	if x != nil && x.CloudProvider != nil {
+		return *x.CloudProvider
 	}
 	return ""
 }
 
 func (x *UpdateConnectorVpnRequest) GetRegion() string {
-	if x != nil {
-		return x.Region
+	if x != nil && x.Region != nil {
+		return *x.Region
 	}
 	return ""
 }
@@ -6529,13 +6534,15 @@ const file_core_v1_connectors_proto_rawDesc = "" +
 	"\x16GetConnectorVpnRequest\x12.\n" +
 	"\fconnector_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x0fR\vconnectorId\"U\n" +
 	"\x17GetConnectorVpnResponse\x12:\n" +
-	"\rconnector_vpn\x18\x01 \x01(\v2\x15.core.v1.ConnectorVpnR\fconnectorVpn\"\x95\x02\n" +
+	"\rconnector_vpn\x18\x01 \x01(\v2\x15.core.v1.ConnectorVpnR\fconnectorVpn\"\xbd\x02\n" +
 	"\x19UpdateConnectorVpnRequest\x12.\n" +
 	"\fconnector_id\x18\x01 \x01(\tB\v\xbaH\x04r\x02\x10\x01\xe0\xf9\x18\x0fR\vconnectorId\x12\x18\n" +
-	"\aenabled\x18\x02 \x01(\bR\aenabled\x12%\n" +
-	"\x0ecloud_provider\x18\x03 \x01(\tR\rcloudProvider\x12\x16\n" +
-	"\x06region\x18\x04 \x01(\tR\x06region\x12[\n" +
-	"\x0fallowed_regions\x18\x05 \x01(\x0e2#.core.v1.ConnectorVpnAllowedRegionsB\b\xbaH\x05\x82\x01\x02\x10\x01H\x00R\x0eallowedRegions\x88\x01\x01B\x12\n" +
+	"\aenabled\x18\x02 \x01(\bR\aenabled\x12*\n" +
+	"\x0ecloud_provider\x18\x03 \x01(\tH\x00R\rcloudProvider\x88\x01\x01\x12\x1b\n" +
+	"\x06region\x18\x04 \x01(\tH\x01R\x06region\x88\x01\x01\x12[\n" +
+	"\x0fallowed_regions\x18\x05 \x01(\x0e2#.core.v1.ConnectorVpnAllowedRegionsB\b\xbaH\x05\x82\x01\x02\x10\x01H\x02R\x0eallowedRegions\x88\x01\x01B\x11\n" +
+	"\x0f_cloud_providerB\t\n" +
+	"\a_regionB\x12\n" +
 	"\x10_allowed_regions\"X\n" +
 	"\x1aUpdateConnectorVpnResponse\x12:\n" +
 	"\rconnector_vpn\x18\x01 \x01(\v2\x15.core.v1.ConnectorVpnR\fconnectorVpn\"_\n" +
