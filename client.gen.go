@@ -1881,6 +1881,17 @@ func (c *IntegrationOIDCServiceClient) CreateIntegrationOIDC(ctx context.Context
 	return res.Msg, nil
 }
 
+// Create OIDC integration binding
+//
+// Bind a subject of a subject-mapped OIDC integration to a machine user, connector or satellite
+func (c *IntegrationOIDCServiceClient) CreateIntegrationOIDCBinding(ctx context.Context, req *corev1.CreateIntegrationOIDCBindingRequest) (*corev1.CreateIntegrationOIDCBindingResponse, error) {
+	res, err := c.inner.CreateIntegrationOIDCBinding(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
 // Delete OIDC integration
 //
 // Delete an OIDC trust configuration
@@ -1892,11 +1903,44 @@ func (c *IntegrationOIDCServiceClient) DeleteIntegrationOIDC(ctx context.Context
 	return res.Msg, nil
 }
 
+// Delete OIDC integration binding
+//
+// Delete a subject binding of an OIDC integration
+func (c *IntegrationOIDCServiceClient) DeleteIntegrationOIDCBinding(ctx context.Context, req *corev1.DeleteIntegrationOIDCBindingRequest) (*corev1.DeleteIntegrationOIDCBindingResponse, error) {
+	res, err := c.inner.DeleteIntegrationOIDCBinding(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
 // Get OIDC integration
 //
 // Get an OIDC trust configuration
 func (c *IntegrationOIDCServiceClient) GetIntegrationOIDC(ctx context.Context, req *corev1.GetIntegrationOIDCRequest) (*corev1.GetIntegrationOIDCResponse, error) {
 	res, err := c.inner.GetIntegrationOIDC(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Get OIDC integration binding
+//
+// Get a subject binding of an OIDC integration
+func (c *IntegrationOIDCServiceClient) GetIntegrationOIDCBinding(ctx context.Context, req *corev1.GetIntegrationOIDCBindingRequest) (*corev1.GetIntegrationOIDCBindingResponse, error) {
+	res, err := c.inner.GetIntegrationOIDCBinding(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// List OIDC integration bindings
+//
+// List the subject bindings of an OIDC integration
+func (c *IntegrationOIDCServiceClient) ListIntegrationOIDCBindings(ctx context.Context, req *corev1.ListIntegrationOIDCBindingsRequest) (*corev1.ListIntegrationOIDCBindingsResponse, error) {
+	res, err := c.inner.ListIntegrationOIDCBindings(ctx, connect.NewRequest(req))
 	if err != nil {
 		return nil, err
 	}
@@ -1919,6 +1963,17 @@ func (c *IntegrationOIDCServiceClient) ListIntegrationsOIDC(ctx context.Context,
 // Update an OIDC trust configuration by sending the full object. All mutable fields are replaced.
 func (c *IntegrationOIDCServiceClient) UpdateIntegrationOIDC(ctx context.Context, req *corev1.UpdateIntegrationOIDCRequest) (*corev1.UpdateIntegrationOIDCResponse, error) {
 	res, err := c.inner.UpdateIntegrationOIDC(ctx, connect.NewRequest(req))
+	if err != nil {
+		return nil, err
+	}
+	return res.Msg, nil
+}
+
+// Update OIDC integration binding
+//
+// Update a subject binding by sending the full object. All mutable fields are replaced.
+func (c *IntegrationOIDCServiceClient) UpdateIntegrationOIDCBinding(ctx context.Context, req *corev1.UpdateIntegrationOIDCBindingRequest) (*corev1.UpdateIntegrationOIDCBindingResponse, error) {
+	res, err := c.inner.UpdateIntegrationOIDCBinding(ctx, connect.NewRequest(req))
 	if err != nil {
 		return nil, err
 	}

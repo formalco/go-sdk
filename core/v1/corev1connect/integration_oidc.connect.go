@@ -48,6 +48,21 @@ const (
 	// IntegrationOIDCServiceDeleteIntegrationOIDCProcedure is the fully-qualified name of the
 	// IntegrationOIDCService's DeleteIntegrationOIDC RPC.
 	IntegrationOIDCServiceDeleteIntegrationOIDCProcedure = "/core.v1.IntegrationOIDCService/DeleteIntegrationOIDC"
+	// IntegrationOIDCServiceCreateIntegrationOIDCBindingProcedure is the fully-qualified name of the
+	// IntegrationOIDCService's CreateIntegrationOIDCBinding RPC.
+	IntegrationOIDCServiceCreateIntegrationOIDCBindingProcedure = "/core.v1.IntegrationOIDCService/CreateIntegrationOIDCBinding"
+	// IntegrationOIDCServiceGetIntegrationOIDCBindingProcedure is the fully-qualified name of the
+	// IntegrationOIDCService's GetIntegrationOIDCBinding RPC.
+	IntegrationOIDCServiceGetIntegrationOIDCBindingProcedure = "/core.v1.IntegrationOIDCService/GetIntegrationOIDCBinding"
+	// IntegrationOIDCServiceListIntegrationOIDCBindingsProcedure is the fully-qualified name of the
+	// IntegrationOIDCService's ListIntegrationOIDCBindings RPC.
+	IntegrationOIDCServiceListIntegrationOIDCBindingsProcedure = "/core.v1.IntegrationOIDCService/ListIntegrationOIDCBindings"
+	// IntegrationOIDCServiceUpdateIntegrationOIDCBindingProcedure is the fully-qualified name of the
+	// IntegrationOIDCService's UpdateIntegrationOIDCBinding RPC.
+	IntegrationOIDCServiceUpdateIntegrationOIDCBindingProcedure = "/core.v1.IntegrationOIDCService/UpdateIntegrationOIDCBinding"
+	// IntegrationOIDCServiceDeleteIntegrationOIDCBindingProcedure is the fully-qualified name of the
+	// IntegrationOIDCService's DeleteIntegrationOIDCBinding RPC.
+	IntegrationOIDCServiceDeleteIntegrationOIDCBindingProcedure = "/core.v1.IntegrationOIDCService/DeleteIntegrationOIDCBinding"
 )
 
 // IntegrationOIDCServiceClient is a client for the core.v1.IntegrationOIDCService service.
@@ -72,6 +87,26 @@ type IntegrationOIDCServiceClient interface {
 	//
 	// Delete an OIDC trust configuration
 	DeleteIntegrationOIDC(context.Context, *connect.Request[v1.DeleteIntegrationOIDCRequest]) (*connect.Response[v1.DeleteIntegrationOIDCResponse], error)
+	// Create OIDC integration binding
+	//
+	// Bind a subject of a subject-mapped OIDC integration to a machine user, connector or satellite
+	CreateIntegrationOIDCBinding(context.Context, *connect.Request[v1.CreateIntegrationOIDCBindingRequest]) (*connect.Response[v1.CreateIntegrationOIDCBindingResponse], error)
+	// Get OIDC integration binding
+	//
+	// Get a subject binding of an OIDC integration
+	GetIntegrationOIDCBinding(context.Context, *connect.Request[v1.GetIntegrationOIDCBindingRequest]) (*connect.Response[v1.GetIntegrationOIDCBindingResponse], error)
+	// List OIDC integration bindings
+	//
+	// List the subject bindings of an OIDC integration
+	ListIntegrationOIDCBindings(context.Context, *connect.Request[v1.ListIntegrationOIDCBindingsRequest]) (*connect.Response[v1.ListIntegrationOIDCBindingsResponse], error)
+	// Update OIDC integration binding
+	//
+	// Update a subject binding by sending the full object. All mutable fields are replaced.
+	UpdateIntegrationOIDCBinding(context.Context, *connect.Request[v1.UpdateIntegrationOIDCBindingRequest]) (*connect.Response[v1.UpdateIntegrationOIDCBindingResponse], error)
+	// Delete OIDC integration binding
+	//
+	// Delete a subject binding of an OIDC integration
+	DeleteIntegrationOIDCBinding(context.Context, *connect.Request[v1.DeleteIntegrationOIDCBindingRequest]) (*connect.Response[v1.DeleteIntegrationOIDCBindingResponse], error)
 }
 
 // NewIntegrationOIDCServiceClient constructs a client for the core.v1.IntegrationOIDCService
@@ -117,16 +152,53 @@ func NewIntegrationOIDCServiceClient(httpClient connect.HTTPClient, baseURL stri
 			connect.WithSchema(integrationOIDCServiceMethods.ByName("DeleteIntegrationOIDC")),
 			connect.WithClientOptions(opts...),
 		),
+		createIntegrationOIDCBinding: connect.NewClient[v1.CreateIntegrationOIDCBindingRequest, v1.CreateIntegrationOIDCBindingResponse](
+			httpClient,
+			baseURL+IntegrationOIDCServiceCreateIntegrationOIDCBindingProcedure,
+			connect.WithSchema(integrationOIDCServiceMethods.ByName("CreateIntegrationOIDCBinding")),
+			connect.WithClientOptions(opts...),
+		),
+		getIntegrationOIDCBinding: connect.NewClient[v1.GetIntegrationOIDCBindingRequest, v1.GetIntegrationOIDCBindingResponse](
+			httpClient,
+			baseURL+IntegrationOIDCServiceGetIntegrationOIDCBindingProcedure,
+			connect.WithSchema(integrationOIDCServiceMethods.ByName("GetIntegrationOIDCBinding")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		listIntegrationOIDCBindings: connect.NewClient[v1.ListIntegrationOIDCBindingsRequest, v1.ListIntegrationOIDCBindingsResponse](
+			httpClient,
+			baseURL+IntegrationOIDCServiceListIntegrationOIDCBindingsProcedure,
+			connect.WithSchema(integrationOIDCServiceMethods.ByName("ListIntegrationOIDCBindings")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		updateIntegrationOIDCBinding: connect.NewClient[v1.UpdateIntegrationOIDCBindingRequest, v1.UpdateIntegrationOIDCBindingResponse](
+			httpClient,
+			baseURL+IntegrationOIDCServiceUpdateIntegrationOIDCBindingProcedure,
+			connect.WithSchema(integrationOIDCServiceMethods.ByName("UpdateIntegrationOIDCBinding")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteIntegrationOIDCBinding: connect.NewClient[v1.DeleteIntegrationOIDCBindingRequest, v1.DeleteIntegrationOIDCBindingResponse](
+			httpClient,
+			baseURL+IntegrationOIDCServiceDeleteIntegrationOIDCBindingProcedure,
+			connect.WithSchema(integrationOIDCServiceMethods.ByName("DeleteIntegrationOIDCBinding")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // integrationOIDCServiceClient implements IntegrationOIDCServiceClient.
 type integrationOIDCServiceClient struct {
-	createIntegrationOIDC *connect.Client[v1.CreateIntegrationOIDCRequest, v1.CreateIntegrationOIDCResponse]
-	getIntegrationOIDC    *connect.Client[v1.GetIntegrationOIDCRequest, v1.GetIntegrationOIDCResponse]
-	listIntegrationsOIDC  *connect.Client[v1.ListIntegrationsOIDCRequest, v1.ListIntegrationsOIDCResponse]
-	updateIntegrationOIDC *connect.Client[v1.UpdateIntegrationOIDCRequest, v1.UpdateIntegrationOIDCResponse]
-	deleteIntegrationOIDC *connect.Client[v1.DeleteIntegrationOIDCRequest, v1.DeleteIntegrationOIDCResponse]
+	createIntegrationOIDC        *connect.Client[v1.CreateIntegrationOIDCRequest, v1.CreateIntegrationOIDCResponse]
+	getIntegrationOIDC           *connect.Client[v1.GetIntegrationOIDCRequest, v1.GetIntegrationOIDCResponse]
+	listIntegrationsOIDC         *connect.Client[v1.ListIntegrationsOIDCRequest, v1.ListIntegrationsOIDCResponse]
+	updateIntegrationOIDC        *connect.Client[v1.UpdateIntegrationOIDCRequest, v1.UpdateIntegrationOIDCResponse]
+	deleteIntegrationOIDC        *connect.Client[v1.DeleteIntegrationOIDCRequest, v1.DeleteIntegrationOIDCResponse]
+	createIntegrationOIDCBinding *connect.Client[v1.CreateIntegrationOIDCBindingRequest, v1.CreateIntegrationOIDCBindingResponse]
+	getIntegrationOIDCBinding    *connect.Client[v1.GetIntegrationOIDCBindingRequest, v1.GetIntegrationOIDCBindingResponse]
+	listIntegrationOIDCBindings  *connect.Client[v1.ListIntegrationOIDCBindingsRequest, v1.ListIntegrationOIDCBindingsResponse]
+	updateIntegrationOIDCBinding *connect.Client[v1.UpdateIntegrationOIDCBindingRequest, v1.UpdateIntegrationOIDCBindingResponse]
+	deleteIntegrationOIDCBinding *connect.Client[v1.DeleteIntegrationOIDCBindingRequest, v1.DeleteIntegrationOIDCBindingResponse]
 }
 
 // CreateIntegrationOIDC calls core.v1.IntegrationOIDCService.CreateIntegrationOIDC.
@@ -154,6 +226,31 @@ func (c *integrationOIDCServiceClient) DeleteIntegrationOIDC(ctx context.Context
 	return c.deleteIntegrationOIDC.CallUnary(ctx, req)
 }
 
+// CreateIntegrationOIDCBinding calls core.v1.IntegrationOIDCService.CreateIntegrationOIDCBinding.
+func (c *integrationOIDCServiceClient) CreateIntegrationOIDCBinding(ctx context.Context, req *connect.Request[v1.CreateIntegrationOIDCBindingRequest]) (*connect.Response[v1.CreateIntegrationOIDCBindingResponse], error) {
+	return c.createIntegrationOIDCBinding.CallUnary(ctx, req)
+}
+
+// GetIntegrationOIDCBinding calls core.v1.IntegrationOIDCService.GetIntegrationOIDCBinding.
+func (c *integrationOIDCServiceClient) GetIntegrationOIDCBinding(ctx context.Context, req *connect.Request[v1.GetIntegrationOIDCBindingRequest]) (*connect.Response[v1.GetIntegrationOIDCBindingResponse], error) {
+	return c.getIntegrationOIDCBinding.CallUnary(ctx, req)
+}
+
+// ListIntegrationOIDCBindings calls core.v1.IntegrationOIDCService.ListIntegrationOIDCBindings.
+func (c *integrationOIDCServiceClient) ListIntegrationOIDCBindings(ctx context.Context, req *connect.Request[v1.ListIntegrationOIDCBindingsRequest]) (*connect.Response[v1.ListIntegrationOIDCBindingsResponse], error) {
+	return c.listIntegrationOIDCBindings.CallUnary(ctx, req)
+}
+
+// UpdateIntegrationOIDCBinding calls core.v1.IntegrationOIDCService.UpdateIntegrationOIDCBinding.
+func (c *integrationOIDCServiceClient) UpdateIntegrationOIDCBinding(ctx context.Context, req *connect.Request[v1.UpdateIntegrationOIDCBindingRequest]) (*connect.Response[v1.UpdateIntegrationOIDCBindingResponse], error) {
+	return c.updateIntegrationOIDCBinding.CallUnary(ctx, req)
+}
+
+// DeleteIntegrationOIDCBinding calls core.v1.IntegrationOIDCService.DeleteIntegrationOIDCBinding.
+func (c *integrationOIDCServiceClient) DeleteIntegrationOIDCBinding(ctx context.Context, req *connect.Request[v1.DeleteIntegrationOIDCBindingRequest]) (*connect.Response[v1.DeleteIntegrationOIDCBindingResponse], error) {
+	return c.deleteIntegrationOIDCBinding.CallUnary(ctx, req)
+}
+
 // IntegrationOIDCServiceHandler is an implementation of the core.v1.IntegrationOIDCService service.
 type IntegrationOIDCServiceHandler interface {
 	// Create OIDC integration
@@ -176,6 +273,26 @@ type IntegrationOIDCServiceHandler interface {
 	//
 	// Delete an OIDC trust configuration
 	DeleteIntegrationOIDC(context.Context, *connect.Request[v1.DeleteIntegrationOIDCRequest]) (*connect.Response[v1.DeleteIntegrationOIDCResponse], error)
+	// Create OIDC integration binding
+	//
+	// Bind a subject of a subject-mapped OIDC integration to a machine user, connector or satellite
+	CreateIntegrationOIDCBinding(context.Context, *connect.Request[v1.CreateIntegrationOIDCBindingRequest]) (*connect.Response[v1.CreateIntegrationOIDCBindingResponse], error)
+	// Get OIDC integration binding
+	//
+	// Get a subject binding of an OIDC integration
+	GetIntegrationOIDCBinding(context.Context, *connect.Request[v1.GetIntegrationOIDCBindingRequest]) (*connect.Response[v1.GetIntegrationOIDCBindingResponse], error)
+	// List OIDC integration bindings
+	//
+	// List the subject bindings of an OIDC integration
+	ListIntegrationOIDCBindings(context.Context, *connect.Request[v1.ListIntegrationOIDCBindingsRequest]) (*connect.Response[v1.ListIntegrationOIDCBindingsResponse], error)
+	// Update OIDC integration binding
+	//
+	// Update a subject binding by sending the full object. All mutable fields are replaced.
+	UpdateIntegrationOIDCBinding(context.Context, *connect.Request[v1.UpdateIntegrationOIDCBindingRequest]) (*connect.Response[v1.UpdateIntegrationOIDCBindingResponse], error)
+	// Delete OIDC integration binding
+	//
+	// Delete a subject binding of an OIDC integration
+	DeleteIntegrationOIDCBinding(context.Context, *connect.Request[v1.DeleteIntegrationOIDCBindingRequest]) (*connect.Response[v1.DeleteIntegrationOIDCBindingResponse], error)
 }
 
 // NewIntegrationOIDCServiceHandler builds an HTTP handler from the service implementation. It
@@ -217,6 +334,38 @@ func NewIntegrationOIDCServiceHandler(svc IntegrationOIDCServiceHandler, opts ..
 		connect.WithSchema(integrationOIDCServiceMethods.ByName("DeleteIntegrationOIDC")),
 		connect.WithHandlerOptions(opts...),
 	)
+	integrationOIDCServiceCreateIntegrationOIDCBindingHandler := connect.NewUnaryHandler(
+		IntegrationOIDCServiceCreateIntegrationOIDCBindingProcedure,
+		svc.CreateIntegrationOIDCBinding,
+		connect.WithSchema(integrationOIDCServiceMethods.ByName("CreateIntegrationOIDCBinding")),
+		connect.WithHandlerOptions(opts...),
+	)
+	integrationOIDCServiceGetIntegrationOIDCBindingHandler := connect.NewUnaryHandler(
+		IntegrationOIDCServiceGetIntegrationOIDCBindingProcedure,
+		svc.GetIntegrationOIDCBinding,
+		connect.WithSchema(integrationOIDCServiceMethods.ByName("GetIntegrationOIDCBinding")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	integrationOIDCServiceListIntegrationOIDCBindingsHandler := connect.NewUnaryHandler(
+		IntegrationOIDCServiceListIntegrationOIDCBindingsProcedure,
+		svc.ListIntegrationOIDCBindings,
+		connect.WithSchema(integrationOIDCServiceMethods.ByName("ListIntegrationOIDCBindings")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	integrationOIDCServiceUpdateIntegrationOIDCBindingHandler := connect.NewUnaryHandler(
+		IntegrationOIDCServiceUpdateIntegrationOIDCBindingProcedure,
+		svc.UpdateIntegrationOIDCBinding,
+		connect.WithSchema(integrationOIDCServiceMethods.ByName("UpdateIntegrationOIDCBinding")),
+		connect.WithHandlerOptions(opts...),
+	)
+	integrationOIDCServiceDeleteIntegrationOIDCBindingHandler := connect.NewUnaryHandler(
+		IntegrationOIDCServiceDeleteIntegrationOIDCBindingProcedure,
+		svc.DeleteIntegrationOIDCBinding,
+		connect.WithSchema(integrationOIDCServiceMethods.ByName("DeleteIntegrationOIDCBinding")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/core.v1.IntegrationOIDCService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case IntegrationOIDCServiceCreateIntegrationOIDCProcedure:
@@ -229,6 +378,16 @@ func NewIntegrationOIDCServiceHandler(svc IntegrationOIDCServiceHandler, opts ..
 			integrationOIDCServiceUpdateIntegrationOIDCHandler.ServeHTTP(w, r)
 		case IntegrationOIDCServiceDeleteIntegrationOIDCProcedure:
 			integrationOIDCServiceDeleteIntegrationOIDCHandler.ServeHTTP(w, r)
+		case IntegrationOIDCServiceCreateIntegrationOIDCBindingProcedure:
+			integrationOIDCServiceCreateIntegrationOIDCBindingHandler.ServeHTTP(w, r)
+		case IntegrationOIDCServiceGetIntegrationOIDCBindingProcedure:
+			integrationOIDCServiceGetIntegrationOIDCBindingHandler.ServeHTTP(w, r)
+		case IntegrationOIDCServiceListIntegrationOIDCBindingsProcedure:
+			integrationOIDCServiceListIntegrationOIDCBindingsHandler.ServeHTTP(w, r)
+		case IntegrationOIDCServiceUpdateIntegrationOIDCBindingProcedure:
+			integrationOIDCServiceUpdateIntegrationOIDCBindingHandler.ServeHTTP(w, r)
+		case IntegrationOIDCServiceDeleteIntegrationOIDCBindingProcedure:
+			integrationOIDCServiceDeleteIntegrationOIDCBindingHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -256,4 +415,24 @@ func (UnimplementedIntegrationOIDCServiceHandler) UpdateIntegrationOIDC(context.
 
 func (UnimplementedIntegrationOIDCServiceHandler) DeleteIntegrationOIDC(context.Context, *connect.Request[v1.DeleteIntegrationOIDCRequest]) (*connect.Response[v1.DeleteIntegrationOIDCResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.IntegrationOIDCService.DeleteIntegrationOIDC is not implemented"))
+}
+
+func (UnimplementedIntegrationOIDCServiceHandler) CreateIntegrationOIDCBinding(context.Context, *connect.Request[v1.CreateIntegrationOIDCBindingRequest]) (*connect.Response[v1.CreateIntegrationOIDCBindingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.IntegrationOIDCService.CreateIntegrationOIDCBinding is not implemented"))
+}
+
+func (UnimplementedIntegrationOIDCServiceHandler) GetIntegrationOIDCBinding(context.Context, *connect.Request[v1.GetIntegrationOIDCBindingRequest]) (*connect.Response[v1.GetIntegrationOIDCBindingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.IntegrationOIDCService.GetIntegrationOIDCBinding is not implemented"))
+}
+
+func (UnimplementedIntegrationOIDCServiceHandler) ListIntegrationOIDCBindings(context.Context, *connect.Request[v1.ListIntegrationOIDCBindingsRequest]) (*connect.Response[v1.ListIntegrationOIDCBindingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.IntegrationOIDCService.ListIntegrationOIDCBindings is not implemented"))
+}
+
+func (UnimplementedIntegrationOIDCServiceHandler) UpdateIntegrationOIDCBinding(context.Context, *connect.Request[v1.UpdateIntegrationOIDCBindingRequest]) (*connect.Response[v1.UpdateIntegrationOIDCBindingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.IntegrationOIDCService.UpdateIntegrationOIDCBinding is not implemented"))
+}
+
+func (UnimplementedIntegrationOIDCServiceHandler) DeleteIntegrationOIDCBinding(context.Context, *connect.Request[v1.DeleteIntegrationOIDCBindingRequest]) (*connect.Response[v1.DeleteIntegrationOIDCBindingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("core.v1.IntegrationOIDCService.DeleteIntegrationOIDCBinding is not implemented"))
 }

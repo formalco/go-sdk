@@ -24,19 +24,27 @@ const (
 )
 
 type IntegrationOIDC struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Issuer         string                 `protobuf:"bytes,3,opt,name=issuer,proto3" json:"issuer,omitempty"`
-	JwksUri        *string                `protobuf:"bytes,4,opt,name=jwks_uri,json=jwksUri,proto3,oneof" json:"jwks_uri,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Id      string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name    string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Issuer  string                 `protobuf:"bytes,3,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	JwksUri *string                `protobuf:"bytes,4,opt,name=jwks_uri,json=jwksUri,proto3,oneof" json:"jwks_uri,omitempty"`
+	// Set for single-principal integrations; empty when subject_expression is set.
+	//
+	// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 	MachineUserId  string                 `protobuf:"bytes,5,opt,name=machine_user_id,json=machineUserId,proto3" json:"machine_user_id,omitempty"`
 	ClaimCondition string                 `protobuf:"bytes,6,opt,name=claim_condition,json=claimCondition,proto3" json:"claim_condition,omitempty"`
 	Status         string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
 	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	// Optional CEL expression over claims that must evaluate to a string email.
-	// Unset/empty means machine-only (no end-user attachment).
+	// Unset/empty means machine-only (no end-user attachment). Single-principal
+	// integrations only; subject-mapped integrations set it on each binding.
+	//
+	// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 	EndUserEmailExpression *string `protobuf:"bytes,10,opt,name=end_user_email_expression,json=endUserEmailExpression,proto3,oneof" json:"end_user_email_expression,omitempty"`
+	// CEL expression over claims evaluating to the subject matched against the integration's bindings.
+	SubjectExpression *string `protobuf:"bytes,11,opt,name=subject_expression,json=subjectExpression,proto3,oneof" json:"subject_expression,omitempty"`
 	// Audience that tokens must carry when the request selects this integration
 	// with the X-Formal-OIDC-Integration-Id header, for providers whose audience
 	// cannot be set to oidc.formal.ai/{id}. Unset disables header selection.
@@ -104,6 +112,7 @@ func (x *IntegrationOIDC) GetJwksUri() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 func (x *IntegrationOIDC) GetMachineUserId() string {
 	if x != nil {
 		return x.MachineUserId
@@ -139,9 +148,17 @@ func (x *IntegrationOIDC) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 func (x *IntegrationOIDC) GetEndUserEmailExpression() string {
 	if x != nil && x.EndUserEmailExpression != nil {
 		return *x.EndUserEmailExpression
+	}
+	return ""
+}
+
+func (x *IntegrationOIDC) GetSubjectExpression() string {
+	if x != nil && x.SubjectExpression != nil {
+		return *x.SubjectExpression
 	}
 	return ""
 }
@@ -153,17 +170,135 @@ func (x *IntegrationOIDC) GetProviderAudience() string {
 	return ""
 }
 
+// Maps an exact subject produced by an integration's subject_expression to a machine user,
+// connector or satellite.
+type IntegrationOIDCBinding struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	IntegrationOidcId string                 `protobuf:"bytes,2,opt,name=integration_oidc_id,json=integrationOidcId,proto3" json:"integration_oidc_id,omitempty"`
+	Subject           string                 `protobuf:"bytes,3,opt,name=subject,proto3" json:"subject,omitempty"`
+	// Exactly one of machine_user_id, connector_id and satellite_id is set.
+	MachineUserId string                 `protobuf:"bytes,4,opt,name=machine_user_id,json=machineUserId,proto3" json:"machine_user_id,omitempty"`
+	ConnectorId   string                 `protobuf:"bytes,5,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
+	SatelliteId   string                 `protobuf:"bytes,6,opt,name=satellite_id,json=satelliteId,proto3" json:"satellite_id,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// Optional CEL expression over claims that must evaluate to a string email, attaching the
+	// end user to the machine user's federated credentials. Unset/empty means machine-only.
+	// Machine-user bindings only.
+	EndUserEmailExpression *string `protobuf:"bytes,9,opt,name=end_user_email_expression,json=endUserEmailExpression,proto3,oneof" json:"end_user_email_expression,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationOIDCBinding) Reset() {
+	*x = IntegrationOIDCBinding{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationOIDCBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationOIDCBinding) ProtoMessage() {}
+
+func (x *IntegrationOIDCBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IntegrationOIDCBinding.ProtoReflect.Descriptor instead.
+func (*IntegrationOIDCBinding) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *IntegrationOIDCBinding) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *IntegrationOIDCBinding) GetIntegrationOidcId() string {
+	if x != nil {
+		return x.IntegrationOidcId
+	}
+	return ""
+}
+
+func (x *IntegrationOIDCBinding) GetSubject() string {
+	if x != nil {
+		return x.Subject
+	}
+	return ""
+}
+
+func (x *IntegrationOIDCBinding) GetMachineUserId() string {
+	if x != nil {
+		return x.MachineUserId
+	}
+	return ""
+}
+
+func (x *IntegrationOIDCBinding) GetConnectorId() string {
+	if x != nil {
+		return x.ConnectorId
+	}
+	return ""
+}
+
+func (x *IntegrationOIDCBinding) GetSatelliteId() string {
+	if x != nil {
+		return x.SatelliteId
+	}
+	return ""
+}
+
+func (x *IntegrationOIDCBinding) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *IntegrationOIDCBinding) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *IntegrationOIDCBinding) GetEndUserEmailExpression() string {
+	if x != nil && x.EndUserEmailExpression != nil {
+		return *x.EndUserEmailExpression
+	}
+	return ""
+}
+
 type CreateIntegrationOIDCRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Issuer         string                 `protobuf:"bytes,2,opt,name=issuer,proto3" json:"issuer,omitempty"`
-	JwksUri        *string                `protobuf:"bytes,3,opt,name=jwks_uri,json=jwksUri,proto3,oneof" json:"jwks_uri,omitempty"`
-	MachineUserId  string                 `protobuf:"bytes,4,opt,name=machine_user_id,json=machineUserId,proto3" json:"machine_user_id,omitempty"`
-	ClaimCondition string                 `protobuf:"bytes,5,opt,name=claim_condition,json=claimCondition,proto3" json:"claim_condition,omitempty"`
-	Status         string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Name    string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Issuer  string                 `protobuf:"bytes,2,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	JwksUri *string                `protobuf:"bytes,3,opt,name=jwks_uri,json=jwksUri,proto3,oneof" json:"jwks_uri,omitempty"`
+	// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
+	MachineUserId  string `protobuf:"bytes,4,opt,name=machine_user_id,json=machineUserId,proto3" json:"machine_user_id,omitempty"`
+	ClaimCondition string `protobuf:"bytes,5,opt,name=claim_condition,json=claimCondition,proto3" json:"claim_condition,omitempty"`
+	Status         string `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
 	// Optional CEL expression over claims that must evaluate to a string email.
 	// Unset/empty means machine-only (no end-user attachment).
+	//
+	// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 	EndUserEmailExpression *string `protobuf:"bytes,7,opt,name=end_user_email_expression,json=endUserEmailExpression,proto3,oneof" json:"end_user_email_expression,omitempty"`
+	SubjectExpression      *string `protobuf:"bytes,8,opt,name=subject_expression,json=subjectExpression,proto3,oneof" json:"subject_expression,omitempty"`
 	// Audience that tokens must carry when the request selects this integration
 	// with the X-Formal-OIDC-Integration-Id header, for providers whose audience
 	// cannot be set to oidc.formal.ai/{id}. Unset disables header selection.
@@ -174,7 +309,7 @@ type CreateIntegrationOIDCRequest struct {
 
 func (x *CreateIntegrationOIDCRequest) Reset() {
 	*x = CreateIntegrationOIDCRequest{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[1]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -186,7 +321,7 @@ func (x *CreateIntegrationOIDCRequest) String() string {
 func (*CreateIntegrationOIDCRequest) ProtoMessage() {}
 
 func (x *CreateIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[1]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -199,7 +334,7 @@ func (x *CreateIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIntegrationOIDCRequest.ProtoReflect.Descriptor instead.
 func (*CreateIntegrationOIDCRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{1}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *CreateIntegrationOIDCRequest) GetName() string {
@@ -223,6 +358,7 @@ func (x *CreateIntegrationOIDCRequest) GetJwksUri() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 func (x *CreateIntegrationOIDCRequest) GetMachineUserId() string {
 	if x != nil {
 		return x.MachineUserId
@@ -244,9 +380,17 @@ func (x *CreateIntegrationOIDCRequest) GetStatus() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in core/v1/integration_oidc.proto.
 func (x *CreateIntegrationOIDCRequest) GetEndUserEmailExpression() string {
 	if x != nil && x.EndUserEmailExpression != nil {
 		return *x.EndUserEmailExpression
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCRequest) GetSubjectExpression() string {
+	if x != nil && x.SubjectExpression != nil {
+		return *x.SubjectExpression
 	}
 	return ""
 }
@@ -267,7 +411,7 @@ type CreateIntegrationOIDCResponse struct {
 
 func (x *CreateIntegrationOIDCResponse) Reset() {
 	*x = CreateIntegrationOIDCResponse{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[2]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -279,7 +423,7 @@ func (x *CreateIntegrationOIDCResponse) String() string {
 func (*CreateIntegrationOIDCResponse) ProtoMessage() {}
 
 func (x *CreateIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[2]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -292,7 +436,7 @@ func (x *CreateIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIntegrationOIDCResponse.ProtoReflect.Descriptor instead.
 func (*CreateIntegrationOIDCResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{2}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateIntegrationOIDCResponse) GetIntegration() *IntegrationOIDC {
@@ -311,7 +455,7 @@ type GetIntegrationOIDCRequest struct {
 
 func (x *GetIntegrationOIDCRequest) Reset() {
 	*x = GetIntegrationOIDCRequest{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[3]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -323,7 +467,7 @@ func (x *GetIntegrationOIDCRequest) String() string {
 func (*GetIntegrationOIDCRequest) ProtoMessage() {}
 
 func (x *GetIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[3]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -336,7 +480,7 @@ func (x *GetIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIntegrationOIDCRequest.ProtoReflect.Descriptor instead.
 func (*GetIntegrationOIDCRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{3}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetIntegrationOIDCRequest) GetId() string {
@@ -355,7 +499,7 @@ type GetIntegrationOIDCResponse struct {
 
 func (x *GetIntegrationOIDCResponse) Reset() {
 	*x = GetIntegrationOIDCResponse{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[4]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -367,7 +511,7 @@ func (x *GetIntegrationOIDCResponse) String() string {
 func (*GetIntegrationOIDCResponse) ProtoMessage() {}
 
 func (x *GetIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[4]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -380,7 +524,7 @@ func (x *GetIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIntegrationOIDCResponse.ProtoReflect.Descriptor instead.
 func (*GetIntegrationOIDCResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{4}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetIntegrationOIDCResponse) GetIntegration() *IntegrationOIDC {
@@ -404,7 +548,7 @@ type ListIntegrationsOIDCRequest struct {
 
 func (x *ListIntegrationsOIDCRequest) Reset() {
 	*x = ListIntegrationsOIDCRequest{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[5]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -416,7 +560,7 @@ func (x *ListIntegrationsOIDCRequest) String() string {
 func (*ListIntegrationsOIDCRequest) ProtoMessage() {}
 
 func (x *ListIntegrationsOIDCRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[5]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -429,7 +573,7 @@ func (x *ListIntegrationsOIDCRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIntegrationsOIDCRequest.ProtoReflect.Descriptor instead.
 func (*ListIntegrationsOIDCRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{5}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListIntegrationsOIDCRequest) GetLimit() int32 {
@@ -484,7 +628,7 @@ type ListIntegrationsOIDCResponse struct {
 
 func (x *ListIntegrationsOIDCResponse) Reset() {
 	*x = ListIntegrationsOIDCResponse{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[6]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -496,7 +640,7 @@ func (x *ListIntegrationsOIDCResponse) String() string {
 func (*ListIntegrationsOIDCResponse) ProtoMessage() {}
 
 func (x *ListIntegrationsOIDCResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[6]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -509,7 +653,7 @@ func (x *ListIntegrationsOIDCResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIntegrationsOIDCResponse.ProtoReflect.Descriptor instead.
 func (*ListIntegrationsOIDCResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{6}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListIntegrationsOIDCResponse) GetIntegrations() []*IntegrationOIDC {
@@ -535,7 +679,7 @@ type UpdateIntegrationOIDCRequest struct {
 
 func (x *UpdateIntegrationOIDCRequest) Reset() {
 	*x = UpdateIntegrationOIDCRequest{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[7]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +691,7 @@ func (x *UpdateIntegrationOIDCRequest) String() string {
 func (*UpdateIntegrationOIDCRequest) ProtoMessage() {}
 
 func (x *UpdateIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[7]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +704,7 @@ func (x *UpdateIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateIntegrationOIDCRequest.ProtoReflect.Descriptor instead.
 func (*UpdateIntegrationOIDCRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{7}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpdateIntegrationOIDCRequest) GetIntegration() *IntegrationOIDC {
@@ -579,7 +723,7 @@ type UpdateIntegrationOIDCResponse struct {
 
 func (x *UpdateIntegrationOIDCResponse) Reset() {
 	*x = UpdateIntegrationOIDCResponse{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[8]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -591,7 +735,7 @@ func (x *UpdateIntegrationOIDCResponse) String() string {
 func (*UpdateIntegrationOIDCResponse) ProtoMessage() {}
 
 func (x *UpdateIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[8]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -604,7 +748,7 @@ func (x *UpdateIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateIntegrationOIDCResponse.ProtoReflect.Descriptor instead.
 func (*UpdateIntegrationOIDCResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{8}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateIntegrationOIDCResponse) GetIntegration() *IntegrationOIDC {
@@ -623,7 +767,7 @@ type DeleteIntegrationOIDCRequest struct {
 
 func (x *DeleteIntegrationOIDCRequest) Reset() {
 	*x = DeleteIntegrationOIDCRequest{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[9]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -635,7 +779,7 @@ func (x *DeleteIntegrationOIDCRequest) String() string {
 func (*DeleteIntegrationOIDCRequest) ProtoMessage() {}
 
 func (x *DeleteIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[9]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -648,7 +792,7 @@ func (x *DeleteIntegrationOIDCRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIntegrationOIDCRequest.ProtoReflect.Descriptor instead.
 func (*DeleteIntegrationOIDCRequest) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{9}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteIntegrationOIDCRequest) GetId() string {
@@ -667,7 +811,7 @@ type DeleteIntegrationOIDCResponse struct {
 
 func (x *DeleteIntegrationOIDCResponse) Reset() {
 	*x = DeleteIntegrationOIDCResponse{}
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[10]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -679,7 +823,7 @@ func (x *DeleteIntegrationOIDCResponse) String() string {
 func (*DeleteIntegrationOIDCResponse) ProtoMessage() {}
 
 func (x *DeleteIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_integration_oidc_proto_msgTypes[10]
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -692,10 +836,525 @@ func (x *DeleteIntegrationOIDCResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIntegrationOIDCResponse.ProtoReflect.Descriptor instead.
 func (*DeleteIntegrationOIDCResponse) Descriptor() ([]byte, []int) {
-	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{10}
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DeleteIntegrationOIDCResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type CreateIntegrationOIDCBindingRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	IntegrationOidcId string                 `protobuf:"bytes,1,opt,name=integration_oidc_id,json=integrationOidcId,proto3" json:"integration_oidc_id,omitempty"`
+	Subject           string                 `protobuf:"bytes,2,opt,name=subject,proto3" json:"subject,omitempty"`
+	// Exactly one of machine_user_id, connector_id and satellite_id is set.
+	MachineUserId string `protobuf:"bytes,3,opt,name=machine_user_id,json=machineUserId,proto3" json:"machine_user_id,omitempty"`
+	ConnectorId   string `protobuf:"bytes,4,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
+	SatelliteId   string `protobuf:"bytes,5,opt,name=satellite_id,json=satelliteId,proto3" json:"satellite_id,omitempty"`
+	// Optional CEL expression over claims that must evaluate to a string email. Machine-user
+	// bindings only.
+	EndUserEmailExpression *string `protobuf:"bytes,6,opt,name=end_user_email_expression,json=endUserEmailExpression,proto3,oneof" json:"end_user_email_expression,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) Reset() {
+	*x = CreateIntegrationOIDCBindingRequest{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIntegrationOIDCBindingRequest) ProtoMessage() {}
+
+func (x *CreateIntegrationOIDCBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIntegrationOIDCBindingRequest.ProtoReflect.Descriptor instead.
+func (*CreateIntegrationOIDCBindingRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) GetIntegrationOidcId() string {
+	if x != nil {
+		return x.IntegrationOidcId
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) GetSubject() string {
+	if x != nil {
+		return x.Subject
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) GetMachineUserId() string {
+	if x != nil {
+		return x.MachineUserId
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) GetConnectorId() string {
+	if x != nil {
+		return x.ConnectorId
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) GetSatelliteId() string {
+	if x != nil {
+		return x.SatelliteId
+	}
+	return ""
+}
+
+func (x *CreateIntegrationOIDCBindingRequest) GetEndUserEmailExpression() string {
+	if x != nil && x.EndUserEmailExpression != nil {
+		return *x.EndUserEmailExpression
+	}
+	return ""
+}
+
+type CreateIntegrationOIDCBindingResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Binding       *IntegrationOIDCBinding `protobuf:"bytes,1,opt,name=binding,proto3" json:"binding,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateIntegrationOIDCBindingResponse) Reset() {
+	*x = CreateIntegrationOIDCBindingResponse{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateIntegrationOIDCBindingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIntegrationOIDCBindingResponse) ProtoMessage() {}
+
+func (x *CreateIntegrationOIDCBindingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIntegrationOIDCBindingResponse.ProtoReflect.Descriptor instead.
+func (*CreateIntegrationOIDCBindingResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *CreateIntegrationOIDCBindingResponse) GetBinding() *IntegrationOIDCBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+type GetIntegrationOIDCBindingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetIntegrationOIDCBindingRequest) Reset() {
+	*x = GetIntegrationOIDCBindingRequest{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetIntegrationOIDCBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIntegrationOIDCBindingRequest) ProtoMessage() {}
+
+func (x *GetIntegrationOIDCBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetIntegrationOIDCBindingRequest.ProtoReflect.Descriptor instead.
+func (*GetIntegrationOIDCBindingRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetIntegrationOIDCBindingRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetIntegrationOIDCBindingResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Binding       *IntegrationOIDCBinding `protobuf:"bytes,1,opt,name=binding,proto3" json:"binding,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetIntegrationOIDCBindingResponse) Reset() {
+	*x = GetIntegrationOIDCBindingResponse{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetIntegrationOIDCBindingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIntegrationOIDCBindingResponse) ProtoMessage() {}
+
+func (x *GetIntegrationOIDCBindingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetIntegrationOIDCBindingResponse.ProtoReflect.Descriptor instead.
+func (*GetIntegrationOIDCBindingResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetIntegrationOIDCBindingResponse) GetBinding() *IntegrationOIDCBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+type ListIntegrationOIDCBindingsRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	IntegrationOidcId string                 `protobuf:"bytes,1,opt,name=integration_oidc_id,json=integrationOidcId,proto3" json:"integration_oidc_id,omitempty"`
+	Limit             int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Cursor            string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Order             string                 `protobuf:"bytes,4,opt,name=order,proto3" json:"order,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ListIntegrationOIDCBindingsRequest) Reset() {
+	*x = ListIntegrationOIDCBindingsRequest{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationOIDCBindingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationOIDCBindingsRequest) ProtoMessage() {}
+
+func (x *ListIntegrationOIDCBindingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIntegrationOIDCBindingsRequest.ProtoReflect.Descriptor instead.
+func (*ListIntegrationOIDCBindingsRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListIntegrationOIDCBindingsRequest) GetIntegrationOidcId() string {
+	if x != nil {
+		return x.IntegrationOidcId
+	}
+	return ""
+}
+
+func (x *ListIntegrationOIDCBindingsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListIntegrationOIDCBindingsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListIntegrationOIDCBindingsRequest) GetOrder() string {
+	if x != nil {
+		return x.Order
+	}
+	return ""
+}
+
+type ListIntegrationOIDCBindingsResponse struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Bindings      []*IntegrationOIDCBinding `protobuf:"bytes,1,rep,name=bindings,proto3" json:"bindings,omitempty"`
+	ListMetadata  *ListMetadata             `protobuf:"bytes,2,opt,name=list_metadata,json=listMetadata,proto3" json:"list_metadata,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListIntegrationOIDCBindingsResponse) Reset() {
+	*x = ListIntegrationOIDCBindingsResponse{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationOIDCBindingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationOIDCBindingsResponse) ProtoMessage() {}
+
+func (x *ListIntegrationOIDCBindingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIntegrationOIDCBindingsResponse.ProtoReflect.Descriptor instead.
+func (*ListIntegrationOIDCBindingsResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListIntegrationOIDCBindingsResponse) GetBindings() []*IntegrationOIDCBinding {
+	if x != nil {
+		return x.Bindings
+	}
+	return nil
+}
+
+func (x *ListIntegrationOIDCBindingsResponse) GetListMetadata() *ListMetadata {
+	if x != nil {
+		return x.ListMetadata
+	}
+	return nil
+}
+
+type UpdateIntegrationOIDCBindingRequest struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Binding       *IntegrationOIDCBinding `protobuf:"bytes,1,opt,name=binding,proto3" json:"binding,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateIntegrationOIDCBindingRequest) Reset() {
+	*x = UpdateIntegrationOIDCBindingRequest{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateIntegrationOIDCBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateIntegrationOIDCBindingRequest) ProtoMessage() {}
+
+func (x *UpdateIntegrationOIDCBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateIntegrationOIDCBindingRequest.ProtoReflect.Descriptor instead.
+func (*UpdateIntegrationOIDCBindingRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *UpdateIntegrationOIDCBindingRequest) GetBinding() *IntegrationOIDCBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+type UpdateIntegrationOIDCBindingResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Binding       *IntegrationOIDCBinding `protobuf:"bytes,1,opt,name=binding,proto3" json:"binding,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateIntegrationOIDCBindingResponse) Reset() {
+	*x = UpdateIntegrationOIDCBindingResponse{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateIntegrationOIDCBindingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateIntegrationOIDCBindingResponse) ProtoMessage() {}
+
+func (x *UpdateIntegrationOIDCBindingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateIntegrationOIDCBindingResponse.ProtoReflect.Descriptor instead.
+func (*UpdateIntegrationOIDCBindingResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *UpdateIntegrationOIDCBindingResponse) GetBinding() *IntegrationOIDCBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+type DeleteIntegrationOIDCBindingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteIntegrationOIDCBindingRequest) Reset() {
+	*x = DeleteIntegrationOIDCBindingRequest{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIntegrationOIDCBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIntegrationOIDCBindingRequest) ProtoMessage() {}
+
+func (x *DeleteIntegrationOIDCBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteIntegrationOIDCBindingRequest.ProtoReflect.Descriptor instead.
+func (*DeleteIntegrationOIDCBindingRequest) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *DeleteIntegrationOIDCBindingRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type DeleteIntegrationOIDCBindingResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteIntegrationOIDCBindingResponse) Reset() {
+	*x = DeleteIntegrationOIDCBindingResponse{}
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIntegrationOIDCBindingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIntegrationOIDCBindingResponse) ProtoMessage() {}
+
+func (x *DeleteIntegrationOIDCBindingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_integration_oidc_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteIntegrationOIDCBindingResponse.ProtoReflect.Descriptor instead.
+func (*DeleteIntegrationOIDCBindingResponse) Descriptor() ([]byte, []int) {
+	return file_core_v1_integration_oidc_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *DeleteIntegrationOIDCBindingResponse) GetId() string {
 	if x != nil {
 		return x.Id
 	}
@@ -706,38 +1365,60 @@ var File_core_v1_integration_oidc_proto protoreflect.FileDescriptor
 
 const file_core_v1_integration_oidc_proto_rawDesc = "" +
 	"\n" +
-	"\x1ecore/v1/integration_oidc.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x04\n" +
+	"\x1ecore/v1/integration_oidc.proto\x12\acore.v1\x1a\x1bbuf/validate/validate.proto\x1a\x14core/v1/filter.proto\x1a\x1bcore/v1/list_metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcc\b\n" +
 	"\x0fIntegrationOIDC\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x04name\x12\x1f\n" +
 	"\x06issuer\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06issuer\x12\x1e\n" +
-	"\bjwks_uri\x18\x04 \x01(\tH\x00R\ajwksUri\x88\x01\x01\x12/\n" +
-	"\x0fmachine_user_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\rmachineUserId\x120\n" +
+	"\bjwks_uri\x18\x04 \x01(\tH\x00R\ajwksUri\x88\x01\x01\x12*\n" +
+	"\x0fmachine_user_id\x18\x05 \x01(\tB\x02\x18\x01R\rmachineUserId\x120\n" +
 	"\x0fclaim_condition\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0eclaimCondition\x12,\n" +
 	"\x06status\x18\a \x01(\tB\x14\xbaH\x11r\x0fR\x06activeR\x05draftR\x06status\x12C\n" +
 	"\n" +
 	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tcreatedAt\x12C\n" +
 	"\n" +
-	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAt\x12>\n" +
+	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAt\x12B\n" +
 	"\x19end_user_email_expression\x18\n" +
-	" \x01(\tH\x01R\x16endUserEmailExpression\x88\x01\x01\x120\n" +
-	"\x11provider_audience\x18\f \x01(\tH\x02R\x10providerAudience\x88\x01\x01B\v\n" +
+	" \x01(\tB\x02\x18\x01H\x01R\x16endUserEmailExpression\x88\x01\x01\x12;\n" +
+	"\x12subject_expression\x18\v \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x02R\x11subjectExpression\x88\x01\x01\x120\n" +
+	"\x11provider_audience\x18\f \x01(\tH\x03R\x10providerAudience\x88\x01\x01:\x9d\x03\xbaH\x99\x03\x1a\xa1\x01\n" +
+	"\x1fintegration_oidc.principal_mode\x12@exactly one of machine_user_id or subject_expression must be set\x1a<(this.machine_user_id != '') != has(this.subject_expression)\x1a\xf2\x01\n" +
+	"*integration_oidc.end_user_email_expression\x12Uend_user_email_expression must be set on the bindings of a subject-mapped integration\x1am!has(this.subject_expression) || !has(this.end_user_email_expression) || this.end_user_email_expression == ''B\v\n" +
 	"\t_jwks_uriB\x1c\n" +
-	"\x1a_end_user_email_expressionB\x14\n" +
-	"\x12_provider_audience\"\xc3\x03\n" +
+	"\x1a_end_user_email_expressionB\x15\n" +
+	"\x13_subject_expressionB\x14\n" +
+	"\x12_provider_audience\"\xc1\x05\n" +
+	"\x16IntegrationOIDCBinding\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x127\n" +
+	"\x13integration_oidc_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x11integrationOidcId\x12!\n" +
+	"\asubject\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asubject\x12&\n" +
+	"\x0fmachine_user_id\x18\x04 \x01(\tR\rmachineUserId\x12!\n" +
+	"\fconnector_id\x18\x05 \x01(\tR\vconnectorId\x12!\n" +
+	"\fsatellite_id\x18\x06 \x01(\tR\vsatelliteId\x12C\n" +
+	"\n" +
+	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tcreatedAt\x12C\n" +
+	"\n" +
+	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\b\xbaH\x05\xb2\x01\x028\x01R\tupdatedAt\x12>\n" +
+	"\x19end_user_email_expression\x18\t \x01(\tH\x00R\x16endUserEmailExpression\x88\x01\x01:\xdb\x01\xbaH\xd7\x01\x1a\xd4\x01\n" +
+	"2integration_oidc_binding.end_user_email_expression\x122end_user_email_expression requires machine_user_id\x1aj!has(this.end_user_email_expression) || this.end_user_email_expression == '' || this.machine_user_id != ''B\x1c\n" +
+	"\x1a_end_user_email_expression\"\xc4\a\n" +
 	"\x1cCreateIntegrationOIDCRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x04name\x12\x1f\n" +
 	"\x06issuer\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06issuer\x12\x1e\n" +
-	"\bjwks_uri\x18\x03 \x01(\tH\x00R\ajwksUri\x88\x01\x01\x12/\n" +
-	"\x0fmachine_user_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\rmachineUserId\x120\n" +
+	"\bjwks_uri\x18\x03 \x01(\tH\x00R\ajwksUri\x88\x01\x01\x12*\n" +
+	"\x0fmachine_user_id\x18\x04 \x01(\tB\x02\x18\x01R\rmachineUserId\x120\n" +
 	"\x0fclaim_condition\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0eclaimCondition\x12,\n" +
-	"\x06status\x18\x06 \x01(\tB\x14\xbaH\x11r\x0fR\x06activeR\x05draftR\x06status\x12>\n" +
-	"\x19end_user_email_expression\x18\a \x01(\tH\x01R\x16endUserEmailExpression\x88\x01\x01\x120\n" +
-	"\x11provider_audience\x18\t \x01(\tH\x02R\x10providerAudience\x88\x01\x01B\v\n" +
+	"\x06status\x18\x06 \x01(\tB\x14\xbaH\x11r\x0fR\x06activeR\x05draftR\x06status\x12B\n" +
+	"\x19end_user_email_expression\x18\a \x01(\tB\x02\x18\x01H\x01R\x16endUserEmailExpression\x88\x01\x01\x12;\n" +
+	"\x12subject_expression\x18\b \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x02R\x11subjectExpression\x88\x01\x01\x120\n" +
+	"\x11provider_audience\x18\t \x01(\tH\x03R\x10providerAudience\x88\x01\x01:\xab\x03\xbaH\xa7\x03\x1a\xa8\x01\n" +
+	"&create_integration_oidc.principal_mode\x12@exactly one of machine_user_id or subject_expression must be set\x1a<(this.machine_user_id != '') != has(this.subject_expression)\x1a\xf9\x01\n" +
+	"1create_integration_oidc.end_user_email_expression\x12Uend_user_email_expression must be set on the bindings of a subject-mapped integration\x1am!has(this.subject_expression) || !has(this.end_user_email_expression) || this.end_user_email_expression == ''B\v\n" +
 	"\t_jwks_uriB\x1c\n" +
-	"\x1a_end_user_email_expressionB\x14\n" +
+	"\x1a_end_user_email_expressionB\x15\n" +
+	"\x13_subject_expressionB\x14\n" +
 	"\x12_provider_audience\"[\n" +
 	"\x1dCreateIntegrationOIDCResponse\x12:\n" +
 	"\vintegration\x18\x01 \x01(\v2\x18.core.v1.IntegrationOIDCR\vintegration\"4\n" +
@@ -764,13 +1445,50 @@ const file_core_v1_integration_oidc_proto_rawDesc = "" +
 	"\x1cDeleteIntegrationOIDCRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1dDeleteIntegrationOIDCResponse\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id2\xa4\x04\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\xb2\x04\n" +
+	"#CreateIntegrationOIDCBindingRequest\x127\n" +
+	"\x13integration_oidc_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x11integrationOidcId\x12!\n" +
+	"\asubject\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asubject\x12&\n" +
+	"\x0fmachine_user_id\x18\x03 \x01(\tR\rmachineUserId\x12!\n" +
+	"\fconnector_id\x18\x04 \x01(\tR\vconnectorId\x12!\n" +
+	"\fsatellite_id\x18\x05 \x01(\tR\vsatelliteId\x12>\n" +
+	"\x19end_user_email_expression\x18\x06 \x01(\tH\x00R\x16endUserEmailExpression\x88\x01\x01:\xe2\x01\xbaH\xde\x01\x1a\xdb\x01\n" +
+	"9create_integration_oidc_binding.end_user_email_expression\x122end_user_email_expression requires machine_user_id\x1aj!has(this.end_user_email_expression) || this.end_user_email_expression == '' || this.machine_user_id != ''B\x1c\n" +
+	"\x1a_end_user_email_expression\"a\n" +
+	"$CreateIntegrationOIDCBindingResponse\x129\n" +
+	"\abinding\x18\x01 \x01(\v2\x1f.core.v1.IntegrationOIDCBindingR\abinding\";\n" +
+	" GetIntegrationOIDCBindingRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"^\n" +
+	"!GetIntegrationOIDCBindingResponse\x129\n" +
+	"\abinding\x18\x01 \x01(\v2\x1f.core.v1.IntegrationOIDCBindingR\abinding\"\xad\x01\n" +
+	"\"ListIntegrationOIDCBindingsRequest\x127\n" +
+	"\x13integration_oidc_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x11integrationOidcId\x12 \n" +
+	"\x05limit\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xf4\x03 \x00R\x05limit\x12\x16\n" +
+	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05order\x18\x04 \x01(\tR\x05order\"\x9e\x01\n" +
+	"#ListIntegrationOIDCBindingsResponse\x12;\n" +
+	"\bbindings\x18\x01 \x03(\v2\x1f.core.v1.IntegrationOIDCBindingR\bbindings\x12:\n" +
+	"\rlist_metadata\x18\x02 \x01(\v2\x15.core.v1.ListMetadataR\flistMetadata\"h\n" +
+	"#UpdateIntegrationOIDCBindingRequest\x12A\n" +
+	"\abinding\x18\x01 \x01(\v2\x1f.core.v1.IntegrationOIDCBindingB\x06\xbaH\x03\xc8\x01\x01R\abinding\"a\n" +
+	"$UpdateIntegrationOIDCBindingResponse\x129\n" +
+	"\abinding\x18\x01 \x01(\v2\x1f.core.v1.IntegrationOIDCBindingR\abinding\">\n" +
+	"#DeleteIntegrationOIDCBindingRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
+	"$DeleteIntegrationOIDCBindingResponse\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id2\x99\t\n" +
 	"\x16IntegrationOIDCService\x12h\n" +
 	"\x15CreateIntegrationOIDC\x12%.core.v1.CreateIntegrationOIDCRequest\x1a&.core.v1.CreateIntegrationOIDCResponse\"\x00\x12b\n" +
 	"\x12GetIntegrationOIDC\x12\".core.v1.GetIntegrationOIDCRequest\x1a#.core.v1.GetIntegrationOIDCResponse\"\x03\x90\x02\x01\x12h\n" +
 	"\x14ListIntegrationsOIDC\x12$.core.v1.ListIntegrationsOIDCRequest\x1a%.core.v1.ListIntegrationsOIDCResponse\"\x03\x90\x02\x01\x12h\n" +
 	"\x15UpdateIntegrationOIDC\x12%.core.v1.UpdateIntegrationOIDCRequest\x1a&.core.v1.UpdateIntegrationOIDCResponse\"\x00\x12h\n" +
-	"\x15DeleteIntegrationOIDC\x12%.core.v1.DeleteIntegrationOIDCRequest\x1a&.core.v1.DeleteIntegrationOIDCResponse\"\x00B\x8e\x01\n" +
+	"\x15DeleteIntegrationOIDC\x12%.core.v1.DeleteIntegrationOIDCRequest\x1a&.core.v1.DeleteIntegrationOIDCResponse\"\x00\x12}\n" +
+	"\x1cCreateIntegrationOIDCBinding\x12,.core.v1.CreateIntegrationOIDCBindingRequest\x1a-.core.v1.CreateIntegrationOIDCBindingResponse\"\x00\x12w\n" +
+	"\x19GetIntegrationOIDCBinding\x12).core.v1.GetIntegrationOIDCBindingRequest\x1a*.core.v1.GetIntegrationOIDCBindingResponse\"\x03\x90\x02\x01\x12}\n" +
+	"\x1bListIntegrationOIDCBindings\x12+.core.v1.ListIntegrationOIDCBindingsRequest\x1a,.core.v1.ListIntegrationOIDCBindingsResponse\"\x03\x90\x02\x01\x12}\n" +
+	"\x1cUpdateIntegrationOIDCBinding\x12,.core.v1.UpdateIntegrationOIDCBindingRequest\x1a-.core.v1.UpdateIntegrationOIDCBindingResponse\"\x00\x12}\n" +
+	"\x1cDeleteIntegrationOIDCBinding\x12,.core.v1.DeleteIntegrationOIDCBindingRequest\x1a-.core.v1.DeleteIntegrationOIDCBindingResponse\"\x00B\x8e\x01\n" +
 	"\vcom.core.v1B\x14IntegrationOidcProtoP\x01Z,github.com/formalco/go-sdk/v3/core/v1;corev1\xa2\x02\x03CXX\xaa\x02\aCore.V1\xca\x02\aCore\\V1\xe2\x02\x13Core\\V1\\GPBMetadata\xea\x02\bCore::V1b\x06proto3"
 
 var (
@@ -785,48 +1503,77 @@ func file_core_v1_integration_oidc_proto_rawDescGZIP() []byte {
 	return file_core_v1_integration_oidc_proto_rawDescData
 }
 
-var file_core_v1_integration_oidc_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_core_v1_integration_oidc_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_core_v1_integration_oidc_proto_goTypes = []any{
-	(*IntegrationOIDC)(nil),               // 0: core.v1.IntegrationOIDC
-	(*CreateIntegrationOIDCRequest)(nil),  // 1: core.v1.CreateIntegrationOIDCRequest
-	(*CreateIntegrationOIDCResponse)(nil), // 2: core.v1.CreateIntegrationOIDCResponse
-	(*GetIntegrationOIDCRequest)(nil),     // 3: core.v1.GetIntegrationOIDCRequest
-	(*GetIntegrationOIDCResponse)(nil),    // 4: core.v1.GetIntegrationOIDCResponse
-	(*ListIntegrationsOIDCRequest)(nil),   // 5: core.v1.ListIntegrationsOIDCRequest
-	(*ListIntegrationsOIDCResponse)(nil),  // 6: core.v1.ListIntegrationsOIDCResponse
-	(*UpdateIntegrationOIDCRequest)(nil),  // 7: core.v1.UpdateIntegrationOIDCRequest
-	(*UpdateIntegrationOIDCResponse)(nil), // 8: core.v1.UpdateIntegrationOIDCResponse
-	(*DeleteIntegrationOIDCRequest)(nil),  // 9: core.v1.DeleteIntegrationOIDCRequest
-	(*DeleteIntegrationOIDCResponse)(nil), // 10: core.v1.DeleteIntegrationOIDCResponse
-	(*timestamppb.Timestamp)(nil),         // 11: google.protobuf.Timestamp
-	(*Filter)(nil),                        // 12: core.v1.Filter
-	(*ListMetadata)(nil),                  // 13: core.v1.ListMetadata
+	(*IntegrationOIDC)(nil),                      // 0: core.v1.IntegrationOIDC
+	(*IntegrationOIDCBinding)(nil),               // 1: core.v1.IntegrationOIDCBinding
+	(*CreateIntegrationOIDCRequest)(nil),         // 2: core.v1.CreateIntegrationOIDCRequest
+	(*CreateIntegrationOIDCResponse)(nil),        // 3: core.v1.CreateIntegrationOIDCResponse
+	(*GetIntegrationOIDCRequest)(nil),            // 4: core.v1.GetIntegrationOIDCRequest
+	(*GetIntegrationOIDCResponse)(nil),           // 5: core.v1.GetIntegrationOIDCResponse
+	(*ListIntegrationsOIDCRequest)(nil),          // 6: core.v1.ListIntegrationsOIDCRequest
+	(*ListIntegrationsOIDCResponse)(nil),         // 7: core.v1.ListIntegrationsOIDCResponse
+	(*UpdateIntegrationOIDCRequest)(nil),         // 8: core.v1.UpdateIntegrationOIDCRequest
+	(*UpdateIntegrationOIDCResponse)(nil),        // 9: core.v1.UpdateIntegrationOIDCResponse
+	(*DeleteIntegrationOIDCRequest)(nil),         // 10: core.v1.DeleteIntegrationOIDCRequest
+	(*DeleteIntegrationOIDCResponse)(nil),        // 11: core.v1.DeleteIntegrationOIDCResponse
+	(*CreateIntegrationOIDCBindingRequest)(nil),  // 12: core.v1.CreateIntegrationOIDCBindingRequest
+	(*CreateIntegrationOIDCBindingResponse)(nil), // 13: core.v1.CreateIntegrationOIDCBindingResponse
+	(*GetIntegrationOIDCBindingRequest)(nil),     // 14: core.v1.GetIntegrationOIDCBindingRequest
+	(*GetIntegrationOIDCBindingResponse)(nil),    // 15: core.v1.GetIntegrationOIDCBindingResponse
+	(*ListIntegrationOIDCBindingsRequest)(nil),   // 16: core.v1.ListIntegrationOIDCBindingsRequest
+	(*ListIntegrationOIDCBindingsResponse)(nil),  // 17: core.v1.ListIntegrationOIDCBindingsResponse
+	(*UpdateIntegrationOIDCBindingRequest)(nil),  // 18: core.v1.UpdateIntegrationOIDCBindingRequest
+	(*UpdateIntegrationOIDCBindingResponse)(nil), // 19: core.v1.UpdateIntegrationOIDCBindingResponse
+	(*DeleteIntegrationOIDCBindingRequest)(nil),  // 20: core.v1.DeleteIntegrationOIDCBindingRequest
+	(*DeleteIntegrationOIDCBindingResponse)(nil), // 21: core.v1.DeleteIntegrationOIDCBindingResponse
+	(*timestamppb.Timestamp)(nil),                // 22: google.protobuf.Timestamp
+	(*Filter)(nil),                               // 23: core.v1.Filter
+	(*ListMetadata)(nil),                         // 24: core.v1.ListMetadata
 }
 var file_core_v1_integration_oidc_proto_depIdxs = []int32{
-	11, // 0: core.v1.IntegrationOIDC.created_at:type_name -> google.protobuf.Timestamp
-	11, // 1: core.v1.IntegrationOIDC.updated_at:type_name -> google.protobuf.Timestamp
-	0,  // 2: core.v1.CreateIntegrationOIDCResponse.integration:type_name -> core.v1.IntegrationOIDC
-	0,  // 3: core.v1.GetIntegrationOIDCResponse.integration:type_name -> core.v1.IntegrationOIDC
-	12, // 4: core.v1.ListIntegrationsOIDCRequest.filter:type_name -> core.v1.Filter
-	0,  // 5: core.v1.ListIntegrationsOIDCResponse.integrations:type_name -> core.v1.IntegrationOIDC
-	13, // 6: core.v1.ListIntegrationsOIDCResponse.list_metadata:type_name -> core.v1.ListMetadata
-	0,  // 7: core.v1.UpdateIntegrationOIDCRequest.integration:type_name -> core.v1.IntegrationOIDC
-	0,  // 8: core.v1.UpdateIntegrationOIDCResponse.integration:type_name -> core.v1.IntegrationOIDC
-	1,  // 9: core.v1.IntegrationOIDCService.CreateIntegrationOIDC:input_type -> core.v1.CreateIntegrationOIDCRequest
-	3,  // 10: core.v1.IntegrationOIDCService.GetIntegrationOIDC:input_type -> core.v1.GetIntegrationOIDCRequest
-	5,  // 11: core.v1.IntegrationOIDCService.ListIntegrationsOIDC:input_type -> core.v1.ListIntegrationsOIDCRequest
-	7,  // 12: core.v1.IntegrationOIDCService.UpdateIntegrationOIDC:input_type -> core.v1.UpdateIntegrationOIDCRequest
-	9,  // 13: core.v1.IntegrationOIDCService.DeleteIntegrationOIDC:input_type -> core.v1.DeleteIntegrationOIDCRequest
-	2,  // 14: core.v1.IntegrationOIDCService.CreateIntegrationOIDC:output_type -> core.v1.CreateIntegrationOIDCResponse
-	4,  // 15: core.v1.IntegrationOIDCService.GetIntegrationOIDC:output_type -> core.v1.GetIntegrationOIDCResponse
-	6,  // 16: core.v1.IntegrationOIDCService.ListIntegrationsOIDC:output_type -> core.v1.ListIntegrationsOIDCResponse
-	8,  // 17: core.v1.IntegrationOIDCService.UpdateIntegrationOIDC:output_type -> core.v1.UpdateIntegrationOIDCResponse
-	10, // 18: core.v1.IntegrationOIDCService.DeleteIntegrationOIDC:output_type -> core.v1.DeleteIntegrationOIDCResponse
-	14, // [14:19] is the sub-list for method output_type
-	9,  // [9:14] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	22, // 0: core.v1.IntegrationOIDC.created_at:type_name -> google.protobuf.Timestamp
+	22, // 1: core.v1.IntegrationOIDC.updated_at:type_name -> google.protobuf.Timestamp
+	22, // 2: core.v1.IntegrationOIDCBinding.created_at:type_name -> google.protobuf.Timestamp
+	22, // 3: core.v1.IntegrationOIDCBinding.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 4: core.v1.CreateIntegrationOIDCResponse.integration:type_name -> core.v1.IntegrationOIDC
+	0,  // 5: core.v1.GetIntegrationOIDCResponse.integration:type_name -> core.v1.IntegrationOIDC
+	23, // 6: core.v1.ListIntegrationsOIDCRequest.filter:type_name -> core.v1.Filter
+	0,  // 7: core.v1.ListIntegrationsOIDCResponse.integrations:type_name -> core.v1.IntegrationOIDC
+	24, // 8: core.v1.ListIntegrationsOIDCResponse.list_metadata:type_name -> core.v1.ListMetadata
+	0,  // 9: core.v1.UpdateIntegrationOIDCRequest.integration:type_name -> core.v1.IntegrationOIDC
+	0,  // 10: core.v1.UpdateIntegrationOIDCResponse.integration:type_name -> core.v1.IntegrationOIDC
+	1,  // 11: core.v1.CreateIntegrationOIDCBindingResponse.binding:type_name -> core.v1.IntegrationOIDCBinding
+	1,  // 12: core.v1.GetIntegrationOIDCBindingResponse.binding:type_name -> core.v1.IntegrationOIDCBinding
+	1,  // 13: core.v1.ListIntegrationOIDCBindingsResponse.bindings:type_name -> core.v1.IntegrationOIDCBinding
+	24, // 14: core.v1.ListIntegrationOIDCBindingsResponse.list_metadata:type_name -> core.v1.ListMetadata
+	1,  // 15: core.v1.UpdateIntegrationOIDCBindingRequest.binding:type_name -> core.v1.IntegrationOIDCBinding
+	1,  // 16: core.v1.UpdateIntegrationOIDCBindingResponse.binding:type_name -> core.v1.IntegrationOIDCBinding
+	2,  // 17: core.v1.IntegrationOIDCService.CreateIntegrationOIDC:input_type -> core.v1.CreateIntegrationOIDCRequest
+	4,  // 18: core.v1.IntegrationOIDCService.GetIntegrationOIDC:input_type -> core.v1.GetIntegrationOIDCRequest
+	6,  // 19: core.v1.IntegrationOIDCService.ListIntegrationsOIDC:input_type -> core.v1.ListIntegrationsOIDCRequest
+	8,  // 20: core.v1.IntegrationOIDCService.UpdateIntegrationOIDC:input_type -> core.v1.UpdateIntegrationOIDCRequest
+	10, // 21: core.v1.IntegrationOIDCService.DeleteIntegrationOIDC:input_type -> core.v1.DeleteIntegrationOIDCRequest
+	12, // 22: core.v1.IntegrationOIDCService.CreateIntegrationOIDCBinding:input_type -> core.v1.CreateIntegrationOIDCBindingRequest
+	14, // 23: core.v1.IntegrationOIDCService.GetIntegrationOIDCBinding:input_type -> core.v1.GetIntegrationOIDCBindingRequest
+	16, // 24: core.v1.IntegrationOIDCService.ListIntegrationOIDCBindings:input_type -> core.v1.ListIntegrationOIDCBindingsRequest
+	18, // 25: core.v1.IntegrationOIDCService.UpdateIntegrationOIDCBinding:input_type -> core.v1.UpdateIntegrationOIDCBindingRequest
+	20, // 26: core.v1.IntegrationOIDCService.DeleteIntegrationOIDCBinding:input_type -> core.v1.DeleteIntegrationOIDCBindingRequest
+	3,  // 27: core.v1.IntegrationOIDCService.CreateIntegrationOIDC:output_type -> core.v1.CreateIntegrationOIDCResponse
+	5,  // 28: core.v1.IntegrationOIDCService.GetIntegrationOIDC:output_type -> core.v1.GetIntegrationOIDCResponse
+	7,  // 29: core.v1.IntegrationOIDCService.ListIntegrationsOIDC:output_type -> core.v1.ListIntegrationsOIDCResponse
+	9,  // 30: core.v1.IntegrationOIDCService.UpdateIntegrationOIDC:output_type -> core.v1.UpdateIntegrationOIDCResponse
+	11, // 31: core.v1.IntegrationOIDCService.DeleteIntegrationOIDC:output_type -> core.v1.DeleteIntegrationOIDCResponse
+	13, // 32: core.v1.IntegrationOIDCService.CreateIntegrationOIDCBinding:output_type -> core.v1.CreateIntegrationOIDCBindingResponse
+	15, // 33: core.v1.IntegrationOIDCService.GetIntegrationOIDCBinding:output_type -> core.v1.GetIntegrationOIDCBindingResponse
+	17, // 34: core.v1.IntegrationOIDCService.ListIntegrationOIDCBindings:output_type -> core.v1.ListIntegrationOIDCBindingsResponse
+	19, // 35: core.v1.IntegrationOIDCService.UpdateIntegrationOIDCBinding:output_type -> core.v1.UpdateIntegrationOIDCBindingResponse
+	21, // 36: core.v1.IntegrationOIDCService.DeleteIntegrationOIDCBinding:output_type -> core.v1.DeleteIntegrationOIDCBindingResponse
+	27, // [27:37] is the sub-list for method output_type
+	17, // [17:27] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_core_v1_integration_oidc_proto_init() }
@@ -838,14 +1585,16 @@ func file_core_v1_integration_oidc_proto_init() {
 	file_core_v1_list_metadata_proto_init()
 	file_core_v1_integration_oidc_proto_msgTypes[0].OneofWrappers = []any{}
 	file_core_v1_integration_oidc_proto_msgTypes[1].OneofWrappers = []any{}
-	file_core_v1_integration_oidc_proto_msgTypes[5].OneofWrappers = []any{}
+	file_core_v1_integration_oidc_proto_msgTypes[2].OneofWrappers = []any{}
+	file_core_v1_integration_oidc_proto_msgTypes[6].OneofWrappers = []any{}
+	file_core_v1_integration_oidc_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_v1_integration_oidc_proto_rawDesc), len(file_core_v1_integration_oidc_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
