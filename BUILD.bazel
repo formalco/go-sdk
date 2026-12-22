@@ -9,12 +9,12 @@ go_library(
         "generate.go",
     ],
     embedsrcs = ["VERSION"],
-    importpath = "github.com/formalco/monorepo/sdk/go",
+    importpath = "github.com/formalco/monorepo/public/sdk/go",
     visibility = ["//visibility:public"],
     deps = [
-        "//sdk/go/core/v1:core",
-        "//sdk/go/core/v1/corev1connect",
-        "//sdk/go/oidc",
+        "//public/sdk/go/core/v1:core",
+        "//public/sdk/go/core/v1/corev1connect",
+        "//public/sdk/go/oidc",
         "@com_connectrpc_connect//:connect",
     ],
 )
@@ -24,8 +24,8 @@ go_test(
     srcs = ["client_test.go"],
     deps = [
         ":go",
-        "//sdk/go/core/v1:core",
-        "//sdk/go/oidc",
+        "//public/sdk/go/core/v1:core",
+        "//public/sdk/go/oidc",
         "@com_github_samber_mo//:mo",
         "@com_github_stretchr_testify//require",
     ],

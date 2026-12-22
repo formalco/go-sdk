@@ -3,10 +3,10 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "azure",
     srcs = ["azure.go"],
-    importpath = "github.com/formalco/monorepo/sdk/go/oidc/azure",
+    importpath = "github.com/formalco/monorepo/public/sdk/go/oidc/azure",
     visibility = ["//visibility:public"],
     deps = [
-        "//sdk/go/oidc",
+        "//public/sdk/go/oidc",
         "@com_github_azure_azure_sdk_for_go_sdk_azcore//:azcore",
         "@com_github_azure_azure_sdk_for_go_sdk_azcore//policy",
         "@com_github_azure_azure_sdk_for_go_sdk_azidentity//:azidentity",

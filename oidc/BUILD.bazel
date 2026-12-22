@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "oidc",
     srcs = ["oidc.go"],
-    importpath = "github.com/formalco/monorepo/sdk/go/oidc",
+    importpath = "github.com/formalco/monorepo/public/sdk/go/oidc",
     visibility = ["//visibility:public"],
     deps = ["@com_github_samber_mo//:mo"],
 )

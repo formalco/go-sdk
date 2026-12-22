@@ -1397,6 +1397,7 @@ type HTTPCredentialFieldV3 struct {
 	//	*HTTPCredentialFieldV3_QueryParam
 	//	*HTTPCredentialFieldV3_JsonPath
 	//	*HTTPCredentialFieldV3_FormField
+	//	*HTTPCredentialFieldV3_Path
 	Target        isHTTPCredentialFieldV3_Target `protobuf_oneof:"target"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1475,6 +1476,15 @@ func (x *HTTPCredentialFieldV3) GetFormField() *HTTPFormFieldV3 {
 	return nil
 }
 
+func (x *HTTPCredentialFieldV3) GetPath() *HTTPPathFieldV3 {
+	if x != nil {
+		if x, ok := x.Target.(*HTTPCredentialFieldV3_Path); ok {
+			return x.Path
+		}
+	}
+	return nil
+}
+
 type isHTTPCredentialFieldV3_Target interface {
 	isHTTPCredentialFieldV3_Target()
 }
@@ -1495,6 +1505,10 @@ type HTTPCredentialFieldV3_FormField struct {
 	FormField *HTTPFormFieldV3 `protobuf:"bytes,4,opt,name=form_field,json=formField,proto3,oneof"`
 }
 
+type HTTPCredentialFieldV3_Path struct {
+	Path *HTTPPathFieldV3 `protobuf:"bytes,5,opt,name=path,proto3,oneof"`
+}
+
 func (*HTTPCredentialFieldV3_Header) isHTTPCredentialFieldV3_Target() {}
 
 func (*HTTPCredentialFieldV3_QueryParam) isHTTPCredentialFieldV3_Target() {}
@@ -1502,6 +1516,8 @@ func (*HTTPCredentialFieldV3_QueryParam) isHTTPCredentialFieldV3_Target() {}
 func (*HTTPCredentialFieldV3_JsonPath) isHTTPCredentialFieldV3_Target() {}
 
 func (*HTTPCredentialFieldV3_FormField) isHTTPCredentialFieldV3_Target() {}
+
+func (*HTTPCredentialFieldV3_Path) isHTTPCredentialFieldV3_Target() {}
 
 // `key` is the header name; `value` is sent as the header value.
 type HTTPHeaderFieldV3 struct {
@@ -1717,6 +1733,60 @@ func (x *HTTPFormFieldV3) GetValue() *SecretValue {
 	return nil
 }
 
+// `segment` is an exact decoded URL path segment to replace, e.g. "{bot_token}".
+// Matching segments in the request path are replaced with `value`.
+type HTTPPathFieldV3 struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Segment       string                 `protobuf:"bytes,1,opt,name=segment,proto3" json:"segment,omitempty"`
+	Value         *SecretValue           `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HTTPPathFieldV3) Reset() {
+	*x = HTTPPathFieldV3{}
+	mi := &file_core_v1_native_user_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HTTPPathFieldV3) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HTTPPathFieldV3) ProtoMessage() {}
+
+func (x *HTTPPathFieldV3) ProtoReflect() protoreflect.Message {
+	mi := &file_core_v1_native_user_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HTTPPathFieldV3.ProtoReflect.Descriptor instead.
+func (*HTTPPathFieldV3) Descriptor() ([]byte, []int) {
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *HTTPPathFieldV3) GetSegment() string {
+	if x != nil {
+		return x.Segment
+	}
+	return ""
+}
+
+func (x *HTTPPathFieldV3) GetValue() *SecretValue {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
 // Static, hook-backed, or linked-account credentials for a native user.
 type NativeUserV3Credentials struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1749,7 +1819,7 @@ type NativeUserV3Credentials struct {
 
 func (x *NativeUserV3Credentials) Reset() {
 	*x = NativeUserV3Credentials{}
-	mi := &file_core_v1_native_user_proto_msgTypes[30]
+	mi := &file_core_v1_native_user_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1761,7 +1831,7 @@ func (x *NativeUserV3Credentials) String() string {
 func (*NativeUserV3Credentials) ProtoMessage() {}
 
 func (x *NativeUserV3Credentials) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[30]
+	mi := &file_core_v1_native_user_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1774,7 +1844,7 @@ func (x *NativeUserV3Credentials) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeUserV3Credentials.ProtoReflect.Descriptor instead.
 func (*NativeUserV3Credentials) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{30}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *NativeUserV3Credentials) GetValue() isNativeUserV3Credentials_Value {
@@ -2104,7 +2174,7 @@ type NativeUserV3 struct {
 
 func (x *NativeUserV3) Reset() {
 	*x = NativeUserV3{}
-	mi := &file_core_v1_native_user_proto_msgTypes[31]
+	mi := &file_core_v1_native_user_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2116,7 +2186,7 @@ func (x *NativeUserV3) String() string {
 func (*NativeUserV3) ProtoMessage() {}
 
 func (x *NativeUserV3) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[31]
+	mi := &file_core_v1_native_user_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2129,7 +2199,7 @@ func (x *NativeUserV3) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeUserV3.ProtoReflect.Descriptor instead.
 func (*NativeUserV3) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{31}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *NativeUserV3) GetId() string {
@@ -2194,7 +2264,7 @@ type CreateNativeUserV3Request struct {
 
 func (x *CreateNativeUserV3Request) Reset() {
 	*x = CreateNativeUserV3Request{}
-	mi := &file_core_v1_native_user_proto_msgTypes[32]
+	mi := &file_core_v1_native_user_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2206,7 +2276,7 @@ func (x *CreateNativeUserV3Request) String() string {
 func (*CreateNativeUserV3Request) ProtoMessage() {}
 
 func (x *CreateNativeUserV3Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[32]
+	mi := &file_core_v1_native_user_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2219,7 +2289,7 @@ func (x *CreateNativeUserV3Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateNativeUserV3Request.ProtoReflect.Descriptor instead.
 func (*CreateNativeUserV3Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{32}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CreateNativeUserV3Request) GetResourceId() string {
@@ -2259,7 +2329,7 @@ type CreateNativeUserV3Response struct {
 
 func (x *CreateNativeUserV3Response) Reset() {
 	*x = CreateNativeUserV3Response{}
-	mi := &file_core_v1_native_user_proto_msgTypes[33]
+	mi := &file_core_v1_native_user_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2271,7 +2341,7 @@ func (x *CreateNativeUserV3Response) String() string {
 func (*CreateNativeUserV3Response) ProtoMessage() {}
 
 func (x *CreateNativeUserV3Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[33]
+	mi := &file_core_v1_native_user_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2284,7 +2354,7 @@ func (x *CreateNativeUserV3Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateNativeUserV3Response.ProtoReflect.Descriptor instead.
 func (*CreateNativeUserV3Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{33}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateNativeUserV3Response) GetNativeUser() *NativeUserV3 {
@@ -2311,7 +2381,7 @@ type UpdateNativeUserV3Request struct {
 
 func (x *UpdateNativeUserV3Request) Reset() {
 	*x = UpdateNativeUserV3Request{}
-	mi := &file_core_v1_native_user_proto_msgTypes[34]
+	mi := &file_core_v1_native_user_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2323,7 +2393,7 @@ func (x *UpdateNativeUserV3Request) String() string {
 func (*UpdateNativeUserV3Request) ProtoMessage() {}
 
 func (x *UpdateNativeUserV3Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[34]
+	mi := &file_core_v1_native_user_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2336,7 +2406,7 @@ func (x *UpdateNativeUserV3Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNativeUserV3Request.ProtoReflect.Descriptor instead.
 func (*UpdateNativeUserV3Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{34}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *UpdateNativeUserV3Request) GetId() string {
@@ -2376,7 +2446,7 @@ type UpdateNativeUserV3Response struct {
 
 func (x *UpdateNativeUserV3Response) Reset() {
 	*x = UpdateNativeUserV3Response{}
-	mi := &file_core_v1_native_user_proto_msgTypes[35]
+	mi := &file_core_v1_native_user_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2388,7 +2458,7 @@ func (x *UpdateNativeUserV3Response) String() string {
 func (*UpdateNativeUserV3Response) ProtoMessage() {}
 
 func (x *UpdateNativeUserV3Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[35]
+	mi := &file_core_v1_native_user_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2401,7 +2471,7 @@ func (x *UpdateNativeUserV3Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNativeUserV3Response.ProtoReflect.Descriptor instead.
 func (*UpdateNativeUserV3Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{35}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *UpdateNativeUserV3Response) GetNativeUser() *NativeUserV3 {
@@ -2420,7 +2490,7 @@ type GetNativeUserV3Request struct {
 
 func (x *GetNativeUserV3Request) Reset() {
 	*x = GetNativeUserV3Request{}
-	mi := &file_core_v1_native_user_proto_msgTypes[36]
+	mi := &file_core_v1_native_user_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2432,7 +2502,7 @@ func (x *GetNativeUserV3Request) String() string {
 func (*GetNativeUserV3Request) ProtoMessage() {}
 
 func (x *GetNativeUserV3Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[36]
+	mi := &file_core_v1_native_user_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2445,7 +2515,7 @@ func (x *GetNativeUserV3Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNativeUserV3Request.ProtoReflect.Descriptor instead.
 func (*GetNativeUserV3Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{36}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GetNativeUserV3Request) GetId() string {
@@ -2464,7 +2534,7 @@ type GetNativeUserV3Response struct {
 
 func (x *GetNativeUserV3Response) Reset() {
 	*x = GetNativeUserV3Response{}
-	mi := &file_core_v1_native_user_proto_msgTypes[37]
+	mi := &file_core_v1_native_user_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2476,7 +2546,7 @@ func (x *GetNativeUserV3Response) String() string {
 func (*GetNativeUserV3Response) ProtoMessage() {}
 
 func (x *GetNativeUserV3Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[37]
+	mi := &file_core_v1_native_user_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2489,7 +2559,7 @@ func (x *GetNativeUserV3Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNativeUserV3Response.ProtoReflect.Descriptor instead.
 func (*GetNativeUserV3Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{37}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetNativeUserV3Response) GetNativeUser() *NativeUserV3 {
@@ -2511,7 +2581,7 @@ type ListNativeUsersV3Request struct {
 
 func (x *ListNativeUsersV3Request) Reset() {
 	*x = ListNativeUsersV3Request{}
-	mi := &file_core_v1_native_user_proto_msgTypes[38]
+	mi := &file_core_v1_native_user_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2523,7 +2593,7 @@ func (x *ListNativeUsersV3Request) String() string {
 func (*ListNativeUsersV3Request) ProtoMessage() {}
 
 func (x *ListNativeUsersV3Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[38]
+	mi := &file_core_v1_native_user_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2536,7 +2606,7 @@ func (x *ListNativeUsersV3Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNativeUsersV3Request.ProtoReflect.Descriptor instead.
 func (*ListNativeUsersV3Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{38}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListNativeUsersV3Request) GetLimit() int32 {
@@ -2577,7 +2647,7 @@ type ListNativeUsersV3Response struct {
 
 func (x *ListNativeUsersV3Response) Reset() {
 	*x = ListNativeUsersV3Response{}
-	mi := &file_core_v1_native_user_proto_msgTypes[39]
+	mi := &file_core_v1_native_user_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2589,7 +2659,7 @@ func (x *ListNativeUsersV3Response) String() string {
 func (*ListNativeUsersV3Response) ProtoMessage() {}
 
 func (x *ListNativeUsersV3Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[39]
+	mi := &file_core_v1_native_user_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2602,7 +2672,7 @@ func (x *ListNativeUsersV3Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNativeUsersV3Response.ProtoReflect.Descriptor instead.
 func (*ListNativeUsersV3Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{39}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListNativeUsersV3Response) GetNativeUsers() []*NativeUserV3 {
@@ -2628,7 +2698,7 @@ type DeleteNativeUserV3Request struct {
 
 func (x *DeleteNativeUserV3Request) Reset() {
 	*x = DeleteNativeUserV3Request{}
-	mi := &file_core_v1_native_user_proto_msgTypes[40]
+	mi := &file_core_v1_native_user_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2640,7 +2710,7 @@ func (x *DeleteNativeUserV3Request) String() string {
 func (*DeleteNativeUserV3Request) ProtoMessage() {}
 
 func (x *DeleteNativeUserV3Request) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[40]
+	mi := &file_core_v1_native_user_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2653,7 +2723,7 @@ func (x *DeleteNativeUserV3Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNativeUserV3Request.ProtoReflect.Descriptor instead.
 func (*DeleteNativeUserV3Request) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{40}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *DeleteNativeUserV3Request) GetId() string {
@@ -2672,7 +2742,7 @@ type DeleteNativeUserV3Response struct {
 
 func (x *DeleteNativeUserV3Response) Reset() {
 	*x = DeleteNativeUserV3Response{}
-	mi := &file_core_v1_native_user_proto_msgTypes[41]
+	mi := &file_core_v1_native_user_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2684,7 +2754,7 @@ func (x *DeleteNativeUserV3Response) String() string {
 func (*DeleteNativeUserV3Response) ProtoMessage() {}
 
 func (x *DeleteNativeUserV3Response) ProtoReflect() protoreflect.Message {
-	mi := &file_core_v1_native_user_proto_msgTypes[41]
+	mi := &file_core_v1_native_user_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2697,7 +2767,7 @@ func (x *DeleteNativeUserV3Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNativeUserV3Response.ProtoReflect.Descriptor instead.
 func (*DeleteNativeUserV3Response) Descriptor() ([]byte, []int) {
-	return file_core_v1_native_user_proto_rawDescGZIP(), []int{41}
+	return file_core_v1_native_user_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DeleteNativeUserV3Response) GetId() string {
@@ -2791,14 +2861,15 @@ const file_core_v1_native_user_proto_rawDesc = "" +
 	"#LinkedAccountHTTPBearerNativeUserV3\x12\x1f\n" +
 	"\x06header\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06header\"W\n" +
 	"\x10HTTPNativeUserV3\x12C\n" +
-	"\x06fields\x18\x01 \x03(\v2\x1e.core.v1.HTTPCredentialFieldV3B\v\xbaH\b\x92\x01\x05\"\x03\xc8\x01\x01R\x06fields\"\x99\x02\n" +
+	"\x06fields\x18\x01 \x03(\v2\x1e.core.v1.HTTPCredentialFieldV3B\v\xbaH\b\x92\x01\x05\"\x03\xc8\x01\x01R\x06fields\"\xc9\x02\n" +
 	"\x15HTTPCredentialFieldV3\x124\n" +
 	"\x06header\x18\x01 \x01(\v2\x1a.core.v1.HTTPHeaderFieldV3H\x00R\x06header\x12A\n" +
 	"\vquery_param\x18\x02 \x01(\v2\x1e.core.v1.HTTPQueryParamFieldV3H\x00R\n" +
 	"queryParam\x12;\n" +
 	"\tjson_path\x18\x03 \x01(\v2\x1c.core.v1.HTTPJSONPathFieldV3H\x00R\bjsonPath\x129\n" +
 	"\n" +
-	"form_field\x18\x04 \x01(\v2\x18.core.v1.HTTPFormFieldV3H\x00R\tformFieldB\x0f\n" +
+	"form_field\x18\x04 \x01(\v2\x18.core.v1.HTTPFormFieldV3H\x00R\tformField\x12.\n" +
+	"\x04path\x18\x05 \x01(\v2\x18.core.v1.HTTPPathFieldV3H\x00R\x04pathB\x0f\n" +
 	"\x06target\x12\x05\xbaH\x02\b\x01\"b\n" +
 	"\x11HTTPHeaderFieldV3\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03key\x122\n" +
@@ -2811,6 +2882,9 @@ const file_core_v1_native_user_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"`\n" +
 	"\x0fHTTPFormFieldV3\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03key\x122\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"h\n" +
+	"\x0fHTTPPathFieldV3\x12!\n" +
+	"\asegment\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asegment\x122\n" +
 	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"\xa8\v\n" +
 	"\x17NativeUserV3Credentials\x122\n" +
 	"\x05basic\x18\x01 \x01(\v2\x1a.core.v1.BasicNativeUserV3H\x00R\x05basic\x126\n" +
@@ -2907,7 +2981,7 @@ func file_core_v1_native_user_proto_rawDescGZIP() []byte {
 	return file_core_v1_native_user_proto_rawDescData
 }
 
-var file_core_v1_native_user_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
+var file_core_v1_native_user_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
 var file_core_v1_native_user_proto_goTypes = []any{
 	(*AWSSecretsManagerSecret)(nil),             // 0: core.v1.AWSSecretsManagerSecret
 	(*GCPSecretManagerSecret)(nil),              // 1: core.v1.GCPSecretManagerSecret
@@ -2939,21 +3013,22 @@ var file_core_v1_native_user_proto_goTypes = []any{
 	(*HTTPQueryParamFieldV3)(nil),               // 27: core.v1.HTTPQueryParamFieldV3
 	(*HTTPJSONPathFieldV3)(nil),                 // 28: core.v1.HTTPJSONPathFieldV3
 	(*HTTPFormFieldV3)(nil),                     // 29: core.v1.HTTPFormFieldV3
-	(*NativeUserV3Credentials)(nil),             // 30: core.v1.NativeUserV3Credentials
-	(*NativeUserV3)(nil),                        // 31: core.v1.NativeUserV3
-	(*CreateNativeUserV3Request)(nil),           // 32: core.v1.CreateNativeUserV3Request
-	(*CreateNativeUserV3Response)(nil),          // 33: core.v1.CreateNativeUserV3Response
-	(*UpdateNativeUserV3Request)(nil),           // 34: core.v1.UpdateNativeUserV3Request
-	(*UpdateNativeUserV3Response)(nil),          // 35: core.v1.UpdateNativeUserV3Response
-	(*GetNativeUserV3Request)(nil),              // 36: core.v1.GetNativeUserV3Request
-	(*GetNativeUserV3Response)(nil),             // 37: core.v1.GetNativeUserV3Response
-	(*ListNativeUsersV3Request)(nil),            // 38: core.v1.ListNativeUsersV3Request
-	(*ListNativeUsersV3Response)(nil),           // 39: core.v1.ListNativeUsersV3Response
-	(*DeleteNativeUserV3Request)(nil),           // 40: core.v1.DeleteNativeUserV3Request
-	(*DeleteNativeUserV3Response)(nil),          // 41: core.v1.DeleteNativeUserV3Response
-	nil,                                         // 42: core.v1.HookNativeUserV3.SecretsEntry
-	(*timestamppb.Timestamp)(nil),               // 43: google.protobuf.Timestamp
-	(*ListMetadata)(nil),                        // 44: core.v1.ListMetadata
+	(*HTTPPathFieldV3)(nil),                     // 30: core.v1.HTTPPathFieldV3
+	(*NativeUserV3Credentials)(nil),             // 31: core.v1.NativeUserV3Credentials
+	(*NativeUserV3)(nil),                        // 32: core.v1.NativeUserV3
+	(*CreateNativeUserV3Request)(nil),           // 33: core.v1.CreateNativeUserV3Request
+	(*CreateNativeUserV3Response)(nil),          // 34: core.v1.CreateNativeUserV3Response
+	(*UpdateNativeUserV3Request)(nil),           // 35: core.v1.UpdateNativeUserV3Request
+	(*UpdateNativeUserV3Response)(nil),          // 36: core.v1.UpdateNativeUserV3Response
+	(*GetNativeUserV3Request)(nil),              // 37: core.v1.GetNativeUserV3Request
+	(*GetNativeUserV3Response)(nil),             // 38: core.v1.GetNativeUserV3Response
+	(*ListNativeUsersV3Request)(nil),            // 39: core.v1.ListNativeUsersV3Request
+	(*ListNativeUsersV3Response)(nil),           // 40: core.v1.ListNativeUsersV3Response
+	(*DeleteNativeUserV3Request)(nil),           // 41: core.v1.DeleteNativeUserV3Request
+	(*DeleteNativeUserV3Response)(nil),          // 42: core.v1.DeleteNativeUserV3Response
+	nil,                                         // 43: core.v1.HookNativeUserV3.SecretsEntry
+	(*timestamppb.Timestamp)(nil),               // 44: google.protobuf.Timestamp
+	(*ListMetadata)(nil),                        // 45: core.v1.ListMetadata
 }
 var file_core_v1_native_user_proto_depIdxs = []int32{
 	0,  // 0: core.v1.SecretManagerReference.aws_secret:type_name -> core.v1.AWSSecretsManagerSecret
@@ -2971,62 +3046,64 @@ var file_core_v1_native_user_proto_depIdxs = []int32{
 	4,  // 12: core.v1.HTTPBearerNativeUserV3.token:type_name -> core.v1.SecretValue
 	4,  // 13: core.v1.HTTPAPIKeyHeaderNativeUserV3.value:type_name -> core.v1.SecretValue
 	4,  // 14: core.v1.HTTPAPIKeyQueryNativeUserV3.value:type_name -> core.v1.SecretValue
-	42, // 15: core.v1.HookNativeUserV3.secrets:type_name -> core.v1.HookNativeUserV3.SecretsEntry
+	43, // 15: core.v1.HookNativeUserV3.secrets:type_name -> core.v1.HookNativeUserV3.SecretsEntry
 	25, // 16: core.v1.HTTPNativeUserV3.fields:type_name -> core.v1.HTTPCredentialFieldV3
 	26, // 17: core.v1.HTTPCredentialFieldV3.header:type_name -> core.v1.HTTPHeaderFieldV3
 	27, // 18: core.v1.HTTPCredentialFieldV3.query_param:type_name -> core.v1.HTTPQueryParamFieldV3
 	28, // 19: core.v1.HTTPCredentialFieldV3.json_path:type_name -> core.v1.HTTPJSONPathFieldV3
 	29, // 20: core.v1.HTTPCredentialFieldV3.form_field:type_name -> core.v1.HTTPFormFieldV3
-	4,  // 21: core.v1.HTTPHeaderFieldV3.value:type_name -> core.v1.SecretValue
-	4,  // 22: core.v1.HTTPQueryParamFieldV3.value:type_name -> core.v1.SecretValue
-	4,  // 23: core.v1.HTTPJSONPathFieldV3.value:type_name -> core.v1.SecretValue
-	4,  // 24: core.v1.HTTPFormFieldV3.value:type_name -> core.v1.SecretValue
-	7,  // 25: core.v1.NativeUserV3Credentials.basic:type_name -> core.v1.BasicNativeUserV3
-	8,  // 26: core.v1.NativeUserV3Credentials.aws_iam:type_name -> core.v1.AWSIAMNativeUserV3
-	11, // 27: core.v1.NativeUserV3Credentials.gcp_iam:type_name -> core.v1.GCPIAMNativeUserV3
-	13, // 28: core.v1.NativeUserV3Credentials.kubernetes_path:type_name -> core.v1.KubernetesPathNativeUserV3
-	14, // 29: core.v1.NativeUserV3Credentials.kubernetes_inline:type_name -> core.v1.KubernetesInlineNativeUserV3
-	15, // 30: core.v1.NativeUserV3Credentials.ssh_key:type_name -> core.v1.SSHKeyNativeUserV3
-	16, // 31: core.v1.NativeUserV3Credentials.snowflake_key:type_name -> core.v1.SnowflakeKeyNativeUserV3
-	17, // 32: core.v1.NativeUserV3Credentials.http_basic:type_name -> core.v1.HTTPBasicNativeUserV3
-	18, // 33: core.v1.NativeUserV3Credentials.http_bearer:type_name -> core.v1.HTTPBearerNativeUserV3
-	19, // 34: core.v1.NativeUserV3Credentials.http_api_key_header:type_name -> core.v1.HTTPAPIKeyHeaderNativeUserV3
-	20, // 35: core.v1.NativeUserV3Credentials.http_api_key_query:type_name -> core.v1.HTTPAPIKeyQueryNativeUserV3
-	21, // 36: core.v1.NativeUserV3Credentials.hook:type_name -> core.v1.HookNativeUserV3
-	12, // 37: core.v1.NativeUserV3Credentials.azure_iam:type_name -> core.v1.AzureIAMNativeUserV3
-	9,  // 38: core.v1.NativeUserV3Credentials.aws_iam_role:type_name -> core.v1.AWSIAMRoleNativeUserV3
-	5,  // 39: core.v1.NativeUserV3Credentials.unauthenticated:type_name -> core.v1.UnauthenticatedNativeUserV3
-	22, // 40: core.v1.NativeUserV3Credentials.linked_http_basic:type_name -> core.v1.LinkedAccountHTTPBasicNativeUserV3
-	23, // 41: core.v1.NativeUserV3Credentials.linked_http_bearer:type_name -> core.v1.LinkedAccountHTTPBearerNativeUserV3
-	6,  // 42: core.v1.NativeUserV3Credentials.passthrough:type_name -> core.v1.PassthroughNativeUserV3
-	24, // 43: core.v1.NativeUserV3Credentials.http:type_name -> core.v1.HTTPNativeUserV3
-	10, // 44: core.v1.NativeUserV3Credentials.aws_access_key:type_name -> core.v1.AWSAccessKeyNativeUserV3
-	30, // 45: core.v1.NativeUserV3.credentials:type_name -> core.v1.NativeUserV3Credentials
-	43, // 46: core.v1.NativeUserV3.created_at:type_name -> google.protobuf.Timestamp
-	43, // 47: core.v1.NativeUserV3.updated_at:type_name -> google.protobuf.Timestamp
-	30, // 48: core.v1.CreateNativeUserV3Request.credentials:type_name -> core.v1.NativeUserV3Credentials
-	31, // 49: core.v1.CreateNativeUserV3Response.native_user:type_name -> core.v1.NativeUserV3
-	30, // 50: core.v1.UpdateNativeUserV3Request.credentials:type_name -> core.v1.NativeUserV3Credentials
-	31, // 51: core.v1.UpdateNativeUserV3Response.native_user:type_name -> core.v1.NativeUserV3
-	31, // 52: core.v1.GetNativeUserV3Response.native_user:type_name -> core.v1.NativeUserV3
-	31, // 53: core.v1.ListNativeUsersV3Response.native_users:type_name -> core.v1.NativeUserV3
-	44, // 54: core.v1.ListNativeUsersV3Response.list_metadata:type_name -> core.v1.ListMetadata
-	3,  // 55: core.v1.HookNativeUserV3.SecretsEntry.value:type_name -> core.v1.SecretManagerReference
-	32, // 56: core.v1.NativeUserService.CreateNativeUserV3:input_type -> core.v1.CreateNativeUserV3Request
-	38, // 57: core.v1.NativeUserService.ListNativeUsersV3:input_type -> core.v1.ListNativeUsersV3Request
-	36, // 58: core.v1.NativeUserService.GetNativeUserV3:input_type -> core.v1.GetNativeUserV3Request
-	34, // 59: core.v1.NativeUserService.UpdateNativeUserV3:input_type -> core.v1.UpdateNativeUserV3Request
-	40, // 60: core.v1.NativeUserService.DeleteNativeUserV3:input_type -> core.v1.DeleteNativeUserV3Request
-	33, // 61: core.v1.NativeUserService.CreateNativeUserV3:output_type -> core.v1.CreateNativeUserV3Response
-	39, // 62: core.v1.NativeUserService.ListNativeUsersV3:output_type -> core.v1.ListNativeUsersV3Response
-	37, // 63: core.v1.NativeUserService.GetNativeUserV3:output_type -> core.v1.GetNativeUserV3Response
-	35, // 64: core.v1.NativeUserService.UpdateNativeUserV3:output_type -> core.v1.UpdateNativeUserV3Response
-	41, // 65: core.v1.NativeUserService.DeleteNativeUserV3:output_type -> core.v1.DeleteNativeUserV3Response
-	61, // [61:66] is the sub-list for method output_type
-	56, // [56:61] is the sub-list for method input_type
-	56, // [56:56] is the sub-list for extension type_name
-	56, // [56:56] is the sub-list for extension extendee
-	0,  // [0:56] is the sub-list for field type_name
+	30, // 21: core.v1.HTTPCredentialFieldV3.path:type_name -> core.v1.HTTPPathFieldV3
+	4,  // 22: core.v1.HTTPHeaderFieldV3.value:type_name -> core.v1.SecretValue
+	4,  // 23: core.v1.HTTPQueryParamFieldV3.value:type_name -> core.v1.SecretValue
+	4,  // 24: core.v1.HTTPJSONPathFieldV3.value:type_name -> core.v1.SecretValue
+	4,  // 25: core.v1.HTTPFormFieldV3.value:type_name -> core.v1.SecretValue
+	4,  // 26: core.v1.HTTPPathFieldV3.value:type_name -> core.v1.SecretValue
+	7,  // 27: core.v1.NativeUserV3Credentials.basic:type_name -> core.v1.BasicNativeUserV3
+	8,  // 28: core.v1.NativeUserV3Credentials.aws_iam:type_name -> core.v1.AWSIAMNativeUserV3
+	11, // 29: core.v1.NativeUserV3Credentials.gcp_iam:type_name -> core.v1.GCPIAMNativeUserV3
+	13, // 30: core.v1.NativeUserV3Credentials.kubernetes_path:type_name -> core.v1.KubernetesPathNativeUserV3
+	14, // 31: core.v1.NativeUserV3Credentials.kubernetes_inline:type_name -> core.v1.KubernetesInlineNativeUserV3
+	15, // 32: core.v1.NativeUserV3Credentials.ssh_key:type_name -> core.v1.SSHKeyNativeUserV3
+	16, // 33: core.v1.NativeUserV3Credentials.snowflake_key:type_name -> core.v1.SnowflakeKeyNativeUserV3
+	17, // 34: core.v1.NativeUserV3Credentials.http_basic:type_name -> core.v1.HTTPBasicNativeUserV3
+	18, // 35: core.v1.NativeUserV3Credentials.http_bearer:type_name -> core.v1.HTTPBearerNativeUserV3
+	19, // 36: core.v1.NativeUserV3Credentials.http_api_key_header:type_name -> core.v1.HTTPAPIKeyHeaderNativeUserV3
+	20, // 37: core.v1.NativeUserV3Credentials.http_api_key_query:type_name -> core.v1.HTTPAPIKeyQueryNativeUserV3
+	21, // 38: core.v1.NativeUserV3Credentials.hook:type_name -> core.v1.HookNativeUserV3
+	12, // 39: core.v1.NativeUserV3Credentials.azure_iam:type_name -> core.v1.AzureIAMNativeUserV3
+	9,  // 40: core.v1.NativeUserV3Credentials.aws_iam_role:type_name -> core.v1.AWSIAMRoleNativeUserV3
+	5,  // 41: core.v1.NativeUserV3Credentials.unauthenticated:type_name -> core.v1.UnauthenticatedNativeUserV3
+	22, // 42: core.v1.NativeUserV3Credentials.linked_http_basic:type_name -> core.v1.LinkedAccountHTTPBasicNativeUserV3
+	23, // 43: core.v1.NativeUserV3Credentials.linked_http_bearer:type_name -> core.v1.LinkedAccountHTTPBearerNativeUserV3
+	6,  // 44: core.v1.NativeUserV3Credentials.passthrough:type_name -> core.v1.PassthroughNativeUserV3
+	24, // 45: core.v1.NativeUserV3Credentials.http:type_name -> core.v1.HTTPNativeUserV3
+	10, // 46: core.v1.NativeUserV3Credentials.aws_access_key:type_name -> core.v1.AWSAccessKeyNativeUserV3
+	31, // 47: core.v1.NativeUserV3.credentials:type_name -> core.v1.NativeUserV3Credentials
+	44, // 48: core.v1.NativeUserV3.created_at:type_name -> google.protobuf.Timestamp
+	44, // 49: core.v1.NativeUserV3.updated_at:type_name -> google.protobuf.Timestamp
+	31, // 50: core.v1.CreateNativeUserV3Request.credentials:type_name -> core.v1.NativeUserV3Credentials
+	32, // 51: core.v1.CreateNativeUserV3Response.native_user:type_name -> core.v1.NativeUserV3
+	31, // 52: core.v1.UpdateNativeUserV3Request.credentials:type_name -> core.v1.NativeUserV3Credentials
+	32, // 53: core.v1.UpdateNativeUserV3Response.native_user:type_name -> core.v1.NativeUserV3
+	32, // 54: core.v1.GetNativeUserV3Response.native_user:type_name -> core.v1.NativeUserV3
+	32, // 55: core.v1.ListNativeUsersV3Response.native_users:type_name -> core.v1.NativeUserV3
+	45, // 56: core.v1.ListNativeUsersV3Response.list_metadata:type_name -> core.v1.ListMetadata
+	3,  // 57: core.v1.HookNativeUserV3.SecretsEntry.value:type_name -> core.v1.SecretManagerReference
+	33, // 58: core.v1.NativeUserService.CreateNativeUserV3:input_type -> core.v1.CreateNativeUserV3Request
+	39, // 59: core.v1.NativeUserService.ListNativeUsersV3:input_type -> core.v1.ListNativeUsersV3Request
+	37, // 60: core.v1.NativeUserService.GetNativeUserV3:input_type -> core.v1.GetNativeUserV3Request
+	35, // 61: core.v1.NativeUserService.UpdateNativeUserV3:input_type -> core.v1.UpdateNativeUserV3Request
+	41, // 62: core.v1.NativeUserService.DeleteNativeUserV3:input_type -> core.v1.DeleteNativeUserV3Request
+	34, // 63: core.v1.NativeUserService.CreateNativeUserV3:output_type -> core.v1.CreateNativeUserV3Response
+	40, // 64: core.v1.NativeUserService.ListNativeUsersV3:output_type -> core.v1.ListNativeUsersV3Response
+	38, // 65: core.v1.NativeUserService.GetNativeUserV3:output_type -> core.v1.GetNativeUserV3Response
+	36, // 66: core.v1.NativeUserService.UpdateNativeUserV3:output_type -> core.v1.UpdateNativeUserV3Response
+	42, // 67: core.v1.NativeUserService.DeleteNativeUserV3:output_type -> core.v1.DeleteNativeUserV3Response
+	63, // [63:68] is the sub-list for method output_type
+	58, // [58:63] is the sub-list for method input_type
+	58, // [58:58] is the sub-list for extension type_name
+	58, // [58:58] is the sub-list for extension extendee
+	0,  // [0:58] is the sub-list for field type_name
 }
 
 func init() { file_core_v1_native_user_proto_init() }
@@ -3051,8 +3128,9 @@ func file_core_v1_native_user_proto_init() {
 		(*HTTPCredentialFieldV3_QueryParam)(nil),
 		(*HTTPCredentialFieldV3_JsonPath)(nil),
 		(*HTTPCredentialFieldV3_FormField)(nil),
+		(*HTTPCredentialFieldV3_Path)(nil),
 	}
-	file_core_v1_native_user_proto_msgTypes[30].OneofWrappers = []any{
+	file_core_v1_native_user_proto_msgTypes[31].OneofWrappers = []any{
 		(*NativeUserV3Credentials_Basic)(nil),
 		(*NativeUserV3Credentials_AwsIam)(nil),
 		(*NativeUserV3Credentials_GcpIam)(nil),
@@ -3074,14 +3152,14 @@ func file_core_v1_native_user_proto_init() {
 		(*NativeUserV3Credentials_Http)(nil),
 		(*NativeUserV3Credentials_AwsAccessKey)(nil),
 	}
-	file_core_v1_native_user_proto_msgTypes[34].OneofWrappers = []any{}
+	file_core_v1_native_user_proto_msgTypes[35].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_v1_native_user_proto_rawDesc), len(file_core_v1_native_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   43,
+			NumMessages:   44,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

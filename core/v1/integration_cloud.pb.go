@@ -185,8 +185,10 @@ type AWS struct {
 	AwsEnableS3Autodiscovery       bool                   `protobuf:"varint,21,opt,name=aws_enable_s3_autodiscovery,json=awsEnableS3Autodiscovery,proto3" json:"aws_enable_s3_autodiscovery,omitempty"`
 	AwsFormalIamRoleArn            string                 `protobuf:"bytes,22,opt,name=aws_formal_iam_role_arn,json=awsFormalIamRoleArn,proto3" json:"aws_formal_iam_role_arn,omitempty"`
 	AwsAutodiscoveryRegions        []string               `protobuf:"bytes,23,rep,name=aws_autodiscovery_regions,json=awsAutodiscoveryRegions,proto3" json:"aws_autodiscovery_regions,omitempty"`
-	unknownFields                  protoimpl.UnknownFields
-	sizeCache                      protoimpl.SizeCache
+	// Enter separately in CloudFormation. Quick Create ignores NoEcho parameters.
+	SecurityKey   string `protobuf:"bytes,24,opt,name=security_key,json=securityKey,proto3" json:"security_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AWS) Reset() {
@@ -371,6 +373,13 @@ func (x *AWS) GetAwsAutodiscoveryRegions() []string {
 		return x.AwsAutodiscoveryRegions
 	}
 	return nil
+}
+
+func (x *AWS) GetSecurityKey() string {
+	if x != nil {
+		return x.SecurityKey
+	}
+	return ""
 }
 
 type GCP struct {
@@ -2720,7 +2729,7 @@ const file_core_v1_integration_cloud_proto_rawDesc = "" +
 	"\x03aws\x18\a \x01(\v2\f.core.v1.AWSH\x00R\x03aws\x12 \n" +
 	"\x03gcp\x18\b \x01(\v2\f.core.v1.GCPH\x00R\x03gcp\x12&\n" +
 	"\x05azure\x18\t \x01(\v2\x0e.core.v1.AzureH\x00R\x05azureB\a\n" +
-	"\x05cloud\"\xca\t\n" +
+	"\x05cloud\"\xf2\t\n" +
 	"\x03AWS\x12\x19\n" +
 	"\x03url\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03url\x12+\n" +
 	"\raws_formal_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vawsFormalId\x12-\n" +
@@ -2744,7 +2753,8 @@ const file_core_v1_integration_cloud_proto_rawDesc = "" +
 	"\x15aws_customer_role_arn\x18\x14 \x01(\tR\x12awsCustomerRoleArn\x12=\n" +
 	"\x1baws_enable_s3_autodiscovery\x18\x15 \x01(\bR\x18awsEnableS3Autodiscovery\x124\n" +
 	"\x17aws_formal_iam_role_arn\x18\x16 \x01(\tR\x13awsFormalIamRoleArn\x12:\n" +
-	"\x19aws_autodiscovery_regions\x18\x17 \x03(\tR\x17awsAutodiscoveryRegions\"\x9d\x06\n" +
+	"\x19aws_autodiscovery_regions\x18\x17 \x03(\tR\x17awsAutodiscoveryRegions\x12&\n" +
+	"\fsecurity_key\x18\x18 \x01(\tB\x03\x80\x01\x01R\vsecurityKey\"\x9d\x06\n" +
 	"\x03GCP\x12$\n" +
 	"\x0egcp_project_id\x18\x02 \x01(\tR\fgcpProjectId\x129\n" +
 	"\x19gcp_service_account_email\x18\x03 \x01(\tR\x16gcpServiceAccountEmail\x12L\n" +

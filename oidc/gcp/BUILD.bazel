@@ -3,10 +3,10 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "gcp",
     srcs = ["gcp.go"],
-    importpath = "github.com/formalco/monorepo/sdk/go/oidc/gcp",
+    importpath = "github.com/formalco/monorepo/public/sdk/go/oidc/gcp",
     visibility = ["//visibility:public"],
     deps = [
-        "//sdk/go/oidc",
+        "//public/sdk/go/oidc",
         "@com_github_samber_lo//:lo",
         "@com_github_tidwall_gjson//:gjson",
         "@com_github_tidwall_sjson//:sjson",
