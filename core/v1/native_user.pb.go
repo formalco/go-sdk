@@ -1733,12 +1733,14 @@ func (x *HTTPFormFieldV3) GetValue() *SecretValue {
 	return nil
 }
 
-// `segment` is an exact decoded URL path segment to replace, e.g. "{bot_token}".
-// Matching segments in the request path are replaced with `value`.
+// The request path must exactly match one of `routes` after decoding. The route
+// segment equal to `segment` marks where `value` is injected, e.g.
+// ["/{bot_token}/sendMessage", "/{bot_token}/getUpdates"].
 type HTTPPathFieldV3 struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Segment       string                 `protobuf:"bytes,1,opt,name=segment,proto3" json:"segment,omitempty"`
 	Value         *SecretValue           `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	Routes        []string               `protobuf:"bytes,3,rep,name=routes,proto3" json:"routes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1783,6 +1785,13 @@ func (x *HTTPPathFieldV3) GetSegment() string {
 func (x *HTTPPathFieldV3) GetValue() *SecretValue {
 	if x != nil {
 		return x.Value
+	}
+	return nil
+}
+
+func (x *HTTPPathFieldV3) GetRoutes() []string {
+	if x != nil {
+		return x.Routes
 	}
 	return nil
 }
@@ -2882,10 +2891,11 @@ const file_core_v1_native_user_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"`\n" +
 	"\x0fHTTPFormFieldV3\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03key\x122\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"h\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"\x93\x01\n" +
 	"\x0fHTTPPathFieldV3\x12!\n" +
 	"\asegment\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asegment\x122\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\"\xa8\v\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.core.v1.SecretValueB\x06\xbaH\x03\xc8\x01\x01R\x05value\x12)\n" +
+	"\x06routes\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x01\"\ar\x05\x10\x01:\x01/R\x06routes\"\xa8\v\n" +
 	"\x17NativeUserV3Credentials\x122\n" +
 	"\x05basic\x18\x01 \x01(\v2\x1a.core.v1.BasicNativeUserV3H\x00R\x05basic\x126\n" +
 	"\aaws_iam\x18\x02 \x01(\v2\x1b.core.v1.AWSIAMNativeUserV3H\x00R\x06awsIam\x126\n" +
